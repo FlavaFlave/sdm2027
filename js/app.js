@@ -248,6 +248,7 @@ function dayCard(day, places, changed, checks) {
       <h3>${escapeHtml(day.miejsce)}</h3>
       <div class="day-meta">${chips.map((c) => `<span class="chip">${escapeHtml(c)}</span>`).join("")}</div>
       <p>${escapeHtml(day.program || "")}</p>
+      ${day.status ? `<p class="day-status${/NIEPOTWIERDZONE/.test(day.status) ? " is-risk" : ""}"><b>Status:</b> ${escapeHtml(day.status)}</p>` : ""}
       ${mealsHtml(day)}
       ${dayChecksHtml(checks && checks.byDay[day.data])}
       ${notes}${t.cap}

@@ -2,7 +2,7 @@
   "meta": {
     "tytul": "ŚDM 2027 — Japonia i Korea",
     "podtytul": "Strona organizatorów pielgrzymki",
-    "wersja_planu": "27.11.2026 (3) — Korea 150 zł (Artur), szybki wybór",
+    "wersja_planu": "4.12.2026 — Yamanaka 12:30, Akita niepotwierdzona, Konagai",
     "daty": "1–21 sierpnia 2027",
     "osob": 90,
     "cena_bazowa": 16170,
@@ -2076,7 +2076,7 @@
         "pozycja": "Przewodnicy: 2 w Japonii (13 dni) + pilot w Korei (4 dni)",
         "jednostka": "grupa",
         "kwota": 37280,
-        "zrodlo": "[szacunek] Japonia: 2 × 13 dni × (40 000 ¥ honorarium + 12 000 ¥ nocleg i wyżywienie) = 1 352 000 ¥ ≈ 33 800 zł; Korea ok. 3 480 zł. W ścieżce C Japonia ma 11 dni (ok. −5 200 zł na grupę, nie liczone osobno).",
+        "zrodlo": "[szacunek] Japonia: 2 × 13 dni × (40 000 ¥ honorarium + 12 000 ¥ nocleg i wyżywienie) = 1 352 000 ¥ ≈ 33 800 zł; Korea ok. 3 480 zł. W ścieżce C Japonia ma 11 dni (ok. −5 200 zł na grupę, nie liczone osobno). | XII 2026: Dorota Hałasa tylko 3–5.08 (stawka do ustalenia; w kwietniu 2026 podała 45 000 ¥/dzień + 130 000 ¥ przejazdy + 80 000 ¥ przygotowanie). Potrzebni: druga osoba 3–5.08 i dwóch przewodników 12–20.08.",
         "status": "szacunek"
       },
       {
@@ -3185,7 +3185,7 @@
       }
     },
     "2027-08-03": {
-      "uwagi": "Ścieżka A. Godziny Mszy dla pielgrzymek w sanktuarium: 9:30, 10:00, 13:00, 13:30 (wg katalogu kościołów, XI 2026) — dlatego Akita jest 3.08 prosto z Iwaki, a Matsushima 4.08. Jeśli przejazd Iwaki–Akita trwa ponad 5 h 15 min, 13:30 przepada: wtedy wyjazd 7:00, co wymaga osobnej załogi na transfer z Narity 2.08. Sanktuarium: tel. 018-868-2139 (często nieodbierany), faks 018-868-4728. Ośrodek Training Center: 018-886-2822, a.toresen@lily.ocn.ne.jp; parking dla autokarów potwierdzony; ośrodek publiczny — zapytać, czy pozwala na modlitwę grupową. Kantō Matsuri 3–6.08: na paradę dojazd poza autokarem (kierowcy po pracy).",
+      "uwagi": "NOWE (Dorota Hałasa, 3.12.2026): w sierpniu siostry mają wakacje i sanktuarium jest zamknięte, nie można nawet wejść na teren. Dorota pyta siostry; bez ich zgody ścieżka B albo C (Artur: nie jedziemy, żeby patrzeć z zewnątrz). Dawne ustalenia: ścieżka A. Godziny Mszy dla pielgrzymek w sanktuarium: 9:30, 10:00, 13:00, 13:30 (wg katalogu kościołów, XI 2026) — dlatego Akita jest 3.08 prosto z Iwaki, a Matsushima 4.08. Jeśli przejazd Iwaki–Akita trwa ponad 5 h 15 min, 13:30 przepada: wtedy wyjazd 7:00, co wymaga osobnej załogi na transfer z Narity 2.08. Sanktuarium: tel. 018-868-2139 (często nieodbierany), faks 018-868-4728. Ośrodek Training Center: 018-886-2822, a.toresen@lily.ocn.ne.jp; parking dla autokarów potwierdzony; ośrodek publiczny — zapytać, czy pozwala na modlitwę grupową. Kantō Matsuri 3–6.08: na paradę dojazd poza autokarem (kierowcy po pracy).",
       "kierowcy": {
         "start": "07:00",
         "koniec": "17:00",

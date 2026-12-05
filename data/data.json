@@ -1,7 +1,7 @@
 {
   "meta": {
     "opis": "Dane publiczne: plan dzień po dniu, miejsca i warianty trasy. Koszty, decyzje i ustawienia organizatorów są w osobnym pliku.",
-    "wersja_planu": "27.11.2026 (3) — Korea 150 zł (Artur), szybki wybór",
+    "wersja_planu": "4.12.2026 — Yamanaka 12:30, Akita niepotwierdzona, Konagai",
     "planAppUrl": "",
     "planAppUrl_uwaga": "Adres skryptu Zapis.gs (/exec). Strona jadących pyta go tylko o zatwierdzone opcje (?action=plan). Pusty = plan wstępny."
   },
@@ -70,13 +70,13 @@
       "dzien": "wtorek",
       "kraj": "Japonia",
       "miejsce": "Iwaki → Akita",
-      "program": "Jutrznia 6:45, wyjazd 7:30. Iwaki–Akita ok. 400 km autostradami Ban-etsu i Tōhoku (ok. 5–5,5 h z przerwami), obiad bento w drodze. Yuzawadai ok. 13:00: Eucharystia 13:30 w sanktuarium Matki Bożej z Akity — sanktuarium przyjmuje Msze pielgrzymek tylko o 9:30, 10:00, 13:00 albo 13:30 (rezerwacja u sióstr). Zawierzenie grupy Maryi przed ŚDM, potem czas w ciszy przy sanktuarium. Nocleg w ośrodku Training Center w parku centralnym (ok. 14 km). Wieczorem dla chętnych parada Kantō w centrum Akity.",
+      "program": "Jutrznia 6:45, wyjazd 7:30. Iwaki–Akita ok. 400 km autostradami Ban-etsu i Tōhoku (ok. 5–5,5 h z przerwami), obiad bento w drodze. Yuzawadai ok. 13:00: sanktuarium Matki Bożej z Akity. Tu chcemy zawierzyć Maryi grupę, cały wyjazd i intencje zebrane w parafiach. Eucharystia w sanktuarium, jeśli siostry się zgodzą (w sierpniu mają wakacje i sanktuarium jest zamknięte). O Akicie opowie Dorota Hałasa, autorka książki o tych wydarzeniach. Nocleg w ośrodku Training Center w parku centralnym (ok. 14 km). Wieczorem dla chętnych parada Kantō w centrum Akity.",
       "nocleg": "Akita, Training Center w parku centralnym (ośrodek, 200 miejsc)",
       "transport": "2 autokary po 2 kierowców",
       "km": "ok. 400 + 20",
       "czas_h": "ok. 5–5,5 jazdy",
       "miejsca": "iwaki,akita,akita_noc",
-      "status": "Msza 13:30 do rezerwacji u sióstr (faks do 30.11.2026); ośrodek do rezerwacji",
+      "status": "NIEPOTWIERDZONE: w sierpniu sanktuarium zamknięte (wakacje sióstr). Dorota Hałasa pyta siostry (XII 2026). Bez zgody sióstr: ścieżka B albo C.",
       "posilki": {
         "sniadanie": {
           "gdzie": "hotel Iwaki",
@@ -140,25 +140,25 @@
       "dzien": "czwartek",
       "kraj": "Japonia / Korea",
       "miejsce": "Nikkō → Yamanakako → Haneda → Gimpo → Seul",
-      "program": "Pobudka 4:45, wyjazd 5:30 (śniadanie w autokarze, jutrznia w drodze). Nikkō–Yamanakako ok. 250 km (ok. 3,5–4 h). Ok. 10:00 Eucharystia u sióstr salezjanek w Yamanaka na odpust Matki Bożej Śnieżnej (wyjątek od rytmu: wieczorem jesteśmy w samolocie), przy dobrej pogodzie z widokiem na Fuji. Obiad nad jeziorem. Wyjazd ok. 13:00, Haneda ok. 15:30 (ok. 110 km, możliwe korki na autostradzie Chūō). Wieczorny lot do Gimpo (w 2026: NH867 / OZ1035 o 20:05, ok. 2 h 15 min), przylot ok. 22:20, hotel w Mapo ok. 23:30.",
+      "program": "Jutrznia 5:45, wyjazd 6:30 (śniadanie w autokarze). Nikkō–Yamanakako ok. 250 km (ok. 3,5–4 h). Ok. 10:30 nad jeziorem, obiad ok. 11:00. Od 12:00 przygotowanie kaplicy, 12:30 Eucharystia u sióstr salezjanek na odpust Matki Bożej Śnieżnej (ok. 1,5 h; wyjątek od rytmu: wieczorem jesteśmy w samolocie), przy dobrej pogodzie z widokiem na Fuji. Wyjazd ok. 14:30, Haneda ok. 17:00–17:30 (ok. 110 km, możliwe korki na autostradzie Chūō). Wieczorny lot do Gimpo (w 2026: NH867 / OZ1035 o 20:05, ok. 2 h 15 min), przylot ok. 22:20, hotel w Mapo ok. 23:30.",
       "nocleg": "Seul, Mapo (ustalony hotel)",
       "transport": "2 autokary; samoloty Haneda–Gimpo (możliwy podział na kilka lotów, także do Incheon)",
       "km": "250 + 110",
       "czas_h": "ok. 6 jazdy",
       "miejsca": "nikko,yamanaka,haneda,gimpo,mapo",
-      "status": "lot do zablokowania (warunek przylotu 5.08); Msza u sióstr do uzgodnienia",
+      "status": "Msza u sióstr: wstępnie 12:30 (siostry proponują 9:00–11:00 albo od 12:30; Dorota Hałasa, 4.12.2026). Warunek: lot do Seulu nie wcześniej niż ok. 19:30. Lot do zablokowania.",
       "posilki": {
         "sniadanie": {
           "gdzie": "w autokarze (z hotelu)",
           "jak": "bento",
-          "od": "05:30",
+          "od": "06:30",
           "min": 20
         },
         "obiad": {
           "gdzie": "nad jeziorem Yamanaka",
           "jak": "restauracja",
-          "od": "11:45",
-          "min": 60
+          "od": "11:00",
+          "min": 50
         },
         "kolacja": {
           "gdzie": "Haneda, strefa odlotów",
@@ -513,13 +513,13 @@
       "dzien": "poniedziałek",
       "kraj": "Japonia",
       "miejsce": "Nagasaki, wypad do Unzen i Shimabary",
-      "program": "Unzen Jigoku (męczennicy 1627–1631), Msza w Unzen, zamek Shimabara, powrót do Isahaya (po drodze). Po południu wolne — jedyny zaplanowany oddech w japońskiej części po ŚDM.",
+      "program": "Rano Unzen Jigoku (męczennicy 1627–1631) i zamek Shimabara. Po południu Konagai (Isahaya): siostry Franciszkanki Rycerstwa Niepokalanej, dom generalny zgromadzenia założonego przez następcę św. Maksymiliana. Kaplica św. Maksymiliana, groby polskich misjonarzy z misji Kolbego, trzy polskie siostry. Eucharystia w kaplicy i spotkanie z siostrami o powołaniu. Miejsce na wzgórzu, z pięknym widokiem. Wieczór wolny w Isahaya.",
       "nocleg": "Isahaya, ośrodek NIYE 5/5 (26 km od Nagasaki)",
       "transport": "Autokar (wypad)",
       "km": "",
       "czas_h": "ok. 1,5–2 h w każdą stronę",
-      "miejsca": "unzen,shimabara,isahaya",
-      "status": "Msza do weryfikacji",
+      "miejsca": "unzen,shimabara,isahaya,konagai",
+      "status": "Msza i spotkanie w Konagai: Dorota Hałasa pyta siostry (XII 2026)",
       "posilki": {
         "sniadanie": {
           "gdzie": "hotel",
@@ -1744,6 +1744,19 @@
       "zwiedzamy": "Modlitwa, spacer po Bukchon.",
       "zdjecie_url": "",
       "zdjecie_zrodlo": ""
+    },
+    {
+      "id": "konagai",
+      "nazwa": "Konagai — Siostry Franciszkanki Rycerstwa Niepokalanej",
+      "kraj": "Japonia",
+      "lat": 32.96,
+      "lng": 130.18,
+      "typ": "sanktuarium",
+      "dni": "16.08",
+      "opis": "Dom generalny zgromadzenia założonego przez następcę św. Maksymiliana Kolbego. Kaplica św. Maksymiliana, groby polskich misjonarzy z misji Kolbego, trzy polskie siostry. Miejsce na wzgórzu. Polecone przez Dorotę Hałasę (XII 2026). Położenie na mapie przybliżone.",
+      "zwiedzamy": "Eucharystia w kaplicy i spotkanie z siostrami o powołaniu (do uzgodnienia).",
+      "zdjecie_url": "",
+      "zdjecie_zrodlo": ""
     }
   ],
   "warianty": {
@@ -1874,7 +1887,7 @@
         },
         "2027-08-05": {
           "miejsce": "Yamanakako → Haneda → Gimpo → Seul",
-          "program": "Chętni: wschód słońca na szczycie ok. 4:45, zejście na 5. stację do ok. 11:00, autokar nad jezioro. Pozostali: jutrznia w Tozanso, przedpołudnie nad jeziorem. Ok. 12:00 Eucharystia u sióstr salezjanek na odpust Matki Bożej Śnieżnej — już razem z wchodzącymi (wyjątek od rytmu: wieczorem jesteśmy w samolocie). Wyjazd ok. 13:15 (obiad bento w autokarze), Haneda ok. 15:30, wieczorny lot do Gimpo (jak w ścieżce A), hotel w Mapo ok. 23:30.",
+          "program": "Chętni: wschód słońca na szczycie ok. 4:45, zejście na 5. stację do ok. 11:00, autokar nad jezioro. Pozostali: jutrznia w Tozanso, przedpołudnie nad jeziorem. Od 12:00 przygotowanie kaplicy, 12:30 Eucharystia u sióstr salezjanek na odpust Matki Bożej Śnieżnej, już razem z wchodzącymi (ok. 1,5 h; wyjątek od rytmu: wieczorem jesteśmy w samolocie). Wyjazd ok. 14:30 (obiad bento w autokarze), Haneda ok. 17:00, wieczorny lot do Gimpo (jak w ścieżce A), hotel w Mapo ok. 23:30.",
           "km": "ok. 130",
           "czas_h": "ok. 2–2,5",
           "miejsca": "tozanso,yamanaka,haneda,gimpo,mapo",
@@ -1888,7 +1901,7 @@
             "obiad": {
               "gdzie": "w autokarze na Hanedę",
               "jak": "bento",
-              "od": "13:15",
+              "od": "14:30",
               "min": 20
             },
             "kolacja": {
@@ -1898,7 +1911,8 @@
               "min": 45
             }
           },
-          "sens": "Wschód słońca na Fuji albo odpust u sióstr — i lot do Seulu."
+          "sens": "Wschód słońca na Fuji albo odpust u sióstr — i lot do Seulu.",
+          "status": "Msza u sióstr: wstępnie 12:30 (Dorota Hałasa, 4.12.2026). Bez wejścia na Fuji możliwa też 9:00 (nocleg nad tym samym jeziorem)."
         }
       }
     },

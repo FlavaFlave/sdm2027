@@ -1166,3 +1166,5 @@ body.modal-open { overflow: hidden; }
 .q-in .btn-link { grid-column: 1 / -1; justify-self: start; font-size: 0.8rem; }
 .q-sub.is-manual .q-sub-label { color: #7a5a12; }
 .q-tag-man { background: #7a5a12; color: #fff; }
+.day-status { font-size: 0.85rem; color: var(--ink-soft); border-left: 3px solid #d9c58f; padding: 4px 10px; margin: 8px 0; background: #fffaf0; }
+.day-status.is-risk { border-left-color: #a3303a; background: #fbeff0; color: #6e1d25; }

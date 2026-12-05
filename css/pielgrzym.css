@@ -138,3 +138,26 @@
 .pg-spiew-card h3 span { font-weight: 400; }
 .pg-spiew-card p { margin: 4px 0; }
 .pg-btn { display: inline-block; margin-top: 6px; padding: 6px 12px; border-radius: 999px; background: #1f4e79; color: #fff; text-decoration: none; font-weight: 700; font-size: 0.85rem; }
+
+/* inna planeta */
+.planeta .lead { max-width: 760px; }
+.planeta-steps { list-style: none; counter-reset: st; padding: 0; margin: 28px 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.planeta-steps li { counter-increment: st; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 18px 16px; box-shadow: var(--shadow); position: relative; }
+.planeta-steps li::before { content: counter(st); position: absolute; top: 14px; right: 16px; font-family: var(--font-serif); font-size: 2rem; color: #e6d7ad; line-height: 1; }
+.planeta-ref { margin: 0; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--wine); }
+.planeta-steps h3 { font-family: var(--font-serif); font-size: 1.4rem; margin: 4px 0 8px; }
+.planeta-steps p { margin: 0 0 6px; }
+.planeta-box { background: #fbf2df; border: 1px solid #ecdcb4; border-left: 6px solid var(--wine); border-radius: var(--radius); padding: 18px 22px; }
+.planeta-box h3 { font-family: var(--font-serif); font-size: 1.4rem; margin: 0 0 8px; }
+.planeta-box ul { margin: 0; padding-left: 20px; }
+.planeta-box li { margin-bottom: 8px; }
+.planeta-end { font-family: var(--font-serif); font-style: italic; font-size: 1.35rem; margin: 26px 0 0; max-width: 760px; }
+
+/* nagłówek z tarczą i hasłem */
+.pg-hero-grid { display: grid; grid-template-columns: 240px 1fr; gap: 40px; align-items: center; }
+.pg-shield { width: 100%; height: auto; filter: drop-shadow(0 10px 24px rgba(0,0,0,.35)); }
+.pg-quote { font-family: var(--font-serif); font-style: italic; font-size: 1.25rem; color: #e8d5a3; margin: 10px 0 0; }
+.pg-quote span { display: block; font-family: inherit; font-style: normal; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: #b9b2a3; margin-top: 2px; }
+.pg-motto { font-size: 1rem; color: #d9d2c3; margin: 0 0 16px; }
+.pg-motto i { font-family: var(--font-serif); font-size: 1.2rem; color: var(--gold-2); }
+@media (max-width: 760px) { .pg-hero { background: linear-gradient(160deg, var(--navy) 0%, var(--navy-2) 70%, #2c2412 100%); } .pg-hero-grid { grid-template-columns: 1fr; gap: 18px; text-align: center; } .pg-shield { width: 150px; margin: 0 auto; } }
