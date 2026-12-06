@@ -18,22 +18,25 @@
 <body class="pg">
   <header class="pg-hero">
     <div class="wrap pg-hero-grid">
-      <img class="pg-shield" src="img/tarcza.png" alt="Tarcza pielgrzymki: Gwiazda Morza, dżonka z krzyżem na żaglu, fale i kwiaty mugunghwa" width="260" height="337">
+      <div class="pg-shield-wrap"><img class="pg-shield" src="img/tarcza.png" alt="Tarcza pielgrzymki: Gwiazda Morza, korony św. Maksymiliana, dżonka z krzyżem na żaglu, fale i kwiaty mugunghwa" width="260" height="350"></div>
       <div>
         <p class="eyebrow">Japonia · Korea · Światowe Dni Młodzieży Seul 2027</p>
         <p class="pg-quote">„Świat oferuje wam wygodę. Ale nie zostaliście stworzeni dla wygody.”<span>za Benedyktem XVI</span></p>
         <h1>Nie do wygody.<br /><em>Do wielkości.</em></h1>
         <p class="pg-motto"><i>Ad maiora natus sum</i> · „Do większych rzeczy jestem stworzony” · św. Stanisław Kostka</p>
+        <p class="pg-patron">Patron pielgrzymki: <a href="kolbe.html"><b>św. Maksymilian Kolbe</b></a>, misjonarz w Nagasaki w latach 1930–1936 · „Muszę być świętym jak największym”</p>
         <p class="pg-dates">1–21 sierpnia 2027 · Akita · Seul · Busan · Nagasaki · Hiroszima · Kioto</p>
         <div class="pg-count" id="pg-count"></div>
         <p class="pg-version" id="pg-version"></p>
       </div>
+      <div class="pg-sign-wrap"><img class="pg-sign" src="img/znak.png" alt="Znak Drogi Neokatechumenalnej" width="260" height="252" onerror="this.parentNode.remove()"></div>
     </div>
   </header>
 
   <nav class="pg-nav" id="pg-nav" aria-label="Sekcje">
     <a href="#planeta">Inna planeta</a>
     <a href="#najwazniejsze">Najważniejsze</a>
+    <a href="#spotkamy">Kogo spotkamy</a>
     <a href="#mapa">Mapa</a>
     <a href="#plan">Plan dnia</a>
     <a href="#spiewamy" id="nav-spiewamy" hidden>Gdzie śpiewamy</a>
@@ -41,6 +44,8 @@
     <a href="#przed">Przed wyjazdem</a>
     <a href="#awaryjna">Karta awaryjna</a>
     <a href="#zwroty">Zwroty</a>
+    <a href="kolbe.html" class="nav-ext">Patron: św. Maksymilian</a>
+    <a href="swieci.html" class="nav-ext">Święci Japonii i Korei</a>
   </nav>
 
   <main>
@@ -48,7 +53,7 @@
       <div class="wrap">
         <p class="kicker">Zanim cokolwiek spakujesz</p>
         <h2>Japonia to nie inny kraj. To inna planeta.</h2>
-        <p class="lead">Nie da się jej zrozumieć, porównując z tym, co już znamy. Japonii uczymy się od zera. Ten tekst to klucz do całej pielgrzymki, dlatego jest na samej górze.</p>
+        <p class="lead">Nie da się jej zrozumieć, porównując z tym, co już znamy. Japonii uczymy się od zera, tak jakbyśmy lecieli na Marsa.</p>
 
         <ol class="planeta-steps">
           <li>
@@ -93,6 +98,34 @@
         <h2>Najważniejsze zasady</h2>
         <p class="lead">Jeśli masz przeczytać tylko jedną rzecz — przeczytaj to. Resztę znajdziesz niżej, w rozwijanych działach.</p>
         <div class="top-grid" id="top-grid"></div>
+      </div>
+    </section>
+
+    <section id="spotkamy" class="pg-sec meet-sec">
+      <div class="wrap">
+        <p class="kicker">Światowe Dni Młodzieży Seul 2027 · 3–8 sierpnia</p>
+        <h2>Kogo spotkamy w Seulu</h2>
+        <p class="lead">Tematem ŚDM są słowa Jezusa: <b>„Odwagi! Ja zwyciężyłem świat!”</b> (J 16,33).</p>
+        <div class="meet-grid">
+          <article class="meet-card">
+            <img src="img/papiez.jpg" alt="Papież Leon XIV" width="480" height="600" loading="lazy">
+            <div>
+              <p class="sv-tag">Następca św. Piotra</p>
+              <h3>Papież Leon XIV</h3>
+              <p>Pierwszy papież ze Stanów Zjednoczonych, wybrany w maju 2025 roku. To on ogłosił w Rzymie datę i temat ŚDM w Seulu. Będzie to jego pierwsza wizyta w Korei i czwarta wizyta papieża w tym kraju.</p>
+              <p class="sv-route">Spotkamy go na czuwaniu w nocy z 7 na 8 sierpnia i na Mszy posłania 8 sierpnia.</p>
+            </div>
+          </article>
+          <article class="meet-card">
+            <img src="img/kiko.jpg" alt="Kiko Argüello" width="480" height="588" loading="lazy">
+            <div>
+              <p class="sv-tag">Inicjator Drogi Neokatechumenalnej</p>
+              <h3>Kiko Argüello</h3>
+              <p>Hiszpański malarz, który w 1964 roku razem z Carmen Hernández zamieszkał wśród najbiedniejszych w barakach Palomeras Altas w Madrycie. Tam narodziła się pierwsza wspólnota Drogi, oparta na Słowie Bożym, liturgii i wspólnocie.</p>
+              <p class="sv-route">Spotkanie z Kiko i katechistami Drogi 9 sierpnia, z wezwaniem do powołania kapłańskiego i zakonnego.</p>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -189,6 +222,10 @@
   </footer>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <button type="button" id="amb-toggle" class="amb-toggle" aria-label="Dźwięki lata: wyłącz" title="Wyłącz dźwięk" hidden>
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="amb-on" d="M16 8.5c1.2 1 1.8 2.2 1.8 3.5s-.6 2.5-1.8 3.5M18.5 6c2 1.6 3 3.6 3 6s-1 4.4-3 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="amb-off" d="M16.5 9.5l5 5m0-5l-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+  </button>
   <script type="module" src="js/pielgrzym.js"></script>
+  <script type="module" src="js/ambient.js"></script>
 </body>
 </html>
