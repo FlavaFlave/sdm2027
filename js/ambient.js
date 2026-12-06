@@ -74,6 +74,10 @@ async function start() {
   setTimeout(furin, 15000);
 }
 
+let ducked = false;
+// inne odtwarzacze na stronie (np. SoundCloud) mogą wyciszyć tło na czas odtwarzania
+window.sdmAmbient = { duck(on) { ducked = !!on; apply(); } };
+
 function apply() {
   if (btn) {
     btn.classList.toggle("is-muted", muted);
@@ -83,7 +87,7 @@ function apply() {
   if (!ctx) return;
   const t = ctx.currentTime;
   master.gain.cancelScheduledValues(t);
-  master.gain.setTargetAtTime(muted ? 0 : VOL, t, muted ? 0.15 : 1.5);
+  master.gain.setTargetAtTime(muted || ducked ? 0 : VOL, t, muted || ducked ? 0.15 : 1.5);
   if (!muted && ctx.state === "suspended") ctx.resume();
 }
 

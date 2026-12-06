@@ -1,8 +1,8 @@
 /* Offline dla strony jadących: sieć najpierw, a bez internetu — ostatnia zapisana wersja. */
-const CACHE = "sdm2027-pielgrzym-v25";
+const CACHE = "sdm2027-pielgrzym-v26";
 const CORE = [
   "./", "index.html", "css/style.css", "css/pielgrzym.css",
-  "js/pielgrzym.js", "js/util.js", "js/cost.js", "js/details.js", "js/checks.js", "js/tiles.js", "js/icons.js", "js/maps.js", "js/ambient.js", "img/tarcza.png", "kolbe.html", "swieci.html",
+  "js/pielgrzym.js", "js/util.js", "js/cost.js", "js/details.js", "js/checks.js", "js/tiles.js", "js/icons.js", "js/maps.js", "js/ambient.js", "js/soundcloud.js", "img/tarcza.png", "kolbe.html", "swieci.html",
   "data/data.json", "data/kompendium.json", "img/ikona.svg", "img/ikona-192.png", "img/favicon-32.png", "img/tarcza-192.png", "manifest.webmanifest",
 ];
 self.addEventListener("install", (e) => {

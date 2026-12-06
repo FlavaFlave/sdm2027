@@ -222,3 +222,7 @@
 .meet-card h3 { font-family: var(--font-serif); font-size: 1.6rem; margin: 2px 0 6px; }
 @media (max-width: 560px) { .meet-grid { grid-template-columns: 1fr; } .meet-card { grid-template-columns: 1fr; } .meet-card img { width: 160px; } }
 .meet-sec { background: #f8f2e6; }
+
+/* odtwarzacz SoundCloud */
+.sc-wrap { margin: 18px 0 10px; border-radius: 14px; overflow: hidden; box-shadow: 0 6px 20px rgba(16,25,41,.12); background: #fff; }
+.sc-wrap iframe { display: block; }
