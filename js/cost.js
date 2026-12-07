@@ -71,12 +71,14 @@ export function isoRange(od, d0) {
   const out = []; for (let t = a; t <= b; t += DAY) out.push(new Date(t).toISOString().slice(0, 10));
   return out;
 }
+export function rates(model) {
+  const k = DATED.kursy || {};
+  const pick = (c, def) => Number(k[c]) > 0 ? Number(k[c]) : (Number(model && model["kurs_" + c.toLowerCase()]) || def);
+  return { JPY: pick("JPY", 0.025), KRW: pick("KRW", 0.0028), USD: pick("USD", 3.75), EUR: pick("EUR", 4.25), PLN: 1 };
+}
 export function toZl(kwota, waluta, model) {
   const v = Number(kwota) || 0;
-  if (waluta === "JPY") return v * (Number(model && model.kurs_jpy) || 0.025);
-  if (waluta === "KRW") return v * (Number(model && model.kurs_krw) || 0.0028);
-  if (waluta === "USD") return v * (Number(model && model.kurs_usd) || 3.75);
-  return v;
+  return v * (rates(model)[waluta || "PLN"] || 1);
 }
 // cena za osobę za noc w zł dla wpisu hotelu
 function hotelPerOs(h, n, model) {

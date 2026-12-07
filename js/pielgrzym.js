@@ -104,7 +104,9 @@ const PHR = [
 ];
 
 /* ——— Karta awaryjna ——— */
-function renderEmergency() {
+function renderEmergency(contacts) {
+  const list = (contacts || []).filter((c) => c && c.telefon);
+  const dm = (iso) => (iso ? `${Number(iso.slice(8, 10))}.${Number(iso.slice(5, 7))}` : "");
   $("#em-card").innerHTML = `
     <div class="em-col">
       <h3>Japonia</h3>
@@ -118,6 +120,10 @@ function renderEmergency() {
       <p><b>1330</b> infolinia turystyczna z tłumaczem (24/7)</p>
       <p>Dzwoniąc powiedz: „English please” / „Interpreter please”.</p>
     </div>
+    ${list.length ? `<div class="em-col">
+      <h3>Przewodnicy i obsługa</h3>
+      ${list.map((c) => `<p><b>${escapeHtml(c.telefon)}</b> ${escapeHtml(c.osoba || "")}${c.rola ? ", " + escapeHtml(c.rola) : ""}${c.od ? ` <span class="muted">(${dm(c.od)}–${dm(c.do)})</span>` : ""}</p>`).join("")}
+    </div>` : ""}
     <div class="em-col em-fill">
       <h3>Moje dane</h3>
       <p>Imię i nazwisko: <span class="line"></span></p>
@@ -311,7 +317,7 @@ async function main() {
   $("#komp-src").textContent = `${kompData.zrodlo} Stan na ${kompData.stan}.`;
   bindKomp(); renderKomp();
   renderPrzed();
-  renderEmergency();
+  renderEmergency(data.kontakty_awaryjne);
   $("#phr-grid").innerHTML = `<table class="phr"><thead><tr><th>Po polsku</th><th>Po japońsku</th><th>Po koreańsku</th></tr></thead><tbody>${
     PHR.map(([pl, jp, jpr, kr, krr]) => `<tr><td>${escapeHtml(pl)}</td><td><span class="nat">${jp}</span><span class="rom">${escapeHtml(jpr)}</span></td><td><span class="nat">${kr}</span><span class="rom">${escapeHtml(krr)}</span></td></tr>`).join("")}</tbody></table>`;
 

@@ -2211,7 +2211,8 @@
     "kurs_krw": 0.0028,
     "kurs_krw_zrodlo": "[szacunek, XII 2026] 1 000 ₩ ≈ 2,80 zł; do aktualizacji przed płatnościami",
     "kurs_usd": 3.75,
-    "wyzywienie_kadry_dzien": 112.5
+    "wyzywienie_kadry_dzien": 112.5,
+    "kurs_eur": 4.25
   },
   "warianty": {
     "sen_tokio": {
@@ -3426,7 +3427,8 @@
         "noce": 4,
         "wyzywienie": 0,
         "inne": "",
-        "waluta_inne": "JPY"
+        "waluta_inne": "JPY",
+        "status_hon": "zalozenie"
       },
       {
         "osoba": "Przewodnik 1",
@@ -3442,7 +3444,8 @@
         "noce": 9,
         "wyzywienie": 0,
         "inne": "",
-        "waluta_inne": "JPY"
+        "waluta_inne": "JPY",
+        "status_hon": "zalozenie"
       },
       {
         "osoba": "Przewodnik 2",
@@ -3458,7 +3461,8 @@
         "noce": 4,
         "wyzywienie": 0,
         "inne": "",
-        "waluta_inne": "JPY"
+        "waluta_inne": "JPY",
+        "status_hon": "zalozenie"
       },
       {
         "osoba": "Przewodnik 2",
@@ -3474,7 +3478,8 @@
         "noce": 9,
         "wyzywienie": 0,
         "inne": "",
-        "waluta_inne": "JPY"
+        "waluta_inne": "JPY",
+        "status_hon": "zalozenie"
       },
       {
         "osoba": "Pilot w Korei",
@@ -3488,7 +3493,8 @@
         "noce": "",
         "wyzywienie": 0,
         "inne": "",
-        "waluta_inne": "PLN"
+        "waluta_inne": "PLN",
+        "status_hon": "zalozenie"
       }
     ],
     "kadra_zalozenie_uwaga": "Rozbicie pozycji Kadra z budżetu (37 280 zł): 2 przewodników × 13 dni × (40 000 ¥ honorarium + 12 000 ¥ nocleg i wyżywienie) + pilot w Korei ok. 3 480 zł."

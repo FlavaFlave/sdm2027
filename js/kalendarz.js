@@ -4,11 +4,13 @@
  * Zapis: w tej przeglądarce (localStorage) oraz plik .json do przekazania innym.
  */
 import { escapeHtml, formatZl } from "./util.js";
-import { isoRange, toZl } from "./cost.js";
+import { isoRange, toZl, rates } from "./cost.js";
 
 const NIGHTS = isoRange("2027-08-02", "2027-08-19");      // noc z 2 na 3.08 … z 19 na 20.08
 const DAYS = isoRange("2027-08-02", "2027-08-20");
-const CUR = [["PLN", "zł"], ["JPY", "¥"], ["KRW", "₩"], ["USD", "$"]];
+const CUR = [["PLN", "zł"], ["JPY", "¥ jen"], ["KRW", "₩ won"], ["USD", "$ dolar"], ["EUR", "€ euro"]];
+const SYM = { PLN: "zł", JPY: "¥", KRW: "₩", USD: "$", EUR: "€" };
+const STAT = [["zalozenie", "założenie z budżetu"], ["potwierdzone", "potwierdzone"], ["wstepne", "wstępnie uzgodnione"], ["niepewne", "niepewne, do negocjacji"]];
 const UNIT = [["os_noc", "za osobę / noc"], ["pokoj_noc", "za pokój / noc"], ["grupa_noc", "za całą grupę / noc"]];
 
 const dm = (iso) => `${Number(iso.slice(8, 10))}.08`;
@@ -48,7 +50,7 @@ export function renderKalendarz(root, ctx) {
       <td><select data-f="od" aria-label="Od nocy">${dateOpts(NIGHTS, h.od, nightLabel)}</select></td>
       <td><select data-f="do" aria-label="Do nocy">${dateOpts(NIGHTS, h.do, nightLabel)}</select></td>
       <td><input data-f="nazwa" value="${escapeHtml(h.nazwa || "")}" placeholder="np. NIYE Isahaya" aria-label="Hotel"></td>
-      <td><input data-f="kwota" type="number" min="0" step="any" value="${numVal(h.kwota)}" aria-label="Cena"></td>
+      <td><input data-f="kwota" type="number" min="0" step="any" value="${numVal(h.kwota)}" aria-label="Cena">${(h.waluta || "PLN") !== "PLN" && h.kwota !== "" ? `<span class="kl-conv">= ${zl0(zl)}</span>` : ""}</td>
       <td><select data-f="waluta" aria-label="Waluta">${opt(CUR, h.waluta || "PLN")}</select></td>
       <td><select data-f="jednostka" aria-label="Za co">${opt(UNIT, h.jednostka || "os_noc")}</select>
         ${h.jednostka === "pokoj_noc" ? `<label class="kl-mini">osób w pokoju <input data-f="osob_w_pokoju" type="number" min="1" step="1" value="${numVal(h.osob_w_pokoju || 2)}"></label>` : ""}</td>
@@ -87,8 +89,13 @@ export function renderKalendarz(root, ctx) {
         <label>Wyżywienie zł / dzień<input data-f="wyzywienie" type="number" min="0" step="any" value="${numVal(r.wyzywienie)}" placeholder="${Number(model.wyzywienie_kadry_dzien) || 112.5}"></label>
         <label>Inne (dojazdy, przygotowanie)<input data-f="inne" type="number" min="0" step="any" value="${numVal(r.inne)}"></label>
         <label>Waluta „inne”<select data-f="waluta_inne">${opt(CUR, r.waluta_inne || "PLN")}</select></label>
+        <label>Status honorarium<select data-f="status_hon" class="st-${r.status_hon || "zalozenie"}">${opt(STAT, r.status_hon || (changedK ? "wstepne" : "zalozenie"))}</select></label>
+        <label>Telefon<input data-f="telefon" type="tel" value="${escapeHtml(r.telefon || "")}" placeholder="+81 90-…"></label>
+        <label>E-mail<input data-f="email" type="email" value="${escapeHtml(r.email || "")}" placeholder="adres@…"></label>
+        <label class="kl-wide">Notatka dla zespołu<textarea data-f="notatka" rows="2" class="${r.notatka ? "has-note" : ""}" placeholder="np. honorarium do potwierdzenia po rozmowie 12.12; mówi po japońsku i angielsku">${escapeHtml(r.notatka || "")}</textarea></label>
+        <label class="kl-check"><input type="checkbox" data-f="awaryjny"${r.awaryjny ? " checked" : ""}> pokaż jadącym jako kontakt awaryjny (${dm(r.od)}–${dm(r.do)})</label>
       </div>
-      <p class="kl-sum">${r.nDays} ${r.nDays === 1 ? "dzień" : "dni"}, ${r.nNights} ${r.nNights === 1 ? "noc" : "nocy"}:
+      <p class="kl-sum">${r.status_hon && r.status_hon !== "zalozenie" && r.status_hon !== "potwierdzone" ? `<span class="kl-tag warn">${r.status_hon === "niepewne" ? "honorarium niepewne" : "honorarium wstępne"}</span> ` : r.status_hon === "potwierdzone" ? `<span class="kl-tag ok">potwierdzone</span> ` : ""}${r.nDays} ${r.nDays === 1 ? "dzień" : "dni"}, ${r.nNights} ${r.nNights === 1 ? "noc" : "nocy"}:
         honorarium <b>${zl0(r.honor)}</b> · noclegi <b>${zl0(r.noc)}</b> · wyżywienie <b>${zl0(r.jedzenie)}</b> · inne <b>${zl0(r.inneZl)}</b>
         = <b class="kl-total">${zl0(r.total)}</b>
         ${changedK ? `<button type="button" class="btn-link" data-del-k="${i}">usuń</button>` : `<span class="kl-tag">założenie z budżetu</span>`}</p>
@@ -99,6 +106,8 @@ export function renderKalendarz(root, ctx) {
     ? `Kadra liczy się teraz z tej listy: <b>${zl0(D.kadraTotal)}</b>. Założenie z budżetu wynosiło ${zl0(D.kadraBefore)}.`
     : `Poniżej rozbicie założenia z budżetu (${zl0(D.kadraBefore)}${Math.abs(listSum - D.kadraBefore) > 1 ? `; przy obecnych decyzjach budżet liczy ${zl0(D.kadraBefore)}, a rozbicie ${zl0(listSum)}` : ""}). Dopóki niczego nie zmienisz, koszt się nie rusza. Zmiana dowolnego pola przełącza kadrę na tę listę.`;
 
+  const R = rates(model);
+  const contacts = kRows.filter((r) => r.awaryjny && (r.telefon || r.email));
   const sign = deltaPerOs > 0.5 ? "+" : "";
   root.innerHTML = `
     <div class="kl-summary">
@@ -107,8 +116,13 @@ export function renderKalendarz(root, ctx) {
       <div><span class="kl-big ${deltaPerOs > 0.5 ? "up" : deltaPerOs < -0.5 ? "down" : ""}">${Math.abs(deltaPerOs) < 0.5 ? "0 zł" : sign + zl0(deltaPerOs)}</span><span class="muted">tyle zmieniają wpisy z tej zakładki (na płacącego)</span></div>
     </div>
 
+    <div class="kl-rates">
+      <b>Kursy walut</b> <span class="muted small">wpisy z tej zakładki przeliczają się na złotówki i wchodzą do budżetu (pozostałe pozycje budżetu są już w zł)</span>
+      ${["JPY", "KRW", "USD", "EUR"].map((c) => `<label>1 ${SYM[c]} =<input data-rate="${c}" type="number" min="0" step="any" value="${R[c]}"> zł${(dated.kursy || {})[c] ? ` <button type="button" class="btn-link" data-rate-reset="${c}">z budżetu</button>` : ""}</label>`).join("")}
+    </div>
+
     <h3>Hotele według nocy</h3>
-    <p class="muted small">Tabela startuje od założeń z budżetu. Zmień cenę, hotel albo daty w dowolnym wierszu, a ta zmiana od razu przeliczy koszt; noce, których nie ruszasz, dalej liczą się z budżetu. Ceny w ¥ i ₩ przeliczają się po kursie z budżetu (1 ¥ = ${String(model.kurs_jpy).replace(".", ",")} zł, 1 ₩ = ${String(model.kurs_krw).replace(".", ",")} zł). Kolumna „zł/os/noc” liczy już cenę pokoju lub grupy na jedną osobę (${n} os.).</p>
+    <p class="muted small">Tabela startuje od założeń z budżetu. Zmień cenę, hotel albo daty w dowolnym wierszu, a ta zmiana od razu przeliczy koszt; noce, których nie ruszasz, dalej liczą się z budżetu. Cenę wpisujesz w walucie hotelu (zł, ¥, ₩, $, €), a strona przelicza ją na złotówki po kursach powyżej. Kolumna „zł/os/noc” liczy już cenę pokoju lub grupy na jedną osobę (${n} os.).</p>
     <div class="table-scroll"><table class="sheet-table kl-table">
       <thead><tr><th>Od nocy</th><th>Do nocy</th><th>Hotel</th><th>Cena</th><th>Waluta</th><th>Za co</th><th>Uwagi</th><th>zł/os/noc</th><th>Noce</th><th>Razem (grupa)</th><th></th></tr></thead>
       <tbody>${hotelRows || `<tr><td colspan="11" class="muted">Brak wpisów. Dodaj pierwszy hotel.</td></tr>`}</tbody>
@@ -125,6 +139,12 @@ export function renderKalendarz(root, ctx) {
     <p><button type="button" class="btn btn-gold" data-add-k>+ Dodaj osobę</button>
 ${changedK ? ` <button type="button" class="btn-link" data-reset-k>wróć do założenia z budżetu</button>` : ""}</p>
 
+    <div class="kl-contacts">
+      <h3>Kontakty awaryjne dla jadących</h3>
+      ${contacts.length ? `<ul>${contacts.map((r) => `<li><b>${escapeHtml(r.osoba || "")}</b>${r.rola ? ", " + escapeHtml(r.rola) : ""}: ${escapeHtml(r.telefon || "")}${r.email ? " · " + escapeHtml(r.email) : ""} <span class="muted">(${dm(r.od)}–${dm(r.do)})</span></li>`).join("")}</ul>` : `<p class="muted small">Nikt nie jest jeszcze zaznaczony. Zaznacz „pokaż jadącym jako kontakt awaryjny” przy osobie z telefonem.</p>`}
+      <p class="muted small">Te numery trafią na kartę awaryjną na stronie jadących dopiero po przesłaniu pliku z wpisami i wgraniu paczki. Strona jadących jest publiczna, więc zaznaczaj tylko osoby, które się na to zgodziły.</p>
+    </div>
+
     <div class="kl-io">
       <p class="muted small">Wpisy zapisują się tylko w tej przeglądarce. Żeby przekazać je komuś (albo do strony dla wszystkich), pobierz plik i wyślij.</p>
       <button type="button" class="btn" data-export>Pobierz plik z wpisami</button>
@@ -133,6 +153,14 @@ ${changedK ? ` <button type="button" class="btn-link" data-reset-k>wróć do za�
     </div>`;
 
   const save = (next) => onChange(next);
+  root.querySelectorAll("[data-rate]").forEach((el) => el.addEventListener("change", () => {
+    const d = JSON.parse(JSON.stringify(dated)); d.kursy = { ...(d.kursy || {}) };
+    if (el.value === "" || !(Number(el.value) > 0)) delete d.kursy[el.dataset.rate]; else d.kursy[el.dataset.rate] = Number(el.value);
+    save(d);
+  }));
+  root.querySelectorAll("[data-rate-reset]").forEach((b) => b.addEventListener("click", () => {
+    const d = JSON.parse(JSON.stringify(dated)); d.kursy = { ...(d.kursy || {}) }; delete d.kursy[b.dataset.rateReset]; save(d);
+  }));
   const cur = () => JSON.parse(JSON.stringify(dated));
 
   root.querySelectorAll("[data-h] [data-f]").forEach((el) => el.addEventListener("change", () => {
@@ -151,7 +179,7 @@ ${changedK ? ` <button type="button" class="btn-link" data-reset-k>wróć do za�
   root.querySelectorAll("[data-k] [data-f]").forEach((el) => el.addEventListener("change", () => {
     const d = cur(); if (!d.kadra.length) d.kadra = JSON.parse(JSON.stringify(seeds));
     const i = Number(el.closest("[data-k]").dataset.k); const f = el.dataset.f;
-    d.kadra[i][f] = el.type === "number" ? (el.value === "" ? "" : Number(el.value)) : el.value;
+    d.kadra[i][f] = el.type === "checkbox" ? el.checked : el.type === "number" ? (el.value === "" ? "" : Number(el.value)) : el.value;
     if (f === "od" && d.kadra[i].do < d.kadra[i].od) d.kadra[i].do = d.kadra[i].od;
     if (f === "do" && d.kadra[i].do < d.kadra[i].od) d.kadra[i].od = d.kadra[i].do;
     save(d);
@@ -174,7 +202,7 @@ ${changedK ? ` <button type="button" class="btn-link" data-reset-k>wróć do za�
   });
   root.querySelector("[data-import]").addEventListener("change", async (e) => {
     const f = e.target.files && e.target.files[0]; if (!f) return;
-    try { const j = JSON.parse(await f.text()); save({ hotele: j.hotele || [], kadra: j.kadra || [], kadra_zastepuje: j.kadra_zastepuje !== false }); }
+    try { const j = JSON.parse(await f.text()); save({ hotele: j.hotele || [], kadra: j.kadra || [], kadra_zastepuje: j.kadra_zastepuje !== false, kursy: j.kursy || {} }); }
     catch (_) { alert("To nie jest plik z wpisami hoteli i kadry."); }
   });
   root.querySelector("[data-clear]").addEventListener("click", () => {
