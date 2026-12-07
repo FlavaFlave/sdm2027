@@ -60,6 +60,73 @@ let OVR = {};
 export function setOverrides(o) { OVR = { ...(o || {}) }; }
 export function getOverrides() { return { ...OVR }; }
 
+/* Kalendarz: hotele przypisane do nocy i kadra przypisana do dni (wpisy z palca). */
+let DATED = { hotele: [], kadra: [], kadra_zastepuje: true };
+export function setDated(d) { DATED = { hotele: [], kadra: [], kadra_zastepuje: true, ...(d || {}) }; }
+export function getDated() { return JSON.parse(JSON.stringify(DATED)); }
+const DAY = 86400000;
+export function isoRange(od, d0) {
+  const a = Date.parse(od + "T00:00:00Z"), b = Date.parse((d0 || od) + "T00:00:00Z");
+  if (!Number.isFinite(a) || !Number.isFinite(b) || b < a) return [];
+  const out = []; for (let t = a; t <= b; t += DAY) out.push(new Date(t).toISOString().slice(0, 10));
+  return out;
+}
+export function toZl(kwota, waluta, model) {
+  const v = Number(kwota) || 0;
+  if (waluta === "JPY") return v * (Number(model && model.kurs_jpy) || 0.025);
+  if (waluta === "KRW") return v * (Number(model && model.kurs_krw) || 0.0028);
+  if (waluta === "USD") return v * (Number(model && model.kurs_usd) || 3.75);
+  return v;
+}
+// cena za osobę za noc w zł dla wpisu hotelu
+function hotelPerOs(h, n, model) {
+  const zl = toZl(h.kwota, h.waluta, model);
+  if (h.jednostka === "grupa_noc") return zl / Math.max(1, n);
+  if (h.jednostka === "pokoj_noc") return zl / Math.max(1, Number(h.osob_w_pokoju) || 1);
+  return zl;
+}
+function applyDated(model, amounts, n) {
+  const pozycje = (model && model.pozycje) || [];
+  const nights = {};            // data nocy -> { zl, src, hotel }
+  const lineOf = {};            // data nocy -> id pozycji z budżetu
+  pozycje.forEach((l) => (l.noce || []).forEach((d) => { lineOf[d] = l.id; nights[d] = { zl: (amounts[l.id] || 0) / l.noce.length, src: "budżet", line: l.id }; }));
+  const fromCal = {};
+  (DATED.hotele || []).forEach((h, i) => {
+    isoRange(h.od, h.do).forEach((d) => { fromCal[d] = { zl: hotelPerOs(h, n, model), src: "kalendarz", hotel: h, idx: i, line: lineOf[d] || null }; });
+  });
+  Object.assign(nights, fromCal);
+  const changedLines = new Set();
+  pozycje.forEach((l) => {
+    if (!l.noce || !l.noce.some((d) => fromCal[d])) return;
+    amounts[l.id] = l.noce.reduce((a, d) => a + nights[d].zl, 0);
+    changedLines.add(l.id);
+  });
+  const extraNights = Object.entries(fromCal).filter(([d]) => !lineOf[d]);
+  const extra = extraNights.reduce((a, [, v]) => a + v.zl, 0);
+  // kadra
+  const wyz = Number(model && model.wyzywienie_kadry_dzien) || 112.5;
+  const kadraRows = (DATED.kadra || []).map((k) => {
+    const days = isoRange(k.od, k.do);
+    const nDays = days.length;
+    const autoN = Math.max(0, nDays - 1);
+    const nNights = k.noce !== "" && k.noce != null && Number.isFinite(Number(k.noce)) ? Math.max(0, Number(k.noce)) : (k.nocleg === "brak" ? 0 : autoN);
+    const honor = toZl(k.honorarium, k.waluta, model) * (k.honorarium_typ === "calosc" ? 1 : nDays);
+    let noc = 0;
+    if (k.nocleg === "wlasny") noc = nNights * toZl(k.nocleg_kwota, k.waluta_noc || "PLN", model);
+    else if (k.nocleg !== "brak") noc = days.slice(0, nNights).reduce((a, d) => a + ((nights[d] && nights[d].zl) || 0), 0);
+    const jedzenie = (k.wyzywienie === "" || k.wyzywienie == null ? wyz : Number(k.wyzywienie) || 0) * nDays;
+    const inne = toZl(k.inne, k.waluta_inne || "PLN", model);
+    return { ...k, nDays, nNights, honor, noc, jedzenie, inneZl: inne, total: honor + noc + jedzenie + inne };
+  });
+  const kadraTotal = kadraRows.reduce((a, r) => a + r.total, 0);
+  const kadraBefore = amounts.kadra || 0;
+  if (kadraRows.length) {
+    amounts.kadra = DATED.kadra_zastepuje === false ? kadraBefore + kadraTotal : kadraTotal;
+    changedLines.add("kadra");
+  }
+  return { nights, changedLines, extra, extraNights: extraNights.map(([d]) => d), kadraRows, kadraTotal, kadraBefore };
+}
+
 function applyChangeToken(amounts, token) {
   const t = token.trim();
   if (!t) return;
@@ -160,6 +227,8 @@ export function computeCost(model, groups, choices, fujiOsob, people) {
   additive.forEach((t) => applyChangeToken(amounts, t));
   multi.forEach((t) => applyChangeToken(amounts, t));
   if (choices.pakiet === "A1") amounts.nocleg_seul = 0;
+  const nPeople = Math.max(1, Math.round(({ ...defaultPeople(model), ...(people || {}) }).n));
+  const dated = applyDated(model, amounts, nPeople);
   Object.entries(OVR).forEach(([id, v]) => { if (v != null && v !== "" && Number.isFinite(Number(v)) && id in amounts) amounts[id] = Number(v); });
 
   const reservePct = (() => {
@@ -193,12 +262,19 @@ export function computeCost(model, groups, choices, fujiOsob, people) {
     const perOs = group / payers;
     lines.push({
       id: l.id, grupa: l.grupa, pozycja: l.pozycja, jednostka: l.jednostka,
-      kwota, perOs, group, zrodlo: l.zrodlo, status: l.id in OVR ? "ręcznie" : l.status, factor, reczna: l.id in OVR,
+      kwota, perOs, group, zrodlo: l.zrodlo, status: l.id in OVR ? "ręcznie" : (dated.changedLines.has(l.id) ? "z kalendarza" : l.status), factor, reczna: l.id in OVR, kalendarz: dated.changedLines.has(l.id),
       rezerwa: !noReserve.has(l.id),
     });
     groupSum += group;
     if (!noReserve.has(l.id)) reservable += group;
   });
+
+  if (dated.extra > 0) {
+    const g = dated.extra * n;
+    lines.push({ id: "noclegi_kalendarz", grupa: "Noclegi", pozycja: `Noclegi z kalendarza poza budżetem (${dated.extraNights.map((d) => d.slice(8, 10).replace(/^0/, "") + ".08").join(", ")})`,
+      jednostka: "os", kwota: dated.extra, perOs: g / payers, group: g, zrodlo: "Noce wpisane w kalendarzu, których budżet nie przewidywał.", status: "z kalendarza", factor: 1, rezerwa: true, kalendarz: true });
+    groupSum += g; reservable += g;
+  }
 
   // Rezygnacje: bilety ponad klauzulę przepadają.
   const LR = (model && model.loty_rezygnacje) || {};
@@ -231,7 +307,7 @@ export function computeCost(model, groups, choices, fujiOsob, people) {
     group: total * payers,
     fujiN, fujiAdd, fujiPer, grandGroup: total * payers + fujiAdd,
     n, gratis, payers, fleet, dropouts, lost, lostValue, lossPolicy: P.lossPolicy, minors: P.minors,
-    fixedGroup,
+    fixedGroup, dated,
   };
 }
 

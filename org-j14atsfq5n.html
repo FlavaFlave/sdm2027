@@ -48,6 +48,7 @@
     <button type="button" class="tab" data-tab="japonia">Japonia</button>
     <button type="button" class="tab" data-tab="korea">Korea</button>
     <button type="button" class="tab" data-tab="decyzje">Decyzje</button>
+    <button type="button" class="tab" data-tab="kalendarz">Hotele i kadra</button>
     <button type="button" class="tab" data-tab="uczestnicy">Uczestnicy</button>
     <button type="button" class="tab" data-tab="budzet">Budżet i wpłaty</button>
     <button type="button" class="tab" data-tab="checklista">Checklista</button>
@@ -192,6 +193,17 @@
     </section>
 
     <!-- Budżet: raty z udziałów Artura, kwoty z aktualnego scenariusza, status tylko zbiorczy. -->
+    <section id="kalendarz" class="panel" hidden aria-labelledby="h-kalendarz">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">Wpisy z palca, od razu w koszcie</p>
+          <h2 id="h-kalendarz">Hotele i kadra według dat</h2>
+          <p class="lead">Przypisz hotel do konkretnych nocy i przewodnika do konkretnych dni. Ceny, honoraria, noclegi i wyżywienie kadry od razu wchodzą do kosztu całego wyjazdu i ceny na płacącego, na wszystkich zakładkach.</p>
+        </div>
+        <div id="kalendarz-app"><p class="muted">Ładowanie…</p></div>
+      </div>
+    </section>
+
     <section id="uczestnicy" class="panel" hidden aria-labelledby="h-uczestnicy">
       <div class="wrap">
         <p class="kicker">Lista jadących · tylko organizatorzy</p>

@@ -1942,7 +1942,12 @@
         "jednostka": "os",
         "kwota": 450,
         "zrodlo": "[szacunek z pliku noclegów Groka, XI 2026] A: Iwaki ok. 200 zł + Akita ok. 50 zł + Iroha ok. 200 zł (z kolacją i śniadaniem); B: ok. 200 + 25 + 150 zł. Hotele zamiast ośrodków: decyzja „Noclegi na wschodzie”.",
-        "status": "szacunek"
+        "status": "szacunek",
+        "noce": [
+          "2027-08-02",
+          "2027-08-03",
+          "2027-08-04"
+        ]
       },
       {
         "id": "nocleg_seul",
@@ -1951,7 +1956,10 @@
         "jednostka": "os",
         "kwota": 150,
         "zrodlo": "[fakt: Artur, 27.11.2026] 150 zł/os za nocleg + śniadanie + obiad w Korei. Od 6.08 noclegi z pakietu B1+.",
-        "status": "oferta Artura"
+        "status": "oferta Artura",
+        "noce": [
+          "2027-08-05"
+        ]
       },
       {
         "id": "nocleg_extra",
@@ -1969,7 +1977,10 @@
         "jednostka": "os",
         "kwota": 150,
         "zrodlo": "[fakt: Artur, 27.11.2026] 150 zł/os za nocleg + śniadanie + obiad.",
-        "status": "oferta Artura"
+        "status": "oferta Artura",
+        "noce": [
+          "2027-08-10"
+        ]
       },
       {
         "id": "nocleg_nagasaki",
@@ -1978,7 +1989,14 @@
         "jednostka": "os",
         "kwota": 1800,
         "zrodlo": "plan z 15.11: ¥14–20 tys./noc; przyjęto ¥14 400 = 360 zł/noc.",
-        "status": "szacunek"
+        "status": "szacunek",
+        "noce": [
+          "2027-08-12",
+          "2027-08-13",
+          "2027-08-14",
+          "2027-08-15",
+          "2027-08-16"
+        ]
       },
       {
         "id": "nocleg_hiroszima",
@@ -1987,7 +2005,10 @@
         "jednostka": "os",
         "kwota": 450,
         "zrodlo": "plan z 15.11 i asystent: ¥16–22 tys.; przyjęto ¥18 000.",
-        "status": "szacunek"
+        "status": "szacunek",
+        "noce": [
+          "2027-08-17"
+        ]
       },
       {
         "id": "nocleg_osaka",
@@ -1996,7 +2017,11 @@
         "jednostka": "os",
         "kwota": 760,
         "zrodlo": "Przyjęto ¥15 200 = 380 zł/noc (do ofert).",
-        "status": "szacunek"
+        "status": "szacunek",
+        "noce": [
+          "2027-08-18",
+          "2027-08-19"
+        ]
       },
       {
         "id": "jedzenie_jp",
@@ -2182,7 +2207,11 @@
         "kadra_na_pojazd": 1,
         "zrodlo": "[fakt: sidae.com] standard to autokar 45-miejscowy; [zgaduję] liczba obejmuje kierowcę, czyli ok. 44 pasażerów. Mały bus ok. połowy ceny dużego [zgaduję]. Autokary w Korei tylko 4.08, 10.08 i 11.08 — w tygodniu ŚDM metro."
       }
-    }
+    },
+    "kurs_krw": 0.0028,
+    "kurs_krw_zrodlo": "[szacunek, XII 2026] 1 000 ₩ ≈ 2,80 zł; do aktualizacji przed płatnościami",
+    "kurs_usd": 3.75,
+    "wyzywienie_kadry_dzien": 112.5
   },
   "warianty": {
     "sen_tokio": {
@@ -3377,5 +3406,91 @@
     "2027-08-21": {
       "uwagi": "Bilety potwierdzone."
     }
+  },
+  "kalendarz": {
+    "hotele": [],
+    "kadra": [],
+    "kadra_zastepuje": true,
+    "kadra_zalozenie": [
+      {
+        "osoba": "Przewodnik 1",
+        "rola": "Japonia, wschód",
+        "od": "2027-08-02",
+        "do": "2027-08-05",
+        "honorarium": 40000,
+        "waluta": "JPY",
+        "honorarium_typ": "dzien",
+        "nocleg": "wlasny",
+        "nocleg_kwota": 12000,
+        "waluta_noc": "JPY",
+        "noce": 4,
+        "wyzywienie": 0,
+        "inne": "",
+        "waluta_inne": "JPY"
+      },
+      {
+        "osoba": "Przewodnik 1",
+        "rola": "Japonia, zachód",
+        "od": "2027-08-12",
+        "do": "2027-08-20",
+        "honorarium": 40000,
+        "waluta": "JPY",
+        "honorarium_typ": "dzien",
+        "nocleg": "wlasny",
+        "nocleg_kwota": 12000,
+        "waluta_noc": "JPY",
+        "noce": 9,
+        "wyzywienie": 0,
+        "inne": "",
+        "waluta_inne": "JPY"
+      },
+      {
+        "osoba": "Przewodnik 2",
+        "rola": "Japonia, wschód",
+        "od": "2027-08-02",
+        "do": "2027-08-05",
+        "honorarium": 40000,
+        "waluta": "JPY",
+        "honorarium_typ": "dzien",
+        "nocleg": "wlasny",
+        "nocleg_kwota": 12000,
+        "waluta_noc": "JPY",
+        "noce": 4,
+        "wyzywienie": 0,
+        "inne": "",
+        "waluta_inne": "JPY"
+      },
+      {
+        "osoba": "Przewodnik 2",
+        "rola": "Japonia, zachód",
+        "od": "2027-08-12",
+        "do": "2027-08-20",
+        "honorarium": 40000,
+        "waluta": "JPY",
+        "honorarium_typ": "dzien",
+        "nocleg": "wlasny",
+        "nocleg_kwota": 12000,
+        "waluta_noc": "JPY",
+        "noce": 9,
+        "wyzywienie": 0,
+        "inne": "",
+        "waluta_inne": "JPY"
+      },
+      {
+        "osoba": "Pilot w Korei",
+        "rola": "Korea, 4 dni (daty do ustalenia)",
+        "od": "2027-08-06",
+        "do": "2027-08-09",
+        "honorarium": 3480,
+        "waluta": "PLN",
+        "honorarium_typ": "calosc",
+        "nocleg": "brak",
+        "noce": "",
+        "wyzywienie": 0,
+        "inne": "",
+        "waluta_inne": "PLN"
+      }
+    ],
+    "kadra_zalozenie_uwaga": "Rozbicie pozycji Kadra z budżetu (37 280 zł): 2 przewodników × 13 dni × (40 000 ¥ honorarium + 12 000 ¥ nocleg i wyżywienie) + pilot w Korei ok. 3 480 zł."
   }
 }

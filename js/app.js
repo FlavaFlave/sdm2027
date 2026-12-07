@@ -7,8 +7,7 @@ import { $, $$, escapeHtml, formatZl, formatZlDelta, parseCsv, rowsToObjects, nu
 import {
   groupDecisions, defaultChoices, parseHash, writeHash, computeCost, baselineCost,
   activeEffects, applyDays, scenarioLogs, normalizeChoices, parseWplatySheet, parseChecklistSheet,
-  disabledGroups, defaultPeople, priceCurve,
-} from "./cost.js";
+  disabledGroups, defaultPeople, priceCurve, setDated, getDated } from "./cost.js";
 import { validateDays, dayChecksHtml, mealsHtml, renderFlags } from "./checks.js";
 import { setAppUrl, fetchTables, post, hasApp, askCred } from "./zapis.js";
 import { initZbiorka, setCostInfo } from "./zbiorka.js";
@@ -17,6 +16,7 @@ import { setDetailState, bindDayClicks, openDay } from "./details.js";
 import { tileHtml, bestPhoto } from "./tiles.js";
 import { getMaps, updateMap, visiblePlaces, routeLines, focusMap, isJapanPlace, isKoreaPlace, legendHtml, setView } from "./maps.js";
 import { renderBudget, resizeBudgetChart } from "./budget.js";
+import { renderKalendarz } from "./kalendarz.js";
 import { renderChecklist } from "./checklist.js";
 import { renderQuick } from "./quick.js";
 import { setOverrides, getOverrides } from "./cost.js";
@@ -874,6 +874,13 @@ async function main() {
   try { const o = JSON.parse(localStorage.getItem(OVR_KEY) || "{}"); if (o.v === data.meta.wersja_planu) { delete o.v; setOverrides(o); } } catch (_) {}
   const saveOvr = () => { try { localStorage.setItem(OVR_KEY, JSON.stringify({ ...getOverrides(), v: data.meta.wersja_planu })); } catch (_) {} };
   const base = (() => { const keep = getOverrides(); setOverrides({}); const b = baselineCost(data.model, groups); setOverrides(keep); return b; })();
+  const KAL_KEY = "sdm2027-org-kalendarz";
+  try {
+    const k = JSON.parse(localStorage.getItem(KAL_KEY) || "null");
+    const base0 = data.kalendarz || {};
+    setDated(k && (k.hotele || k.kadra) ? k : { hotele: base0.hotele || [], kadra: base0.kadra || [] });
+  } catch (_) { setDated({}); }
+  const onKalendarz = (next) => { setDated(next); try { localStorage.setItem(KAL_KEY, JSON.stringify(getDated())); } catch (_) {} applyAll(); };
   renderCredits(data.miejsca, data.meta);
   renderLogistyka(data);
   renderChecklist(data.checklista || [], data.meta);
@@ -949,6 +956,14 @@ async function main() {
     } });
     renderTimeline(days);
     renderBudget(data, cost);
+    const keepD = getDated();
+    const seedKadra = ((data.kalendarz || {}).kadra_zalozenie) || [];
+    setDated({ ...keepD, kadra: seedKadra });
+    const seedRows = computeCost(data.model, groups, choices, fujiOsob, people).dated.kadraRows;
+    setDated({});
+    const noCal = computeCost(data.model, groups, choices, fujiOsob, people).total;
+    setDated(keepD);
+    renderKalendarz(document.getElementById("kalendarz-app"), { cost, model: data.model, days, dated: keepD, deltaPerOs: cost.total - noCal, onChange: onKalendarz, seedKadra, seedRows });
 
     const jpVis = vis.filter(isJapanPlace);
     const krVis = vis.filter(isKoreaPlace);
