@@ -1,0 +1,44 @@
+/* Portal uczestnika */
+body.portal { background: #FFF8EA; }
+.pt-head { background: #F2C441; color: #101929; }
+.pt-head-in { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; }
+.pt-back { display: inline-flex; align-items: center; gap: 10px; color: #101929; font-weight: 900; text-decoration: none; letter-spacing: .02em; }
+.pt-back img { width: 40px; height: 40px; object-fit: contain; }
+.pt-out { background: none; border: 1px solid rgba(16,25,41,.35); border-radius: 999px; padding: 7px 14px; font: 700 .85rem Lato, sans-serif; color: #101929; cursor: pointer; }
+.pt-main { padding: 28px 0 40px; max-width: 820px; }
+.pt-main h1 { font-family: var(--font-serif); font-size: clamp(2rem, 6vw, 3rem); margin: 4px 0 14px; line-height: 1.05; }
+.pt-main h2 { font-family: var(--font-serif); font-size: 1.6rem; margin: 0; }
+.pt-card { background: white; border: 1px solid #ecdfc4; border-radius: 18px; padding: 20px 22px; margin: 0 0 16px; box-shadow: 0 2px 10px rgba(16,25,41,.04); }
+.pt-hello { margin: 0 0 18px; }
+.pt-progress { height: 12px; background: #efe3c5; border-radius: 999px; overflow: hidden; margin: 6px 0 10px; }
+.pt-progress div { height: 100%; background: linear-gradient(90deg, #A3303A, #F2C441); border-radius: 999px; }
+.pt-progtxt { margin: 0 0 6px; }
+.pt-braki { margin: 0 0 10px; padding-left: 20px; color: #5a3a10; }
+.pt-minor { background: #fde4cf; border-radius: 10px; padding: 10px 14px; font-size: .95rem; }
+.pt-gh { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 4px; }
+.pt-badge { font-size: .8rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: #fde4cf; color: #8a3b00; white-space: nowrap; }
+.pt-badge.ok { background: #dff0e3; color: #1f6b38; }
+.pt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; margin-top: 12px; }
+.pt-grid label { display: flex; flex-direction: column; gap: 5px; font-size: .88rem; color: #3a4152; font-weight: 700; }
+.pt-grid .wide, .pt-grid .pt-file, .pt-grid .pt-check, .pt-grid .pt-admin, .pt-grid .pt-ro { grid-column: 1 / -1; }
+.pt-grid input, .pt-grid select, .pt-grid textarea, .pt-row input { font: 400 1rem Lato, sans-serif; padding: 11px 12px; border: 1px solid #d9ccb0; border-radius: 10px; background: #fffdf8; color: #101929; width: 100%; box-sizing: border-box; }
+.pt-grid input:focus, .pt-grid select:focus, .pt-grid textarea:focus, .pt-row input:focus { outline: 2px solid #F2C441; border-color: #c9a227; }
+.pt-req { color: #A3303A; }
+.pt-row { display: flex; gap: 10px; flex-wrap: wrap; margin: 12px 0; }
+.pt-row input { flex: 1 1 220px; }
+.pt-save { margin: 14px 0 0; display: flex; align-items: center; gap: 12px; }
+.pt-saved, .pt-prog { font-size: .9rem; color: #1f6b38; }
+.pt-file { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 12px 14px; border: 1px dashed #d9ccb0; border-radius: 12px; }
+.pt-file.is-done { border-style: solid; border-color: #b9dcc3; background: #f3faf5; }
+.pt-file div { display: flex; flex-direction: column; gap: 2px; }
+.pt-file span { font-size: .88rem; color: #5a6070; }
+.pt-filebtn { background: #101929; color: #FFF8EA !important; padding: 10px 16px; border-radius: 999px; font-weight: 900 !important; cursor: pointer; font-size: .9rem !important; }
+.pt-check { flex-direction: row !important; align-items: flex-start; gap: 10px !important; font-weight: 400 !important; font-size: .95rem !important; color: #101929 !important; }
+.pt-check input { width: 22px; height: 22px; margin-top: 2px; flex: none; }
+.pt-ro { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid #efe6d2; font-size: .95rem; }
+.pt-ros { margin-top: 10px; }
+.pt-msg { background: #fde4cf; padding: 10px 14px; border-radius: 10px; }
+.pt-info { background: #eef5ef; padding: 10px 14px; border-radius: 10px; }
+.pt-reg summary { cursor: pointer; font-weight: 700; color: #101929; }
+.pt-foot { padding: 0 0 40px; max-width: 820px; }
+@media (max-width: 620px) { .pt-grid { grid-template-columns: 1fr; } .pt-card { padding: 16px; } }

@@ -3,7 +3,10 @@
     "opis": "Dane publiczne: plan dzień po dniu, miejsca i warianty trasy. Koszty, decyzje i ustawienia organizatorów są w osobnym pliku.",
     "wersja_planu": "4.12.2026 — Yamanaka 12:30, Akita niepotwierdzona, Konagai",
     "planAppUrl": "",
-    "planAppUrl_uwaga": "Adres skryptu Zapis.gs (/exec). Strona jadących pyta go tylko o zatwierdzone opcje (?action=plan). Pusty = plan wstępny."
+    "planAppUrl_uwaga": "Adres skryptu Zapis.gs (/exec). Strona jadących pyta go tylko o zatwierdzone opcje (?action=plan). Pusty = plan wstępny.",
+    "portalAppUrl": "",
+    "portalAppUrl_uwaga": "Adres skryptu Portal.gs (/exec). Pusty = portal uczestnika pokazuje, że jeszcze nie działa.",
+    "portalAdministrator": "[DO UZUPEŁNIENIA: kto jest administratorem danych, np. parafia / wspólnota, adres, kontakt]"
   },
   "dni": [
     {
