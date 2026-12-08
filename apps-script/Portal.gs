@@ -92,7 +92,7 @@ function onOpen() {
     .addItem("Nowy kod dla zaznaczonych (stary link przestaje działać)", "menuRevoke")
     .addSeparator()
     .addItem("Przelicz braki", "menuBraki")
-    .addItem("Ujednolić numery telefonów", "menuPhones")
+    .addItem("Ujednolić telefony i daty", "menuPhones")
     .addItem("Karta wyjazdowa PDF dla zaznaczonych", "menuKarta")
     .addToUi();
 }
@@ -155,6 +155,22 @@ function asText_(v) {
   return v == null ? "" : String(v).trim();
 }
 
+// Data zawsze jako tekst RRRR-MM-DD. Arkusz potrafi zamienić datę na liczbę (np. 27867)
+// albo zostawić „8.12.2013” jako tekst. Tu sprowadzamy każdy z tych zapisów do jednego.
+function normDate_(v) {
+  if (v instanceof Date) return Utilities.formatDate(v, "Europe/Warsaw", "yyyy-MM-dd");
+  if (typeof v === "number" || /^\d{4,5}(\.0+)?$/.test(String(v).trim())) {
+    const n = Number(v);
+    if (n > 1000 && n < 80000) return new Date(Date.UTC(1899, 11, 30) + Math.round(n) * 86400000).toISOString().slice(0, 10);
+  }
+  const t = String(v == null ? "" : v).trim();
+  let m = t.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+  if (m) return `${m[1]}-${m[2].padStart(2, "0")}-${m[3].padStart(2, "0")}`;
+  m = t.match(/^(\d{1,2})[.\/-](\d{1,2})[.\/-](\d{4})$/);
+  if (m) return `${m[3]}-${m[2].padStart(2, "0")}-${m[1].padStart(2, "0")}`;
+  return t;
+}
+
 function normEmail_(e) { return String(e || "").trim().toLowerCase(); }
 
 // Telefon w jednym formacie: +48 600 100 200 (polskie 9 cyfr), inne kraje: +kod i reszta cyframi.
@@ -203,7 +219,7 @@ function minorOf_(rec) {
 
 function braki_(rec) {
   const minor = minorOf_(rec);
-  return FIELDS.filter((f) => f.req === "all" || (f.req === "minor" && minor !== false))
+  return FIELDS.filter((f) => f.req === "all" || (f.req === "minor" && minor === true))
     .filter((f) => f.type === "check" ? rec[f.key] !== true : !rec[f.key])
     .map((f) => f.label);
 }
@@ -212,7 +228,7 @@ function record_(r, col) {
   const rec = {};
   FIELDS.forEach((f) => {
     const v = get_(r, col, f.header);
-    rec[f.key] = f.type === "check" ? (v === true || /^TAK/i.test(String(v))) : asText_(v);
+    rec[f.key] = f.type === "check" ? (v === true || /^TAK/i.test(String(v))) : f.type === "date" ? normDate_(v) : asText_(v);
   });
   rec._wiek = asText_(get_(r, col, TECH.wiek));
   return rec;
@@ -324,7 +340,16 @@ function menuPhones() {
     const v = r[c]; const nv = normPhone_(v);
     if (nv && String(v) !== nv) { setText_(d.sh, i + 2, c, nv); n++; }
   });
-  SpreadsheetApp.getUi().alert(`Ujednolicone numery: ${n}. Format: +48 600 100 200.`);
+  FIELDS.filter((f) => f.type === "date").forEach((f) => {
+    const dc = d.col[f.header];
+    d.values.forEach((r, i) => {
+      const v = r[dc]; if (v === "" || v == null) return;
+      const nv = normDate_(v);
+      if (/^\d{4}-\d{2}-\d{2}$/.test(nv) && String(v) !== nv) { setText_(d.sh, i + 2, dc, nv); n++; }
+    });
+  });
+  menuBraki(true);
+  SpreadsheetApp.getUi().alert(`Ujednolicone wpisy: ${n}. Telefony: +48 600 100 200, daty: RRRR-MM-DD.`);
 }
 
 function menuBraki(silent) {
@@ -488,10 +513,11 @@ function apiSave_(q) {
     if (f.key === "email") val = normEmail_(val);
     if (f.key === "telefon" || f.key === "opiekun_telefon") val = normPhone_(val);
     if (f.key === "opiekun_email") val = normEmail_(val);
+    if (f.type === "date") val = normDate_(val);
     if (f.type === "select" && val && !(f.options || []).includes(val)) return;
     const old = f.type === "check" ? (before[k] ? "TAK" : "") : before[k];
     if (String(old) === String(val)) return;
-    if (/telefon/.test(f.key)) setText_(p.sh, p.row, p.col[f.header], val); else p.sh.getRange(p.row, p.col[f.header] + 1).setValue(val);
+    if (/telefon/.test(f.key) || f.type === "date") setText_(p.sh, p.row, p.col[f.header], val); else p.sh.getRange(p.row, p.col[f.header] + 1).setValue(val);
     changed.push(f.header);
   });
   if (changed.length) {

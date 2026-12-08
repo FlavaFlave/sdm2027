@@ -51,7 +51,7 @@ Zanim wyślesz:
 
 - **Zgłoszenia** osób spoza listy trafiają do zakładki „Zgłoszenia”. Jeśli osoba jest prawdziwym uczestnikiem, dopisz ją do „Uczestnicy”, nadaj kod i wyślij link poleceniem „Wyślij link do zaznaczonych wierszy”.
 - **Kolumna „braki”** przelicza się sama po każdej zmianie uczestnika. Ręcznie: „Przelicz braki”.
-- **Telefony:** „Ujednolić numery telefonów” zamienia wszystkie numery na format +48 600 100 200 i zapisuje je jako tekst, więc plus już nie psuje komórki. Nowe numery (import i portal) zapisują się tak same. Ręcznie wpisując numer z plusem, zacznij od apostrofu: '+48 600 100 200.
+- **Telefony:** „Ujednolić telefony i daty” zamienia numery na format +48 600 100 200, a daty na RRRR-MM-DD, i zapisuje je jako tekst, więc plus już nie psuje komórki. Nowe numery (import i portal) zapisują się tak same. Ręcznie wpisując numer z plusem, zacznij od apostrofu: '+48 600 100 200.
 - **Zgubiony lub przekazany link:** zaznacz wiersz, „Nowy kod dla zaznaczonych”, potem „Wyślij link do zaznaczonych wierszy”. Stary link przestaje działać.
 - **Imiona jak w paszporcie:** uczestnik wpisuje imię, drugie imię i nazwisko dokładnie jak w paszporcie. Kolumna „imię i nazwisko jak w paszporcie” składa się sama. Kolumna „nazwa z listy” pamięta zapis z listy Artura, więc ponowny import nie zrobi duplikatu po poprawce imienia.
 - **Rodzic:** cztery osobne kolumny (imię, nazwisko, telefon, e-mail). Pokazują się w portalu tylko osobom, które w dniu wylotu będą mieć mniej niż 18 lat.

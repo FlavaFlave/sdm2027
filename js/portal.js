@@ -109,12 +109,12 @@ let STATE = null;
 
 function fieldHtml(f, v, minor) {
   const req = f.req === "all" || f.req === "minor";
-  const mo = f.req === "minor" ? ` data-minor${minor === false ? " hidden" : ""}` : "";
+  const mo = f.req === "minor" ? ` data-minor${minor !== true ? " hidden" : ""}` : "";
   const star = req ? ` <span class="pt-req" title="wymagane">*</span>` : "";
   const id = "f-" + f.key;
   if (!f.edit) return `<div class="pt-ro"><span>${escapeHtml(f.label)}</span><b>${escapeHtml(v || "jeszcze brak")}</b></div>`;
   if (f.type === "file") {
-    const dl = f.key === "f_zgoda" ? `<button type="button" class="pt-filebtn pt-dl" data-pdf>Pobierz zgodę do podpisu</button>` : "";
+    const dl = f.key === "f_zgoda" ? `<button type="button" class="pt-filebtn pt-dl" data-pdf>Pobierz szablon zgody</button>` : "";
     return `<div class="pt-file ${v ? "is-done" : ""}"${mo}>
       <div><b>${escapeHtml(f.label)}${star}</b><span>${v ? "Wgrany. Możesz wgrać nowy, jeśli trzeba." : "Jeszcze nie wgrany."}</span></div>
       ${dl}<label class="pt-filebtn">${v ? "Wgraj ponownie" : "Wgraj plik"}<input type="file" data-file="${f.key}" accept="${escapeHtml(f.accept || "image/*")}" hidden></label>
@@ -162,19 +162,21 @@ function download(name, b64data) {
 
 function render() {
   const { data, fields, braki, minor } = STATE;
-  const all = fields.filter((f) => f.req === "all" || (f.req === "minor" && minor !== false));
+  const all = fields.filter((f) => f.req === "all" || (f.req === "minor" && minor === true));
   const done = all.length - braki.length;
   const pct = Math.round((done / Math.max(1, all.length)) * 100);
   const groups = GROUPS.map(([g, title, lead]) => {
     const fs = fields.filter((f) => f.group === g);
-    const inner = g === "zgody" && minor === true ? parentBox() : fs.map((f) => fieldHtml(f, data[f.key], minor)).join("");
+    const inner = g === "zgody" && minor === true ? parentBox()
+      : g === "zgody" && minor == null ? `<p class="wide">Najpierw wpisz i zapisz datę urodzenia w sekcji „Twoje dane”. Jeśli 1 sierpnia 2027 będziesz mieć 18 lat, zgody zaznaczasz sam. Jeśli nie, wyślemy prośbę o zgodę do rodzica.</p>`
+      : fs.map((f) => fieldHtml(f, data[f.key], minor)).join("");
     if (!inner.trim()) return "";
     const missing = fs.filter((f) => braki.includes(f.label)).length;
     return `<section class="pt-card" data-g="${g}">
       <div class="pt-gh"><h2>${escapeHtml(title)}</h2>${missing ? `<span class="pt-badge">brakuje ${missing}</span>` : `<span class="pt-badge ok">gotowe</span>`}</div>
       ${lead ? `<p class="muted">${escapeHtml(lead)}</p>` : ""}
       <div class="pt-grid">${inner}</div>
-      ${g !== "pliki" && !(g === "zgody" && minor === true) ? `<p class="pt-save"><button class="pg-btn" type="button" data-save="${g}">Zapisz</button> <span class="pt-saved" data-saved="${g}"></span></p>` : ""}
+      ${g !== "pliki" && !(g === "zgody" && minor !== false) ? `<p class="pt-save"><button class="pg-btn" type="button" data-save="${g}">Zapisz</button> <span class="pt-saved" data-saved="${g}"></span></p>` : ""}
     </section>`;
   }).join("");
   const ro = fields.filter((f) => !f.edit && data[f.key]);
@@ -203,7 +205,7 @@ function bind() {
   const du = app.querySelector('[data-k="data_ur"]');
   if (du) du.addEventListener("change", () => {
     const m = minorFrom(du.value);
-    app.querySelectorAll("[data-minor]").forEach((el) => (el.hidden = m === false));
+    app.querySelectorAll("[data-minor]").forEach((el) => (el.hidden = m !== true));
   });
   const pb = app.querySelector("[data-parent]");
   if (pb) pb.addEventListener("click", async () => {
