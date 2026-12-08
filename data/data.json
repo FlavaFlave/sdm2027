@@ -149,7 +149,7 @@
       "km": "250 + 110",
       "czas_h": "ok. 6 jazdy",
       "miejsca": "nikko,yamanaka,haneda,gimpo,mapo",
-      "status": "Msza u sióstr: wstępnie 12:30 (siostry proponują 9:00–11:00 albo od 12:30; Dorota Hałasa, 4.12.2026). Warunek: lot do Seulu nie wcześniej niż ok. 19:30. Lot do zablokowania.",
+      "status": "POTWIERDZONE (8.12.2026): Eucharystia u sióstr salezjanek na odpust Matki Bożej Śnieżnej. Godzina 12:30 według ustaleń Doroty Hałasy z 4.12.2026. Warunek: lot do Seulu nie wcześniej niż ok. 19:30. Lot do zablokowania.",
       "posilki": {
         "sniadanie": {
           "gdzie": "w autokarze (z hotelu)",
@@ -1622,22 +1622,23 @@
     },
     {
       "id": "yamanaka",
-      "nazwa": "Yamanakako — siostry salezjanki (Matka Boża Śnieżna)",
+      "nazwa": "Yamanakako, siostry salezjanki (Matka Boża Śnieżna)",
       "kraj": "Japonia",
       "lat": 35.4096,
       "lng": 138.8745,
       "typ": "kosciol",
       "dni": "5.08 (w ścieżce B także nocleg 4/5.08)",
-      "opis": "Dom sióstr salezjanek pod wezwaniem Matki Bożej Śnieżnej w Yamanaka nad jeziorem Yamanaka, u stóp Fuji, z centrum duchowości (spotkania dla młodzieży odbywały się tu także w sierpniu). 5 sierpnia to wspomnienie Matki Bożej Śnieżnej — odpust domu. Położenie na mapie przybliżone.",
-      "zwiedzamy": "Msza na odpust 5.08, modlitwa z widokiem na Fuji (przy dobrej pogodzie), obiad nad jeziorem.",
+      "opis": "Klasztor Matki Bożej Śnieżnej (jap. サレジアン・シスターズ山中雪の聖母修道院, Yamanaka Yuki no Seibo Shūdōin): dom zakonny i centrum duchowości Córek Maryi Wspomożycielki (siostry salezjanki, FMA) w Yamanakako w prefekturze Yamanashi, nad jeziorem Yamanaka u stóp Fuji. 5 sierpnia to wspomnienie Matki Bożej Śnieżnej, odpust domu. Eucharystia potwierdzona 8.12.2026. Położenie na mapie przybliżone.",
+      "zwiedzamy": "Eucharystia odpustowa 5.08 (potwierdzona), modlitwa z widokiem na Fuji (przy dobrej pogodzie), obiad nad jeziorem.",
       "zdjecie_url": "",
       "zdjecie_zrodlo": "",
       "szczegoly": {
-        "co": "Dom sióstr salezjanek i centrum duchowości nad jeziorem Yamanaka.",
-        "dlaczego": "Ostatnia Msza w Japonii przed ŚDM, w dniu odpustu domu — zawierzenie grupy Maryi przed Seulem.",
+        "co": "Dom sióstr salezjanek (FMA) i centrum duchowości nad jeziorem Yamanaka.",
+        "dlaczego": "Ostatnia Msza w Japonii przed ŚDM, w dniu odpustu domu: zawierzenie grupy Maryi przed Seulem.",
         "robimy": "Msza odpustowa, krótka modlitwa nad jeziorem, obiad, wyjazd na Hanedę.",
-        "praktyczne": "Godzinę Mszy i miejsce dla 90 osób trzeba uzgodnić z siostrami."
-      }
+        "praktyczne": "Eucharystia potwierdzona. Do ustalenia z siostrami: miejsce dla ok. 95 osób, śpiew i czytania po japońsku, parking dla dwóch autokarów."
+      },
+      "www": "https://salesian-sisters.jp/about/sisters-japan/"
     },
     {
       "id": "okago",
@@ -1915,7 +1916,7 @@
             }
           },
           "sens": "Wschód słońca na Fuji albo odpust u sióstr — i lot do Seulu.",
-          "status": "Msza u sióstr: wstępnie 12:30 (Dorota Hałasa, 4.12.2026). Bez wejścia na Fuji możliwa też 9:00 (nocleg nad tym samym jeziorem)."
+          "status": "POTWIERDZONE (8.12.2026): Eucharystia u sióstr salezjanek, 12:30, już razem z wchodzącymi na Fuji."
         }
       }
     },
