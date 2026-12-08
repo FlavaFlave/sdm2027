@@ -231,3 +231,5 @@
 .kb-letter { margin: 22px 0; padding: 18px 22px; background: #fffaf0; border-left: 4px solid #a3303a; border-radius: 0 12px 12px 0; }
 .kb-letter p { font-family: var(--font-serif); font-style: italic; font-size: 1.3rem; line-height: 1.45; margin: 0 0 10px; }
 .kb-letter cite { font-style: normal; font-size: .85rem; color: #5a6070; }
+
+.planeta-open { font-family: var(--font-serif); font-style: italic; font-size: 1.35rem; margin: 4px 0 14px; max-width: 760px; color: var(--navy); }
