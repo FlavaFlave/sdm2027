@@ -4,9 +4,9 @@
     "wersja_planu": "4.12.2026 — Yamanaka 12:30, Akita niepotwierdzona, Konagai",
     "planAppUrl": "",
     "planAppUrl_uwaga": "Adres skryptu Zapis.gs (/exec). Strona jadących pyta go tylko o zatwierdzone opcje (?action=plan). Pusty = plan wstępny.",
-    "portalAppUrl": "",
+    "portalAppUrl": "https://script.google.com/macros/s/AKfycbwa88Lh6Fl549UcqUOq7K6pP-fROygZ5FsjMlN0yKJ199NLiADbjgoeMGCq-UnHwA7r/exec",
     "portalAppUrl_uwaga": "Adres skryptu Portal.gs (/exec). Pusty = portal uczestnika pokazuje, że jeszcze nie działa.",
-    "portalAdministrator": "[DO UZUPEŁNIENIA: kto jest administratorem danych, np. parafia / wspólnota, adres, kontakt]"
+    "portalAdministrator": "Parafia Rzymskokatolicka św. Zygmunta w Warszawie, pl. Konfederacji 55, 01-834 Warszawa (kancelaria: ul. Gustawa Daniłowskiego 64, 01-833 Warszawa), tel. 22 834 29 14, e-mail: parafia.sw.zygmunta@gmail.com. Kontakt w sprawach danych: ks. Wojciech Prostko, tel. 506 056 446, e-mail: wojciech.prostko94@gmail.com"
   },
   "dni": [
     {

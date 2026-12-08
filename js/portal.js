@@ -9,6 +9,20 @@ const app = document.getElementById("pt-app");
 const outBtn = document.getElementById("pt-out");
 let API = "", ADMIN = "";
 
+// Klauzula informacyjna (art. 8 Dekretu KEP). Ta sama treść co w dokumentacji ochrony danych.
+function clauseHtml(minor) {
+  return `<details class="pt-clause" open>
+    <summary>Informacja o danych osobowych (przeczytaj przed zaznaczeniem)</summary>
+    ${minor ? `<p class="pt-minor">Za osobę niepełnoletnią zgody zaznacza rodzic lub opiekun prawny.</p>` : ""}
+    <p><b>Kto przetwarza dane.</b> Administrator: ${escapeHtml(ADMIN)}.</p>
+    <p><b>Po co.</b> Wyłącznie organizacja pielgrzymki do Japonii i Korei na ŚDM Seul 2027: bilety, noclegi, transport, ubezpieczenie i opieka w czasie wyjazdu.</p>
+    <p><b>Na jakiej podstawie.</b> Twoje zgłoszenie i zgody poniżej. Dane o zdrowiu i diecie tylko za Twoją wyraźną zgodą.</p>
+    <p><b>Komu je przekażemy.</b> Liniom lotniczym, hotelom, przewoźnikom, przewodnikom, organizatorom ŚDM i ubezpieczycielowi, a w nagłej sytuacji służbom medycznym. Część z nich działa w Japonii i Korei Południowej; dla obu krajów Komisja Europejska uznała, że chronią dane na poziomie porównywalnym z Unią. Dane leżą w usługach Google.</p>
+    <p><b>Jak długo.</b> Do 3 miesięcy po powrocie, potem je usuwamy. Dłużej tylko dokumenty, które trzeba przechowywać z mocy prawa.</p>
+    <p><b>Twoje prawa.</b> Możesz zobaczyć, poprawić i usunąć swoje dane, ograniczyć ich użycie i w każdej chwili wycofać zgodę. Bez danych kontaktowych i paszportowych nie kupimy biletu. Możesz złożyć skargę do Kościelnego Inspektora Ochrony Danych.</p>
+  </details>`;
+}
+
 const GROUPS = [
   ["dane", "Twoje dane", "Sprawdź, czy wszystko się zgadza. Jeśli coś jest nie tak, popraw."],
   ["paszport", "Paszport", "Dane muszą być dokładnie takie jak w paszporcie, bo na ich podstawie kupujemy bilety i rezerwujemy noclegi."],
@@ -105,8 +119,7 @@ function fieldHtml(f, v, minor) {
       <span class="pt-prog" data-prog="${f.key}"></span>
     </div>`;
   }
-  if (f.type === "check") return `<label class="pt-check"><input type="checkbox" id="${id}" data-k="${f.key}"${v ? " checked" : ""}> <span>${escapeHtml(f.label)}${star}</span></label>
-      <p class="muted small pt-admin">Administrator danych: ${escapeHtml(ADMIN)}. Dane służą wyłącznie organizacji wyjazdu (bilety, noclegi, ubezpieczenie, bezpieczeństwo) i zostaną usunięte po jego zakończeniu, z wyjątkiem tego, co trzeba przechowywać z mocy prawa.</p>`;
+  if (f.type === "check") return `${f.key === "rodo" ? clauseHtml(minor) : ""}<label class="pt-check"><input type="checkbox" id="${id}" data-k="${f.key}"${v ? " checked" : ""}> <span>${escapeHtml(f.label)}${star}</span></label>`;
   if (f.type === "textarea") return `<label class="wide"><span>${escapeHtml(f.label)}${star}</span><textarea id="${id}" data-k="${f.key}" rows="3">${escapeHtml(v || "")}</textarea></label>`;
   if (f.type === "select") return `<label><span>${escapeHtml(f.label)}${star}</span><select id="${id}" data-k="${f.key}"><option value="">wybierz</option>${(f.options || []).map((o) => `<option${o === v ? " selected" : ""}>${escapeHtml(o)}</option>`).join("")}</select></label>`;
   const type = f.type === "date" ? "date" : f.key === "email" ? "email" : f.key === "telefon" ? "tel" : "text";

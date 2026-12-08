@@ -43,7 +43,9 @@ const FIELDS = [
   { key: "opiekun", header: "opiekun", label: "Rodzic lub opiekun prawny (imię, nazwisko, telefon, e-mail)", edit: true, req: "minor", group: "bezp" },
   { key: "dieta", header: "uwagi zdrowotne/dieta", label: "Zdrowie, alergie, dieta, stałe leki (wpisz „brak”, jeśli nic)", edit: true, req: "all", group: "bezp", type: "textarea" },
   { key: "koszulka", header: "rozmiar koszulki", label: "Rozmiar koszulki / bluzy", edit: true, req: "all", group: "inne", type: "select", options: ["XS", "S", "M", "L", "XL", "XXL", "3XL"] },
-  { key: "rodo", header: "zgoda RODO", label: "Przeczytałem/am informację o danych osobowych i zgadzam się na ich przetwarzanie na potrzeby wyjazdu", edit: true, req: "all", group: "zgody", type: "check" },
+  { key: "rodo", header: "zgoda RODO", label: "Przeczytałem/am informację o danych osobowych i zgadzam się na przetwarzanie moich danych w celu organizacji pielgrzymki ŚDM 2027", edit: true, req: "all", group: "zgody", type: "check" },
+  { key: "zgoda_zdrowie", header: "zgoda zdrowie", label: "Zgadzam się na przetwarzanie informacji o moim zdrowiu, alergiach, lekach i diecie oraz na przekazanie ich, w niezbędnym zakresie, hotelom, przewoźnikom i służbom medycznym, także w Japonii i Korei", edit: true, req: "all", group: "zgody", type: "check" },
+  { key: "zgoda_przekazanie", header: "zgoda przekazanie", label: "Zgadzam się na przekazanie moich danych liniom lotniczym, hotelom, przewoźnikom, przewodnikom i ubezpieczycielowi, także w Japonii i Korei Południowej", edit: true, req: "all", group: "zgody", type: "check" },
   // Pliki (wartość w arkuszu = link do pliku na Dysku)
   { key: "f_zdjecie", header: "zdjęcie (plik)", label: "Zdjęcie twarzy (jak do dokumentu, jasne tło)", edit: true, req: "all", group: "pliki", type: "file", accept: "image/*" },
   { key: "f_paszport", header: "skan paszportu (plik)", label: "Zdjęcie lub skan strony paszportu ze zdjęciem", edit: true, req: "all", group: "pliki", type: "file", accept: "image/*,application/pdf" },
@@ -62,6 +64,7 @@ const TECH = {
   changes: "zmiany uczestnika",
   braki: "braki",
   minor: "niepełnoletni",
+  wiek: "wiek (z listy)",
 };
 
 /* ───────────── menu w arkuszu ───────────── */
@@ -75,8 +78,10 @@ function onOpen() {
     .addItem("4. Wyślij link testowo do mnie", "menuSendTest")
     .addItem("5. Wyślij linki wszystkim, którym jeszcze nie wysłano", "menuSendAll")
     .addItem("Wyślij link do zaznaczonych wierszy", "menuSendSelected")
+    .addItem("Nowy kod dla zaznaczonych (stary link przestaje działać)", "menuRevoke")
     .addSeparator()
     .addItem("Przelicz braki", "menuBraki")
+    .addItem("Ujednolić numery telefonów", "menuPhones")
     .addItem("Karta wyjazdowa PDF dla zaznaczonych", "menuKarta")
     .addToUi();
 }
@@ -92,10 +97,12 @@ function headers_(sh) {
 }
 
 function ensureColumns_(sh) {
-  const want = [TECH.id, ...FIELDS.map((f) => f.header), TECH.minor, TECH.braki, TECH.token, TECH.sent, TECH.last, TECH.changes];
+  const want = [TECH.id, ...FIELDS.map((f) => f.header), TECH.minor, TECH.wiek, TECH.braki, TECH.token, TECH.sent, TECH.last, TECH.changes];
   let h = headers_(sh);
   if (h.length === 1 && h[0] === "") h = [];
   const missing = want.filter((w) => !h.includes(w));
+  const ph = h.indexOf("telefon");
+  if (ph >= 0) sh.getRange(2, ph + 1, Math.max(1, sh.getMaxRows() - 1), 1).setNumberFormat("@");
   if (missing.length) {
     sh.getRange(1, h.length + 1, 1, missing.length).setValues([missing]);
     sh.getRange(1, 1, 1, h.length + missing.length).setFontWeight("bold");
@@ -130,6 +137,32 @@ function asText_(v) {
 
 function normEmail_(e) { return String(e || "").trim().toLowerCase(); }
 
+// Telefon w jednym formacie: +48 600 100 200 (polskie 9 cyfr), inne kraje: +kod i reszta cyframi.
+// Zapisywany jako tekst, więc plus na początku nie psuje arkusza.
+function normPhone_(p) {
+  let s = String(p == null ? "" : p).trim();
+  if (!s) return "";
+  s = s.replace(/^'+/, "");
+  let d = s.replace(/[^0-9+]/g, "");
+  if (d.startsWith("00")) d = "+" + d.slice(2);
+  if (!d.startsWith("+")) {
+    if (d.length === 9) d = "+48" + d;
+    else if (d.length === 11 && d.startsWith("48")) d = "+" + d;
+    else return s; // nie zgadujemy: zostawiamy tak, jak wpisano
+  }
+  const digits = d.slice(1).replace(/\D/g, "");
+  if (digits.startsWith("48") && digits.length === 11) return "+48 " + digits.slice(2, 5) + " " + digits.slice(5, 8) + " " + digits.slice(8);
+  if (digits.startsWith("81") && digits.length >= 11) return "+81 " + digits.slice(2);
+  if (digits.startsWith("82") && digits.length >= 10) return "+82 " + digits.slice(2);
+  return "+" + digits;
+}
+
+function setText_(sh, row, colIdx, val) {
+  const r = sh.getRange(row, colIdx + 1);
+  r.setNumberFormat("@");
+  r.setValue(val);
+}
+
 function isMinor_(dateStr) {
   if (!dateStr) return null;
   const b = new Date(dateStr), t = new Date(CONFIG.TRIP_START);
@@ -139,10 +172,19 @@ function isMinor_(dateStr) {
   return age < 18;
 }
 
+// Niepełnoletni: z daty urodzenia, a gdy jej brak, z wieku z listy (wiek z grudnia 2026).
+function minorOf_(rec) {
+  const m = isMinor_(rec.data_ur);
+  if (m != null) return m;
+  const w = parseInt(rec._wiek, 10);
+  if (!isNaN(w)) { if (w >= 18) return false; if (w <= 16) return true; }
+  return null;
+}
+
 function braki_(rec) {
-  const minor = isMinor_(rec.data_ur);
+  const minor = minorOf_(rec);
   return FIELDS.filter((f) => f.req === "all" || (f.req === "minor" && minor !== false))
-    .filter((f) => f.type === "check" ? rec[f.key] !== true && rec[f.key] !== "TAK" : !rec[f.key])
+    .filter((f) => f.type === "check" ? rec[f.key] !== true : !rec[f.key])
     .map((f) => f.label);
 }
 
@@ -150,8 +192,9 @@ function record_(r, col) {
   const rec = {};
   FIELDS.forEach((f) => {
     const v = get_(r, col, f.header);
-    rec[f.key] = f.type === "check" ? (v === true || String(v).toUpperCase() === "TAK") : asText_(v);
+    rec[f.key] = f.type === "check" ? (v === true || /^TAK/i.test(String(v))) : asText_(v);
   });
+  rec._wiek = asText_(get_(r, col, TECH.wiek));
   return rec;
 }
 
@@ -162,12 +205,12 @@ function findByToken_(token) {
   return i < 0 ? null : { ...d, i, row: i + 2, r: d.values[i] };
 }
 
-function findByEmail_(email) {
+function findAllByEmail_(email) {
   const e = normEmail_(email);
   if (!e) return null;
   const d = rows_();
-  const i = d.values.findIndex((r) => normEmail_(get_(r, d.col, "email")) === e);
-  return i < 0 ? null : { ...d, i, row: i + 2, r: d.values[i] };
+  const idx = d.values.map((r, i) => (normEmail_(get_(r, d.col, "email")) === e ? i : -1)).filter((i) => i >= 0);
+  return idx.length ? { ...d, idx } : null;
 }
 
 function newToken_() {
@@ -188,31 +231,55 @@ function menuImport() {
   const ix = (names) => H.findIndex((x) => names.includes(x));
   const iI = ix(["imię", "imie"]), iN = ix(["nazwisko"]), iM = ix(["mail", "email", "e-mail"]), iT = ix(["telefon", "tel"]), iP = ix(["parafia", "wspólnota", "wspólnota/miasto"]);
   if (iI < 0 || iN < 0) { ui.alert("W zakładce „Import” brakuje kolumn Imię i Nazwisko."); return; }
+  const iW = ix(["wiek"]);
   const d = rows_();
-  const known = new Set(d.values.map((r) => normEmail_(get_(r, d.col, "email"))).filter(Boolean));
-  const knownName = new Set(d.values.map((r) => (asText_(get_(r, d.col, "imię")) + " " + asText_(get_(r, d.col, "nazwisko"))).toLowerCase()));
-  let n = d.values.length, added = 0, skipped = 0;
+  const nameKey = (a, b) => (String(a || "").trim() + " " + String(b || "").trim()).toLowerCase().replace(/\s+/g, " ");
+  const byName = {};
+  d.values.forEach((r, i) => { byName[nameKey(get_(r, d.col, "imię"), get_(r, d.col, "nazwisko"))] = i; });
+  let n = d.values.length, added = 0, skipped = 0, ages = 0;
   const out = [];
   v.slice(1).forEach((r) => {
     const imie = String(r[iI] || "").trim(), nazw = String(r[iN] || "").trim();
     if (!imie && !nazw) return;
     const email = iM >= 0 ? normEmail_(r[iM]) : "";
-    const full = (imie + " " + nazw).toLowerCase();
-    if ((email && known.has(email)) || knownName.has(full)) { skipped++; return; }
+    const wiek = iW >= 0 ? String(r[iW] || "").trim().replace(/[^0-9]/g, "") : "";
+    const k = nameKey(imie, nazw);
+    // Ta sama osoba = to samo imię i nazwisko. Wspólny mail rodziny jest dozwolony.
+    if (k in byName) {
+      skipped++;
+      const i = byName[k];
+      if (i != null && i < d.values.length && wiek && !get_(d.values[i], d.col, TECH.wiek)) { d.sh.getRange(i + 2, d.col[TECH.wiek] + 1).setValue(wiek); ages++; }
+      return;
+    }
     const row = new Array(d.h.length).fill("");
     n++;
     row[d.col[TECH.id]] = "P-" + String(n).padStart(3, "0");
     row[d.col["imię"]] = imie; row[d.col["nazwisko"]] = nazw;
     if (email) row[d.col["email"]] = email;
-    if (iT >= 0) row[d.col["telefon"]] = String(r[iT] || "").trim();
+    if (iT >= 0) row[d.col["telefon"]] = normPhone_(r[iT]);
     if (iP >= 0) row[d.col["wspólnota/miasto"]] = String(r[iP] || "").trim();
+    if (wiek) row[d.col[TECH.wiek]] = wiek;
     row[d.col[TECH.token]] = newToken_();
     out.push(row); added++;
-    if (email) known.add(email); knownName.add(full);
+    byName[k] = null;
   });
   if (out.length) d.sh.getRange(d.sh.getLastRow() + 1, 1, out.length, d.h.length).setValues(out);
   menuBraki(true);
-  ui.alert(`Dodano: ${added}. Pominięto (już są): ${skipped}.`);
+  ui.alert(`Dodano: ${added}. Pominięto (już są na liście): ${skipped}. Uzupełniony wiek: ${ages}.`);
+}
+
+function menuRevoke() {
+  const d = rows_(); const ui = SpreadsheetApp.getUi();
+  const rl = d.sh.getActiveRangeList(); if (!rl) return ui.alert("Zaznacz wiersze uczestników.");
+  const rowsSel = [];
+  rl.getRanges().forEach(r => { for (let k = r.getRow(); k < r.getRow() + r.getNumRows(); k++) if (k >= 2) rowsSel.push(k); });
+  if (!rowsSel.length) return ui.alert("Zaznacz wiersze uczestników.");
+  if (ui.alert(`Nadać nowy kod ${rowsSel.length} osobom? Ich obecne linki przestaną działać.`, ui.ButtonSet.YES_NO) !== ui.Button.YES) return;
+  rowsSel.forEach(k => {
+    d.sh.getRange(k, d.col[TECH.token] + 1).setValue(newToken_());
+    d.sh.getRange(k, d.col[TECH.sent] + 1).setValue("");
+  });
+  ui.alert(`Gotowe. Wyślij im nowe linki: „Wyślij link do zaznaczonych wierszy”.`);
 }
 
 function menuTokens() {
@@ -225,12 +292,22 @@ function menuTokens() {
   SpreadsheetApp.getUi().alert(`Nadano kody: ${n}.`);
 }
 
+function menuPhones() {
+  const d = rows_(); let n = 0;
+  const c = d.col["telefon"];
+  d.values.forEach((r, i) => {
+    const v = r[c]; const nv = normPhone_(v);
+    if (nv && String(v) !== nv) { setText_(d.sh, i + 2, c, nv); n++; }
+  });
+  SpreadsheetApp.getUi().alert(`Ujednolicone numery: ${n}. Format: +48 600 100 200.`);
+}
+
 function menuBraki(silent) {
   const d = rows_();
   d.values.forEach((r, i) => {
     const rec = record_(r, d.col);
     const b = braki_(rec);
-    const m = isMinor_(rec.data_ur);
+    const m = minorOf_(rec);
     d.sh.getRange(i + 2, d.col[TECH.braki] + 1).setValue(b.length ? b.join("; ") : "komplet");
     d.sh.getRange(i + 2, d.col[TECH.minor] + 1).setValue(m == null ? "?" : m ? "TAK" : "NIE");
   });
@@ -241,18 +318,19 @@ function menuBraki(silent) {
 
 function link_(token) { return CONFIG.PORTAL_URL + "#t=" + token; }
 
-function mailBody_(imie, token) {
+function mailBody_(imie, token, nazwisko) {
   const url = link_(token);
   const html = `
   <div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.5;color:#101929;max-width:560px">
     <p>Cześć${imie ? " " + imie : ""}!</p>
-    <p>To Twój osobisty link do portalu pielgrzymki do Japonii i Korei na ŚDM w Seulu (1–21 sierpnia 2027).
-       Sprawdzisz w nim, jakich danych i dokumentów jeszcze od Ciebie potrzebujemy, i od razu je uzupełnisz.</p>
+    <p>To osobisty link do portalu pielgrzymki do Japonii i Korei na ŚDM w Seulu (1–21 sierpnia 2027)${imie ? `, przeznaczony dla: <b>${imie} ${nazwisko || ""}</b>` : ""}.
+       Sprawdzisz w nim, jakich danych i dokumentów jeszcze potrzebujemy, i od razu je uzupełnisz.</p>
+    <p style="font-size:13px;color:#555">Jeśli ten adres jest wspólny dla kilku osób z rodziny, każda osoba dostaje osobny mail z własnym linkiem.</p>
     <p style="margin:24px 0"><a href="${url}" style="background:#101929;color:#fff8ea;padding:13px 22px;border-radius:999px;text-decoration:none;font-weight:bold">Otwórz mój portal</a></p>
     <p style="font-size:13px;color:#555">Link jest tylko dla Ciebie, nie przekazuj go dalej. Jeśli to nie Ty jesteś adresatem, po prostu zignoruj tę wiadomość.</p>
     <p>Z Panem Bogiem,<br>organizatorzy pielgrzymki</p>
   </div>`;
-  const text = `Cześć${imie ? " " + imie : ""}!\n\nTwój osobisty link do portalu pielgrzymki ŚDM 2027:\n${url}\n\nLink jest tylko dla Ciebie, nie przekazuj go dalej.\n\nZ Panem Bogiem,\norganizatorzy pielgrzymki`;
+  const text = `Cześć${imie ? " " + imie : ""}!\n\nOsobisty link do portalu pielgrzymki ŚDM 2027${imie ? " dla: " + imie + " " + (nazwisko || "") : ""}:\n${url}\n\nLink jest tylko dla Ciebie, nie przekazuj go dalej.\n\nZ Panem Bogiem,\norganizatorzy pielgrzymki`;
   return { html, text };
 }
 
@@ -262,10 +340,10 @@ function sendRow_(d, i) {
   if (!email) return "brak maila";
   let token = String(get_(r, d.col, TECH.token) || "");
   if (token.length < 20) { token = newToken_(); d.sh.getRange(i + 2, d.col[TECH.token] + 1).setValue(token); }
-  const b = mailBody_(asText_(get_(r, d.col, "imię")), token);
+  const b = mailBody_(asText_(get_(r, d.col, "imię")), token, asText_(get_(r, d.col, "nazwisko")));
   const opt = { htmlBody: b.html, name: CONFIG.FROM_NAME };
   if (CONFIG.REPLY_TO) opt.replyTo = CONFIG.REPLY_TO;
-  MailApp.sendEmail(email, "Twój link do portalu pielgrzymki ŚDM 2027", b.text, opt);
+  MailApp.sendEmail(email, `Link do portalu pielgrzymki ŚDM 2027: ${asText_(get_(r, d.col, "imię"))} ${asText_(get_(r, d.col, "nazwisko"))}`.trim(), b.text, opt);
   d.sh.getRange(i + 2, d.col[TECH.sent] + 1).setValue(new Date());
   return "ok";
 }
@@ -360,7 +438,9 @@ function apiMe_(q) {
   const rec = record_(p.r, p.col);
   // pliki: zwracamy tylko informację, że są, nie link
   FIELDS.filter((f) => f.type === "file").forEach((f) => (rec[f.key] = rec[f.key] ? "wgrany" : ""));
-  return { ok: true, id: asText_(get_(p.r, p.col, TECH.id)), data: rec, fields: publicFields_(), braki: braki_(record_(p.r, p.col)), minor: isMinor_(rec.data_ur) };
+  const full = record_(p.r, p.col);
+  delete rec._wiek;
+  return { ok: true, id: asText_(get_(p.r, p.col, TECH.id)), data: rec, fields: publicFields_(), braki: braki_(full), minor: minorOf_(full) };
 }
 
 function apiSave_(q) {
@@ -371,12 +451,15 @@ function apiSave_(q) {
   Object.entries(q.data || {}).forEach(([k, v]) => {
     const f = FIELDS.find((x) => x.key === k && x.edit && x.type !== "file");
     if (!f) return;
-    let val = f.type === "check" ? (v === true ? "TAK" : "") : String(v == null ? "" : v).slice(0, 1000).trim();
+    // Zgoda zapisuje się z datą: „TAK, 2027-03-01 18:20”.
+    if (f.type === "check" && (v === true) === (before[k] === true)) return;
+    let val = f.type === "check" ? (v === true ? "TAK, " + Utilities.formatDate(new Date(), "Europe/Warsaw", "yyyy-MM-dd HH:mm") : "") : String(v == null ? "" : v).slice(0, 1000).trim();
     if (f.key === "email") val = normEmail_(val);
+    if (f.key === "telefon") val = normPhone_(val);
     if (f.type === "select" && val && !(f.options || []).includes(val)) return;
     const old = f.type === "check" ? (before[k] ? "TAK" : "") : before[k];
     if (String(old) === String(val)) return;
-    p.sh.getRange(p.row, p.col[f.header] + 1).setValue(val);
+    if (f.key === "telefon") setText_(p.sh, p.row, p.col[f.header], val); else p.sh.getRange(p.row, p.col[f.header] + 1).setValue(val);
     changed.push(f.header);
   });
   if (changed.length) {
@@ -388,7 +471,7 @@ function apiSave_(q) {
   const rec = record_(fresh.r, fresh.col);
   const b = braki_(rec);
   fresh.sh.getRange(fresh.row, fresh.col[TECH.braki] + 1).setValue(b.length ? b.join("; ") : "komplet");
-  const m = isMinor_(rec.data_ur);
+  const m = minorOf_(rec);
   fresh.sh.getRange(fresh.row, fresh.col[TECH.minor] + 1).setValue(m == null ? "?" : m ? "TAK" : "NIE");
   return { ok: true, changed: changed.length, braki: b, minor: m };
 }
@@ -419,12 +502,12 @@ function apiUpload_(q) {
 const GENERIC_LINK_ANSWER = "Jeśli ten adres jest na naszej liście, za chwilę dostaniesz na niego maila z linkiem. Sprawdź też folder „Oferty” i „Spam”.";
 
 function apiLink_(q) {
-  const p = findByEmail_(q.email);
-  if (p) {
-    const sent = get_(p.r, p.col, TECH.sent);
+  const p = findAllByEmail_(q.email);
+  if (p) p.idx.forEach((i) => {
+    const sent = get_(p.values[i], p.col, TECH.sent);
     const recent = sent instanceof Date && (Date.now() - sent.getTime()) < CONFIG.LINK_COOLDOWN_MIN * 60000;
-    if (!recent) sendRow_(p, p.i);
-  }
+    if (!recent) sendRow_(p, i);
+  });
   return { ok: true, info: GENERIC_LINK_ANSWER };
 }
 
@@ -456,8 +539,8 @@ function menuKarta() {
     const photoUrl = String(get_(r, d.col, "zdjęcie (plik)") || "");
     const m = photoUrl.match(/\/d\/([-\w]+)/);
     if (m) { try { const img = body.appendImage(DriveApp.getFileById(m[1]).getBlob()); const w = 140; img.setHeight(Math.round(img.getHeight() * w / img.getWidth())).setWidth(w); } catch (_) {} }
-    const rowsT = FIELDS.filter((f) => f.type !== "file" && f.key !== "rodo").map((f) => [f.label, rec[f.key] === true ? "TAK" : String(rec[f.key] || "")]);
-    rowsT.push(["Niepełnoletni w dniu wylotu", (isMinor_(rec.data_ur) ? "TAK" : "NIE")]);
+    const rowsT = FIELDS.filter((f) => f.type !== "file" && f.group !== "zgody").map((f) => [f.label, rec[f.key] === true ? "TAK" : String(rec[f.key] || "")]);
+    rowsT.push(["Niepełnoletni w dniu wylotu", ({ true: "TAK", false: "NIE" })[minorOf_(rec)] || "?"]);
     rowsT.push(["Braki", braki_(rec).join("; ") || "komplet"]);
     body.appendTable(rowsT);
     doc.saveAndClose();

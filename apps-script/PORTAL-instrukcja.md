@@ -19,7 +19,7 @@ Całość robisz w swoim poufnym arkuszu „ŚDM 2027, dane osobowe (PRYWATNE)�
 
 1. Utwórz zakładkę **Import** (albo uruchom import raz, a skrypt sam ją założy).
 2. Skopiuj do niej całą listę Artura razem z nagłówkami (Nr, Imię, Nazwisko, Wiek, mail, telefon, parafia).
-3. **Portal ŚDM → 2. Importuj listę z zakładki „Import”.** Skrypt doda osoby, których jeszcze nie ma (porównuje mail albo imię i nazwisko), nada każdemu numer P-001… i osobisty kod.
+3. **Portal ŚDM → 2. Importuj listę z zakładki „Import”.** Skrypt doda osoby, których jeszcze nie ma (porównuje imię i nazwisko), nada każdemu numer P-001… i osobisty kod. Wspólny mail rodziny jest w porządku: każda osoba dostanie na niego osobny mail z własnym linkiem. Import można uruchamiać wiele razy, nie tworzy duplikatów, a przy okazji uzupełnia wiek z listy.
 4. Dopisz siebie, jeśli Cię nie ma na liście, i uruchom **3. Nadaj kody brakującym**.
 
 ## 4. Opublikuj zaplecze
@@ -51,4 +51,7 @@ Zanim wyślesz:
 
 - **Zgłoszenia** osób spoza listy trafiają do zakładki „Zgłoszenia”. Jeśli osoba jest prawdziwym uczestnikiem, dopisz ją do „Uczestnicy”, nadaj kod i wyślij link poleceniem „Wyślij link do zaznaczonych wierszy”.
 - **Kolumna „braki”** przelicza się sama po każdej zmianie uczestnika. Ręcznie: „Przelicz braki”.
+- **Telefony:** „Ujednolić numery telefonów” zamienia wszystkie numery na format +48 600 100 200 i zapisuje je jako tekst, więc plus już nie psuje komórki. Nowe numery (import i portal) zapisują się tak same. Ręcznie wpisując numer z plusem, zacznij od apostrofu: '+48 600 100 200.
+- **Zgubiony lub przekazany link:** zaznacz wiersz, „Nowy kod dla zaznaczonych”, potem „Wyślij link do zaznaczonych wierszy”. Stary link przestaje działać.
+- **Zgody:** trzy osobne kolumny (zgoda RODO, zgoda zdrowie, zgoda przekazanie). Uczestnik zaznacza je w portalu, w arkuszu zapisuje się „TAK” z datą i godziną. Po wklejeniu nowego skryptu uruchom raz „1. Przygotuj kolumny”, żeby dodać dwie nowe kolumny.
 - **Bezpieczeństwo:** nie udostępniaj arkusza ani folderu z plikami szerzej niż 2–3 osobom. Po wyjeździe usuń skany paszportów i zdjęcia.

@@ -42,3 +42,7 @@ body.portal { background: #FFF8EA; }
 .pt-reg summary { cursor: pointer; font-weight: 700; color: #101929; }
 .pt-foot { padding: 0 0 40px; max-width: 820px; }
 @media (max-width: 620px) { .pt-grid { grid-template-columns: 1fr; } .pt-card { padding: 16px; } }
+
+.pt-clause{border:1px solid rgba(16,25,41,.15);border-radius:10px;padding:.6rem .9rem;margin:0 0 .9rem;background:rgba(255,255,255,.6);font-size:.88rem;line-height:1.45}
+.pt-clause summary{cursor:pointer;font-weight:700}
+.pt-clause p{margin:.45rem 0}

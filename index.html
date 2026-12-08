@@ -18,7 +18,7 @@
   <link rel="stylesheet" href="css/pielgrzym.css" />
 </head>
 <body class="pg">
-  <header class="pg-poster">
+  <header class="pg-poster" id="top">
     <div class="wrap pg-poster-grid">
       <div class="pg-poster-text">
         <p class="pg-poster-eb">Japonia i Korea · ŚDM Seul 2027</p>
@@ -47,21 +47,39 @@
     </div>
   </section>
 
-  <nav class="pg-nav" id="pg-nav" aria-label="Sekcje">
-    <a href="#planeta">Inna planeta</a>
-    <a href="#najwazniejsze">Najważniejsze</a>
-    <a href="#spotkamy">Kogo spotkamy</a>
-    <a href="#posluchaj">Posłuchaj Japonii</a>
-    <a href="#mapa">Mapa</a>
-    <a href="#plan">Plan dnia</a>
-    <a href="#spiewamy" id="nav-spiewamy" hidden>Gdzie śpiewamy</a>
-    <a href="#kompendium">Jak się zachować</a>
-    <a href="#przed">Przed wyjazdem</a>
-    <a href="#awaryjna">Karta awaryjna</a>
-    <a href="#zwroty">Zwroty</a>
-    <a href="kolbe.html" class="nav-ext">Patron: św. Maksymilian</a>
-    <a href="swieci.html" class="nav-ext">Święci Japonii i Korei</a>
-  </nav>
+  <div class="pg-bar">
+    <a class="pg-bar-brand" href="#top" aria-label="Na górę strony"><img src="img/tarcza-192.png" alt="" width="34" height="34"><span>ŚDM 2027</span></a>
+    <div class="pg-bar-right">
+      <a class="pg-bar-portal" href="portal.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0"/></svg>Mój portal</a>
+      <button type="button" class="pg-bar-burger" id="pg-burger" aria-expanded="false" aria-controls="pg-menu"><span class="pg-burger-ico" aria-hidden="true"><i></i><i></i><i></i></span><span class="pg-burger-txt">Menu</span></button>
+    </div>
+    <nav class="pg-menu" id="pg-menu" aria-label="Sekcje" hidden>
+      <div class="pg-menu-in" id="pg-nav">
+        <div class="pg-menu-col"><b>Przygotowanie</b>
+          <a href="#przed">Przed wyjazdem</a>
+          <a href="#najwazniejsze">Najważniejsze</a>
+          <a href="#awaryjna">Karta awaryjna</a>
+          <a href="#zwroty">Zwroty</a>
+        </div>
+        <div class="pg-menu-col"><b>W drodze</b>
+          <a href="#plan">Plan dnia</a>
+          <a href="#mapa">Mapa</a>
+          <a href="#spiewamy" id="nav-spiewamy" hidden>Gdzie śpiewamy</a>
+        </div>
+        <div class="pg-menu-col"><b>Japonia i Korea</b>
+          <a href="#planeta">Inna planeta</a>
+          <a href="#kompendium">Jak się zachować</a>
+          <a href="#spotkamy">Kogo spotkamy</a>
+          <a href="#posluchaj">Posłuchaj Japonii</a>
+        </div>
+        <div class="pg-menu-col"><b>Patron i święci</b>
+          <a href="kolbe.html">Św. Maksymilian Kolbe</a>
+          <a href="swieci.html">Święci Japonii i Korei</a>
+          <a href="portal.html" class="pg-menu-portal">Mój portal (dane i dokumenty)</a>
+        </div>
+      </div>
+    </nav>
+  </div>
 
   <main>
     <section id="planeta" class="pg-sec alt planeta">
@@ -260,17 +278,17 @@
     <a href="#plan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v3M17 3v3M4 8h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/></svg>Plan</a>
     <a href="#mapa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg>Mapa</a>
     <a href="#awaryjna" class="tb-help"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v6M12 16.5v.5"/></svg>Pomoc</a>
-    <button type="button" id="tb-more" aria-expanded="false" aria-controls="tb-sheet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Więcej</button>
+    <button type="button" id="tb-more" aria-expanded="false" aria-controls="pg-menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Więcej</button>
   </nav>
-  <div class="pg-sheet" id="tb-sheet" hidden></div>
   <script>
-  (function(){var b=document.getElementById("tb-more"),sh=document.getElementById("tb-sheet"),nav=document.getElementById("pg-nav");
-   if(!b||!sh||!nav)return;
-   sh.innerHTML=nav.innerHTML;
-   function close(){sh.hidden=true;b.setAttribute("aria-expanded","false");}
-   b.addEventListener("click",function(){var o=sh.hidden;sh.hidden=!o;b.setAttribute("aria-expanded",String(o));});
-   sh.addEventListener("click",function(e){if(e.target.closest("a"))close();});
-   document.addEventListener("keydown",function(e){if(e.key==="Escape")close();});})();
+  (function(){var m=document.getElementById("pg-menu"),b=document.getElementById("pg-burger"),more=document.getElementById("tb-more");
+   if(!m||!b)return;
+   function set(o){m.hidden=!o;b.setAttribute("aria-expanded",String(o));if(more)more.setAttribute("aria-expanded",String(o));document.body.classList.toggle("menu-open",o);}
+   b.addEventListener("click",function(){set(m.hidden);});
+   if(more)more.addEventListener("click",function(){set(m.hidden);});
+   m.addEventListener("click",function(e){if(e.target.closest("a"))set(false);});
+   document.addEventListener("keydown",function(e){if(e.key==="Escape")set(false);});
+   document.addEventListener("click",function(e){if(!m.hidden&&!e.target.closest(".pg-bar")&&!e.target.closest("#tb-more"))set(false);});})();
   </script>
 </body>
 </html>
