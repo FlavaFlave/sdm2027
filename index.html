@@ -255,5 +255,22 @@
   <script type="module" src="js/pielgrzym.js"></script>
   <script type="module" src="js/ambient.js"></script>
   <script type="module" src="js/soundcloud.js"></script>
+
+  <nav class="pg-tabbar" aria-label="Skróty">
+    <a href="#plan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v3M17 3v3M4 8h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/></svg>Plan</a>
+    <a href="#mapa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg>Mapa</a>
+    <a href="#awaryjna" class="tb-help"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v6M12 16.5v.5"/></svg>Pomoc</a>
+    <button type="button" id="tb-more" aria-expanded="false" aria-controls="tb-sheet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Więcej</button>
+  </nav>
+  <div class="pg-sheet" id="tb-sheet" hidden></div>
+  <script>
+  (function(){var b=document.getElementById("tb-more"),sh=document.getElementById("tb-sheet"),nav=document.getElementById("pg-nav");
+   if(!b||!sh||!nav)return;
+   sh.innerHTML=nav.innerHTML;
+   function close(){sh.hidden=true;b.setAttribute("aria-expanded","false");}
+   b.addEventListener("click",function(){var o=sh.hidden;sh.hidden=!o;b.setAttribute("aria-expanded",String(o));});
+   sh.addEventListener("click",function(e){if(e.target.closest("a"))close();});
+   document.addEventListener("keydown",function(e){if(e.key==="Escape")close();});})();
+  </script>
 </body>
 </html>
