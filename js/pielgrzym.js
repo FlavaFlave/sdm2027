@@ -15,18 +15,18 @@ const START = new Date("2027-08-01T00:00:00+02:00");
 
 /* ——— Najważniejsze ——— */
 const TOP = [
-  ["passport", "Paszport zawsze przy sobie", "W Japonii turysta musi mieć przy sobie oryginał paszportu — za brak grozi grzywna. Kopia w telefonie, druga u rodziców."],
+  ["passport", "Paszport zawsze przy sobie", "W Japonii turysta musi mieć przy sobie oryginał paszportu. Za brak grozi grzywna. Kopia w telefonie, druga u rodziców."],
   ["pair", "Nigdy sam", "Zawsze w parach albo trójkach. Na każdy dzień jest punkt zbiórki i godzina kontrolna. Zgubiłeś się? Zostań tam, gdzie ostatnio widziałeś grupę, i dzwoń do opiekuna."],
   ["sos", "Numery alarmowe", "Japonia: 110 policja, 119 karetka/straż. Korea: 112 policja, 119 karetka/straż, 1330 infolinia z tłumaczem. Wszystko na karcie awaryjnej niżej."],
-  ["sun", "Upał jest groźny", "Sierpień to 30–35°C i duża wilgotność. Pij wodę i elektrolity, noś czapkę, odpoczywaj w cieniu. Zawroty, nudności, splątanie — od razu mów opiekunowi."],
-  ["quake", "Trzęsienie ziemi", "Chroń głowę, schowaj się pod stół, z dala od okien, nie wybiegaj w trakcie i nie używaj windy. Nad morzem po silnym wstrząsie — od razu pieszo na wzniesienie. Zainstaluj aplikację Safety tips."],
-  ["crowd", "Tłum na ŚDM", "Znaj wyjścia i punkt zbiórki. Gdy robi się ciasno — wychodź na otwartą przestrzeń. W ścisku ręce skrzyżowane na klatce piersiowej."],
-  ["nomeat", "Zero wędlin w bagażu", "Nie wolno wwozić mięsa ani wędlin — kabanosów też. W Korei kara do 10 mln wonów (ok. 30 tys. zł), bo w Polsce jest ASF."],
-  ["med", "Leki z zaświadczeniem", "Leki stałe w oryginalnych opakowaniach, z zaświadczeniem po angielsku. Nie zabieraj leków z pseudoefedryną (część leków na katar) ani z kodeiną — w Japonii są zakazane."],
-  ["noalc", "Alkohol i papierosy — nie", "W Japonii od 20 lat, w Korei od 19. Na naszej pielgrzymce niepełnoletni — całkowity zakaz. Narkotyki i „CBD” to więzienie."],
-  ["camera", "Zdjęcia z szacunkiem", "Ludzi, zwłaszcza dzieci, fotografuj tylko za zgodą. W kościołach ukrytych chrześcijan nie fotografuje się wnętrz. W Hiroszimie i Nagasaki — cisza i powaga."],
+  ["sun", "Upał jest groźny", "Sierpień to 30–35°C i duża wilgotność. Pij wodę i elektrolity, noś czapkę, odpoczywaj w cieniu. Przy zawrotach, nudnościach albo splątaniu od razu mów opiekunowi."],
+  ["quake", "Trzęsienie ziemi", "Chroń głowę, schowaj się pod stół, z dala od okien, nie wybiegaj w trakcie i nie używaj windy. Nad morzem po silnym wstrząsie od razu idź pieszo na wzniesienie. Zainstaluj aplikację Safety tips."],
+  ["crowd", "Tłum na ŚDM", "Znaj wyjścia i punkt zbiórki. Gdy robi się ciasno, wychodź na otwartą przestrzeń. W ścisku ręce skrzyżowane na klatce piersiowej."],
+  ["nomeat", "Zero wędlin w bagażu", "Nie wolno wwozić mięsa ani wędlin, kabanosów też. W Korei kara do 10 mln wonów (ok. 30 tys. zł), bo w Polsce jest ASF."],
+  ["med", "Leki z zaświadczeniem", "Leki stałe w oryginalnych opakowaniach, z zaświadczeniem po angielsku. Nie zabieraj leków z pseudoefedryną (część leków na katar) ani z kodeiną, bo w Japonii są zakazane."],
+  ["noalc", "Alkohol i papierosy: nie", "W Japonii od 20 lat, w Korei od 19. Na naszej pielgrzymce niepełnoletnich obowiązuje całkowity zakaz. Narkotyki i „CBD” to więzienie."],
+  ["camera", "Zdjęcia z szacunkiem", "Ludzi, zwłaszcza dzieci, fotografuj tylko za zgodą. W kościołach ukrytych chrześcijan nie fotografuje się wnętrz. W Hiroszimie i Nagasaki obowiązują cisza i powaga."],
   ["shoes", "Japońskie dobre maniery", "Buty zdejmujemy przy progu i tatami. Mówimy cicho, w transporcie telefon wyciszony. Śmieci zabieramy ze sobą. Napiwków się nie daje."],
-  ["map", "Korea: inne aplikacje", "Google Maps nie prowadzi w Korei — zainstaluj Naver Map albo KakaoMap i tłumacza Papago. Nie noś symbolu japońskiej flagi wschodzącego słońca."],
+  ["map", "Korea: inne aplikacje", "Google Maps nie prowadzi w Korei, więc zainstaluj Naver Map albo KakaoMap i tłumacza Papago. Nie noś symbolu japońskiej flagi wschodzącego słońca."],
   ["knife", "Scyzoryk zostaw w domu", "W Japonii noszenie noża z ostrzem dłuższym niż 6 cm jest przestępstwem. Najprościej nie brać żadnego."],
 ];
 
@@ -36,14 +36,14 @@ const PRZED = [
     "Paszport ważny co najmniej do 21.02.2028",
     "Zdjęcie paszportu w telefonie i kopia u rodziców",
     "Numer polisy i telefon do assistance ubezpieczyciela",
-    "Zgoda rodziców (osoby niepełnoletnie) — oddana opiekunowi",
+    "Zgoda rodziców (osoby niepełnoletnie) oddana opiekunowi",
     "Visit Japan Web wypełnione przed przylotem (kod QR w telefonie)",
-    "Korea: K-ETA albo e-Arrival Card — zgodnie z informacją od organizatorów",
+    "Korea: K-ETA albo e-Arrival Card, zgodnie z informacją od organizatorów",
     "Identyfikator ŚDM (wydają organizatorzy)",
   ]],
   ["phone", "Telefon i aplikacje", [
-    "Safety tips (JNTO) — alerty w Japonii",
-    "Emergency Ready App — alerty w Korei",
+    "Safety tips (JNTO): alerty w Japonii",
+    "Emergency Ready App: alerty w Korei",
     "Naver Map albo KakaoMap (Korea)",
     "Papago albo Tłumacz Google z pobranym japońskim i koreańskim offline",
     "Mapy Google Japonii pobrane offline",
@@ -68,7 +68,7 @@ const PRZED = [
     "Butelka na wodę wielokrotnego użytku",
     "Mały ręcznik do rąk i woreczek na śmieci",
     "Przejściówka do gniazdek w Japonii (typ A); w Korei niepotrzebna",
-    "Powerbank — tylko w bagażu podręcznym w samolocie",
+    "Powerbank tylko w bagażu podręcznym w samolocie",
   ]],
   ["crowd", "Na ŚDM i czuwanie", [
     "Śpiwór i karimata",
@@ -112,7 +112,7 @@ function renderEmergency(contacts) {
       <h3>Japonia</h3>
       <p><b>110</b> policja · <b>119</b> karetka, straż · <b>118</b> straż przybrzeżna</p>
       <p><b>050-3816-2787</b> Japan Visitor Hotline (24/7, po angielsku)</p>
-      <p class="em-jp">助けてください — Proszę o pomoc</p>
+      <p class="em-jp">助けてください · Proszę o pomoc</p>
     </div>
     <div class="em-col">
       <h3>Korea</h3>
@@ -238,7 +238,7 @@ async function renderSinging(url) {
   const gcal = (w) => {
     const d = w.d.replace(/-/g, ""), t = (w.godzina || "10:00").replace(":", "").padEnd(4, "0");
     const e = String(Math.min(23, parseInt(t.slice(0, 2), 10) + 2)).padStart(2, "0") + t.slice(2);
-    return "https://calendar.google.com/calendar/render?" + new URLSearchParams({ action: "TEMPLATE", text: `ŚDM 2027 — ${w.typ || "śpiew"}: ${w.parafia || ""}`, dates: `${d}T${t}00/${d}T${e}00`, ctz: "Europe/Warsaw", location: [w.parafia, w.miejscowosc].filter(Boolean).join(", "), details: w.notatka || "" });
+    return "https://calendar.google.com/calendar/render?" + new URLSearchParams({ action: "TEMPLATE", text: `ŚDM 2027: ${w.typ || "śpiew"}: ${w.parafia || ""}`, dates: `${d}T${t}00/${d}T${e}00`, ctz: "Europe/Warsaw", location: [w.parafia, w.miejscowosc].filter(Boolean).join(", "), details: w.notatka || "" });
   };
   const DOW = ["niedziela", "poniedziałek", "wtorek", "środa", "czwartek", "piątek", "sobota"];
   $("#pg-spiew").innerHTML = up.map((w) => `<article class="pg-spiew-card">
@@ -285,10 +285,10 @@ function renderMap(data, groups, choices, days) {
 
 function renderCount(approved) {
   const days = Math.ceil((START - new Date()) / 864e5);
-  $("#pg-count").innerHTML = days > 0 ? `<b>${days}</b> ${days === 1 ? "dzień" : "dni"} do wylotu` : (days > -21 ? "Jesteśmy w drodze — z Bogiem!" : "");
+  $("#pg-count").innerHTML = days > 0 ? `za <b>${days}</b> ${days === 1 ? "dzień" : "dni"}` : (days > -21 ? "jesteśmy w drodze. Z Bogiem!" : "");
   $("#pg-version").textContent = approved
     ? "Plan zatwierdzony przez organizatorów."
-    : "Plan wstępny — szczegóły mogą się jeszcze zmienić.";
+    : "Plan wstępny: szczegóły mogą się jeszcze zmienić.";
 }
 
 async function main() {
@@ -326,7 +326,7 @@ async function main() {
 
   if ("serviceWorker" in navigator) {
     navigator.serviceWorker.register("sw.js").then(() => {
-      $("#pg-offline").textContent = "Strona działa też bez internetu — po pierwszym otwarciu zapisuje się w telefonie. Możesz dodać ją do ekranu głównego.";
+      $("#pg-offline").textContent = "Strona działa też bez internetu: po pierwszym otwarciu zapisuje się w telefonie. Możesz dodać ją do ekranu głównego.";
     }).catch(() => {});
   }
 }

@@ -233,3 +233,36 @@
 .kb-letter cite { font-style: normal; font-size: .85rem; color: #5a6070; }
 
 .planeta-open { font-family: var(--font-serif); font-style: italic; font-size: 1.35rem; margin: 4px 0 14px; max-width: 760px; color: var(--navy); }
+
+/* pierwszy ekran: plakat pielgrzymki */
+.pg-poster { position: relative; background: #F2C441; color: #101929; overflow: hidden; padding: 56px 0 130px; }
+.pg-poster-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 40px; align-items: center; }
+.pg-poster-eb { font-weight: 900; letter-spacing: .16em; text-transform: uppercase; font-size: .82rem; margin: 0; }
+.pg-poster h1 { font-family: var(--font-serif); font-weight: 700; font-size: clamp(3.2rem, 8.2vw, 7rem); line-height: .95; margin: 14px 0 20px; color: #101929; }
+.pg-poster h1 em { display: block; color: #A3303A; font-style: italic; }
+.pg-poster-when { font-size: 1.15rem; margin: 0 0 26px; }
+.pg-poster-when #pg-count { color: #5a4310; }
+.pg-poster-when #pg-count:not(:empty)::before { content: " · "; }
+.pg-poster-when #pg-count b { font-family: inherit; font-size: inherit; color: inherit; margin: 0; font-weight: 700; }
+.pg-poster-btns { display: flex; flex-wrap: wrap; gap: 18px 22px; align-items: center; }
+.pg-btn { background: #101929; color: #FFF8EA; padding: 16px 28px; border-radius: 999px; font-weight: 900; font-size: 1.05rem; text-decoration: none; }
+.pg-btn:hover { background: #1a2740; }
+.pg-link { color: #101929; font-weight: 700; text-decoration: none; border-bottom: 2px solid currentColor; padding-bottom: 2px; }
+.pg-poster .pg-version { color: #5a4310; margin-top: 18px; }
+.pg-poster-shield { width: 100%; max-width: 380px; height: auto; justify-self: center; filter: drop-shadow(0 14px 22px rgba(16,25,41,.22)); }
+.pg-poster-arc { position: absolute; left: 0; bottom: -1px; width: 100%; height: 110px; fill: #101929; }
+.pg-intro { background: #101929; color: #f3ead6; padding: 6px 0 46px; }
+.pg-intro-grid { display: grid; grid-template-columns: 170px 1fr; gap: 36px; align-items: center; }
+.pg-intro-sign { width: 100%; height: auto; opacity: .95; }
+.pg-intro .pg-quote { margin-top: 0; font-size: 1.35rem; }
+.pg-intro .pg-motto { margin: 14px 0 8px; }
+.pg-intro .pg-patron { margin: 0 0 8px; }
+.pg-intro .pg-dates { margin: 0; color: #b9b2a3; font-size: .95rem; }
+@media (max-width: 760px) {
+  .pg-poster { padding: 26px 0 110px; text-align: center; }
+  .pg-poster-grid { grid-template-columns: 1fr; gap: 10px; }
+  .pg-poster-shield { order: -1; max-width: 170px; }
+  .pg-poster-btns { justify-content: center; }
+  .pg-intro-grid { grid-template-columns: 1fr; gap: 16px; text-align: center; }
+  .pg-intro-sign { width: 120px; margin: 0 auto; }
+}
