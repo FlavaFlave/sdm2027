@@ -46,3 +46,7 @@ body.portal { background: #FFF8EA; }
 .pt-clause{border:1px solid rgba(16,25,41,.15);border-radius:10px;padding:.6rem .9rem;margin:0 0 .9rem;background:rgba(255,255,255,.6);font-size:.88rem;line-height:1.45}
 .pt-clause summary{cursor:pointer;font-weight:700}
 .pt-clause p{margin:.45rem 0}
+
+.pt-ok{background:#e7f3e8;border-radius:8px;padding:.5rem .8rem}
+.pt-dl{margin-right:.4rem;background:transparent;border:1px solid currentColor;cursor:pointer}
+[data-minor][hidden]{display:none!important}

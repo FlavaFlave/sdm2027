@@ -30,17 +30,20 @@ const CONFIG = {
 // Pola uczestnika. header = nagłówek kolumny w arkuszu (dokładnie).
 // req: "all" wymagane od wszystkich, "minor" tylko od niepełnoletnich, "" opcjonalne.
 const FIELDS = [
-  { key: "imie", header: "imię", label: "Imię", edit: true, req: "all", group: "dane" },
-  { key: "nazwisko", header: "nazwisko", label: "Nazwisko", edit: true, req: "all", group: "dane" },
+  { key: "imie", header: "imię", label: "Imię (jak w paszporcie)", edit: true, req: "all", group: "dane" },
+  { key: "drugie_imie", header: "drugie imię", label: "Drugie imię (jeśli jest w paszporcie)", edit: true, req: "", group: "dane" },
+  { key: "nazwisko", header: "nazwisko", label: "Nazwisko (jak w paszporcie)", edit: true, req: "all", group: "dane" },
   { key: "email", header: "email", label: "E-mail", edit: true, req: "all", group: "dane" },
   { key: "telefon", header: "telefon", label: "Telefon", edit: true, req: "all", group: "dane" },
   { key: "wspolnota", header: "wspólnota/miasto", label: "Wspólnota / parafia / miasto", edit: true, req: "all", group: "dane" },
   { key: "data_ur", header: "data urodzenia", label: "Data urodzenia", edit: true, req: "all", group: "dane", type: "date" },
-  { key: "paszport_nazwisko", header: "imię i nazwisko jak w paszporcie", label: "Imię i nazwisko dokładnie jak w paszporcie", edit: true, req: "all", group: "paszport" },
   { key: "paszport_nr", header: "numer paszportu", label: "Numer paszportu", edit: true, req: "all", group: "paszport" },
   { key: "paszport_do", header: "paszport ważny do", label: "Paszport ważny do", edit: true, req: "all", group: "paszport", type: "date" },
   { key: "kontakt_alarmowy", header: "kontakt alarmowy", label: "Kontakt alarmowy w Polsce (imię, telefon)", edit: true, req: "all", group: "bezp" },
-  { key: "opiekun", header: "opiekun", label: "Rodzic lub opiekun prawny (imię, nazwisko, telefon, e-mail)", edit: true, req: "minor", group: "bezp" },
+  { key: "opiekun_imie", header: "rodzic: imię", label: "Rodzic lub opiekun prawny: imię", edit: true, req: "minor", group: "bezp" },
+  { key: "opiekun_nazwisko", header: "rodzic: nazwisko", label: "Rodzic lub opiekun prawny: nazwisko", edit: true, req: "minor", group: "bezp" },
+  { key: "opiekun_telefon", header: "rodzic: telefon", label: "Rodzic lub opiekun prawny: telefon", edit: true, req: "minor", group: "bezp" },
+  { key: "opiekun_email", header: "rodzic: e-mail", label: "Rodzic lub opiekun prawny: e-mail", edit: true, req: "minor", group: "bezp" },
   { key: "dieta", header: "uwagi zdrowotne/dieta", label: "Zdrowie, alergie, dieta, stałe leki (wpisz „brak”, jeśli nic)", edit: true, req: "all", group: "bezp", type: "textarea" },
   { key: "koszulka", header: "rozmiar koszulki", label: "Rozmiar koszulki / bluzy", edit: true, req: "all", group: "inne", type: "select", options: ["XS", "S", "M", "L", "XL", "XXL", "3XL"] },
   { key: "rodo", header: "zgoda RODO", label: "Przeczytałem/am informację o danych osobowych i zgadzam się na przetwarzanie moich danych w celu organizacji pielgrzymki ŚDM 2027", edit: true, req: "all", group: "zgody", type: "check" },
@@ -49,7 +52,7 @@ const FIELDS = [
   // Pliki (wartość w arkuszu = link do pliku na Dysku)
   { key: "f_zdjecie", header: "zdjęcie (plik)", label: "Zdjęcie twarzy (jak do dokumentu, jasne tło)", edit: true, req: "all", group: "pliki", type: "file", accept: "image/*" },
   { key: "f_paszport", header: "skan paszportu (plik)", label: "Zdjęcie lub skan strony paszportu ze zdjęciem", edit: true, req: "all", group: "pliki", type: "file", accept: "image/*,application/pdf" },
-  { key: "f_zgoda", header: "zgoda rodzica (plik)", label: "Podpisana zgoda rodzica na wyjazd", edit: true, req: "minor", group: "pliki", type: "file", accept: "image/*,application/pdf" },
+  { key: "f_zgoda", header: "zgoda rodzica (plik)", label: "Zgoda rodzica na wyjazd, podpisana", edit: true, req: "minor", group: "pliki", type: "file", accept: "image/*,application/pdf" },
   // Tylko do wglądu (wypełniają organizatorzy)
   { key: "keta", header: "K-ETA", label: "K-ETA (Korea)", edit: false, req: "", group: "org" },
   { key: "status", header: "status", label: "Status u organizatorów", edit: false, req: "", group: "org" },
@@ -65,7 +68,15 @@ const TECH = {
   braki: "braki",
   minor: "niepełnoletni",
   wiek: "wiek (z listy)",
+  listName: "nazwa z listy",           // imię i nazwisko z listy Artura: po poprawce imienia import nie zrobi duplikatu
+  passName: "imię i nazwisko jak w paszporcie", // składane samo z imienia, drugiego imienia i nazwiska
+  parentToken: "kod rodzica",
+  parentAsked: "prośba do rodzica wysłana",
+  zgodaPlik: "zgoda rodzica: rodzaj pliku",
 };
+
+// Zgody, które za niepełnoletniego wyraża rodzic (klik w linku z maila).
+const CONSENTS = ["rodo", "zgoda_zdrowie", "zgoda_przekazanie"];
 
 /* ───────────── menu w arkuszu ───────────── */
 
@@ -97,22 +108,31 @@ function headers_(sh) {
 }
 
 function ensureColumns_(sh) {
-  const want = [TECH.id, ...FIELDS.map((f) => f.header), TECH.minor, TECH.wiek, TECH.braki, TECH.token, TECH.sent, TECH.last, TECH.changes];
+  const want = [TECH.id, ...FIELDS.map((f) => f.header), TECH.passName, TECH.minor, TECH.wiek, TECH.listName, TECH.braki, TECH.token, TECH.sent, TECH.last, TECH.changes, TECH.parentToken, TECH.parentAsked, TECH.zgodaPlik];
   let h = headers_(sh);
   if (h.length === 1 && h[0] === "") h = [];
   const missing = want.filter((w) => !h.includes(w));
-  const ph = h.indexOf("telefon");
-  if (ph >= 0) sh.getRange(2, ph + 1, Math.max(1, sh.getMaxRows() - 1), 1).setNumberFormat("@");
   if (missing.length) {
     sh.getRange(1, h.length + 1, 1, missing.length).setValues([missing]);
     sh.getRange(1, 1, 1, h.length + missing.length).setFontWeight("bold");
     sh.setFrozenRows(1);
+    h = headers_(sh);
   }
-  return headers_(sh);
+  ["telefon", "rodzic: telefon"].forEach((name) => {
+    const ph = h.indexOf(name);
+    if (ph >= 0) sh.getRange(2, ph + 1, Math.max(1, sh.getMaxRows() - 1), 1).setNumberFormat("@");
+  });
+  return h;
 }
 
 function menuPrepare() {
   ensureColumns_(sheet_());
+  const d = rows_(); let n = 0;
+  d.values.forEach((r, i) => {
+    if (!get_(r, d.col, TECH.listName) && (get_(r, d.col, "imię") || get_(r, d.col, "nazwisko"))) {
+      d.sh.getRange(i + 2, d.col[TECH.listName] + 1).setValue((String(get_(r, d.col, "imię")).trim() + " " + String(get_(r, d.col, "nazwisko")).trim()).trim()); n++;
+    }
+  });
   folder_();
   SpreadsheetApp.getUi().alert("Kolumny są gotowe, folder na pliki też.\nDane osobowe widzisz tylko Ty i osoby, którym udostępnisz arkusz.");
 }
@@ -233,9 +253,13 @@ function menuImport() {
   if (iI < 0 || iN < 0) { ui.alert("W zakładce „Import” brakuje kolumn Imię i Nazwisko."); return; }
   const iW = ix(["wiek"]);
   const d = rows_();
-  const nameKey = (a, b) => (String(a || "").trim() + " " + String(b || "").trim()).toLowerCase().replace(/\s+/g, " ");
+  const nameKey = (a, b) => (String(a || "").trim() + " " + String(b || "").trim()).toLowerCase().replace(/\s+/g, " ").trim();
   const byName = {};
-  d.values.forEach((r, i) => { byName[nameKey(get_(r, d.col, "imię"), get_(r, d.col, "nazwisko"))] = i; });
+  d.values.forEach((r, i) => {
+    byName[nameKey(get_(r, d.col, "imię"), get_(r, d.col, "nazwisko"))] = i;
+    const ln = String(get_(r, d.col, TECH.listName) || "").trim();
+    if (ln) byName[nameKey(ln, "")] = i;
+  });
   let n = d.values.length, added = 0, skipped = 0, ages = 0;
   const out = [];
   v.slice(1).forEach((r) => {
@@ -255,6 +279,7 @@ function menuImport() {
     n++;
     row[d.col[TECH.id]] = "P-" + String(n).padStart(3, "0");
     row[d.col["imię"]] = imie; row[d.col["nazwisko"]] = nazw;
+    row[d.col[TECH.listName]] = (imie + " " + nazw).trim();
     if (email) row[d.col["email"]] = email;
     if (iT >= 0) row[d.col["telefon"]] = normPhone_(r[iT]);
     if (iP >= 0) row[d.col["wspólnota/miasto"]] = String(r[iP] || "").trim();
@@ -414,6 +439,10 @@ function doPost(e) {
       case "upload": return json_(apiUpload_(q));
       case "link": return json_(apiLink_(q));
       case "register": return json_(apiRegister_(q));
+      case "parentAsk": return json_(apiParentAsk_(q));
+      case "parentMe": return json_(apiParentMe_(q));
+      case "parentConsent": return json_(apiParentConsent_(q));
+      case "consentPdf": return json_(apiConsentPdf_(q));
       default: return json_({ ok: false, error: "nieznane polecenie" });
     }
   } catch (err) {
@@ -440,7 +469,7 @@ function apiMe_(q) {
   FIELDS.filter((f) => f.type === "file").forEach((f) => (rec[f.key] = rec[f.key] ? "wgrany" : ""));
   const full = record_(p.r, p.col);
   delete rec._wiek;
-  return { ok: true, id: asText_(get_(p.r, p.col, TECH.id)), data: rec, fields: publicFields_(), braki: braki_(full), minor: minorOf_(full) };
+  return { ok: true, id: asText_(get_(p.r, p.col, TECH.id)), data: rec, fields: publicFields_(), braki: braki_(full), minor: minorOf_(full), parent: parentState_(p) };
 }
 
 function apiSave_(q) {
@@ -448,18 +477,21 @@ function apiSave_(q) {
   if (!p) return { ok: false, error: "nieznany link" };
   const before = record_(p.r, p.col);
   const changed = [];
+  const minorNow = minorOf_({ ...before, data_ur: (q.data && q.data.data_ur) || before.data_ur });
   Object.entries(q.data || {}).forEach(([k, v]) => {
     const f = FIELDS.find((x) => x.key === k && x.edit && x.type !== "file");
     if (!f) return;
+    if (CONSENTS.includes(k) && minorNow === true) return; // za niepełnoletniego zgadza się rodzic z linku w mailu
     // Zgoda zapisuje się z datą: „TAK, 2027-03-01 18:20”.
     if (f.type === "check" && (v === true) === (before[k] === true)) return;
     let val = f.type === "check" ? (v === true ? "TAK, " + Utilities.formatDate(new Date(), "Europe/Warsaw", "yyyy-MM-dd HH:mm") : "") : String(v == null ? "" : v).slice(0, 1000).trim();
     if (f.key === "email") val = normEmail_(val);
-    if (f.key === "telefon") val = normPhone_(val);
+    if (f.key === "telefon" || f.key === "opiekun_telefon") val = normPhone_(val);
+    if (f.key === "opiekun_email") val = normEmail_(val);
     if (f.type === "select" && val && !(f.options || []).includes(val)) return;
     const old = f.type === "check" ? (before[k] ? "TAK" : "") : before[k];
     if (String(old) === String(val)) return;
-    if (f.key === "telefon") setText_(p.sh, p.row, p.col[f.header], val); else p.sh.getRange(p.row, p.col[f.header] + 1).setValue(val);
+    if (/telefon/.test(f.key)) setText_(p.sh, p.row, p.col[f.header], val); else p.sh.getRange(p.row, p.col[f.header] + 1).setValue(val);
     changed.push(f.header);
   });
   if (changed.length) {
@@ -469,15 +501,18 @@ function apiSave_(q) {
   }
   const fresh = findByToken_(q.t);
   const rec = record_(fresh.r, fresh.col);
+  const pn = [rec.imie, rec.drugie_imie, rec.nazwisko].filter(Boolean).join(" ");
+  if (pn && pn !== asText_(get_(fresh.r, fresh.col, TECH.passName))) fresh.sh.getRange(fresh.row, fresh.col[TECH.passName] + 1).setValue(pn);
   const b = braki_(rec);
   fresh.sh.getRange(fresh.row, fresh.col[TECH.braki] + 1).setValue(b.length ? b.join("; ") : "komplet");
   const m = minorOf_(rec);
   fresh.sh.getRange(fresh.row, fresh.col[TECH.minor] + 1).setValue(m == null ? "?" : m ? "TAK" : "NIE");
-  return { ok: true, changed: changed.length, braki: b, minor: m };
+  return { ok: true, changed: changed.length, braki: b, minor: m, parent: parentState_(fresh) };
 }
 
 function apiUpload_(q) {
-  const p = findByToken_(q.t);
+  // Rodzic z linku #r może wgrać tylko podpisaną zgodę na wyjazd.
+  const p = findByToken_(q.t) || (q.key === "f_zgoda" ? findByParent_(q.r) : null);
   if (!p) return { ok: false, error: "nieznany link" };
   const f = FIELDS.find((x) => x.key === q.key && x.type === "file");
   if (!f) return { ok: false, error: "nieznany rodzaj pliku" };
@@ -490,10 +525,11 @@ function apiUpload_(q) {
   const name = `${pid} ${f.header.replace(/ \(plik\)/, "")} ${Utilities.formatDate(new Date(), "Europe/Warsaw", "yyyy-MM-dd HHmm")}.${ext}`;
   const file = personFolder_(pid).createFile(Utilities.newBlob(bytes, mime, name));
   p.sh.getRange(p.row, p.col[f.header] + 1).setValue(file.getUrl());
+  if (f.key === "f_zgoda") p.sh.getRange(p.row, p.col[TECH.zgodaPlik] + 1).setValue(signKind_(bytes, mime));
   const prev = String(get_(p.r, p.col, TECH.changes) || "");
   const stamp = Utilities.formatDate(new Date(), "Europe/Warsaw", "yyyy-MM-dd HH:mm") + ": plik " + f.header;
   p.sh.getRange(p.row, p.col[TECH.changes] + 1).setValue((stamp + (prev ? "\n" + prev : "")).slice(0, 4000));
-  const fresh = findByToken_(q.t);
+  const fresh = findByToken_(q.t) || findByParent_(q.r);
   const b = braki_(record_(fresh.r, fresh.col));
   fresh.sh.getRange(fresh.row, fresh.col[TECH.braki] + 1).setValue(b.length ? b.join("; ") : "komplet");
   return { ok: true, braki: b };
@@ -550,4 +586,141 @@ function menuKarta() {
     n++;
   }
   SpreadsheetApp.getUi().alert(`Gotowe karty: ${n}. Są w folderze „${CONFIG.FOLDER_NAME} / Karty wyjazdowe”.`);
+}
+
+
+/* ───────────── zgoda rodzica ─────────────
+ * Niepełnoletni wpisuje e-mail rodzica i klika „Wyślij prośbę o zgodę”.
+ * Rodzic dostaje osobny link (#r=kod), czyta klauzulę i zaznacza trzy zgody.
+ * W arkuszu zgoda zapisuje się jako „TAK, data, rodzic: adres”.
+ * Podpisaną zgodę na wyjazd (PDF z danymi dziecka) pobiera i wgrywa się osobno.
+ */
+
+function parentState_(p) {
+  const rec = record_(p.r, p.col);
+  const asked = get_(p.r, p.col, TECH.parentAsked);
+  return {
+    email: rec.opiekun_email || "",
+    asked: asked instanceof Date ? Utilities.formatDate(asked, "Europe/Warsaw", "yyyy-MM-dd HH:mm") : asText_(asked),
+    done: CONSENTS.every((k) => rec[k] === true),
+  };
+}
+
+function isEmail_(e) { return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e); }
+
+function apiParentAsk_(q) {
+  const p = findByToken_(q.t);
+  if (!p) return { ok: false, error: "nieznany link" };
+  const rec = record_(p.r, p.col);
+  const pe = normEmail_(rec.opiekun_email);
+  if (!isEmail_(pe)) return { ok: false, error: "najpierw wpisz i zapisz e-mail rodzica (sekcja „Bezpieczeństwo i zdrowie”)" };
+  if (pe === normEmail_(rec.email)) return { ok: false, error: "e-mail rodzica musi być inny niż Twój" };
+  const asked = get_(p.r, p.col, TECH.parentAsked);
+  if (asked instanceof Date && Date.now() - asked.getTime() < CONFIG.LINK_COOLDOWN_MIN * 60000) return { ok: true, info: "Prośba już poszła przed chwilą. Sprawdźcie też folder „Spam”." };
+  let pt = String(get_(p.r, p.col, TECH.parentToken) || "");
+  if (pt.length < 20) { pt = newToken_(); p.sh.getRange(p.row, p.col[TECH.parentToken] + 1).setValue(pt); }
+  const url = CONFIG.PORTAL_URL + "#r=" + pt;
+  const kid = `${rec.imie} ${rec.nazwisko}`.trim();
+  const html = `
+  <div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.5;color:#101929;max-width:560px">
+    <p>Dzień dobry${rec.opiekun_imie ? " " + rec.opiekun_imie : ""},</p>
+    <p><b>${kid}</b> zgłasza się na pielgrzymkę do Japonii i Korei na Światowe Dni Młodzieży w Seulu (1–21 sierpnia 2027) i podał(a) ten adres jako adres rodzica lub opiekuna prawnego.</p>
+    <p>Ponieważ ${rec.imie || "dziecko"} jest niepełnoletni(a), zgody na przetwarzanie danych wyraża rodzic. Pod linkiem przeczytają Państwo informację o danych i zaznaczą zgody. Tam też można pobrać zgodę na wyjazd do podpisu.</p>
+    <p style="margin:24px 0"><a href="${url}" style="background:#101929;color:#fff8ea;padding:13px 22px;border-radius:999px;text-decoration:none;font-weight:bold">Przejdź do zgód</a></p>
+    <p style="font-size:13px;color:#555">Jeśli nie są Państwo rodzicem ani opiekunem tej osoby, prosimy zignorować wiadomość i dać nam znać, odpowiadając na nią.</p>
+    <p>Z Panem Bogiem,<br>organizatorzy pielgrzymki</p>
+  </div>`;
+  const text = `Dzień dobry,\n\n${kid} zgłasza się na pielgrzymkę ŚDM 2027 (Japonia i Korea) i podał(a) ten adres jako adres rodzica lub opiekuna. Zgody na przetwarzanie danych i zgoda na wyjazd:\n${url}\n\nJeśli nie są Państwo rodzicem tej osoby, prosimy zignorować wiadomość.\n\nOrganizatorzy pielgrzymki`;
+  const opt = { htmlBody: html, name: CONFIG.FROM_NAME };
+  if (CONFIG.REPLY_TO) opt.replyTo = CONFIG.REPLY_TO;
+  MailApp.sendEmail(pe, `Zgoda rodzica: ${kid}, pielgrzymka ŚDM 2027`, text, opt);
+  p.sh.getRange(p.row, p.col[TECH.parentAsked] + 1).setValue(new Date());
+  return { ok: true, info: `Wysłane na ${pe}. Rodzic zaznacza zgody w linku z maila. Potem odśwież tę stronę.` };
+}
+
+function findByParent_(pt) {
+  if (!pt || String(pt).length < 20) return null;
+  const d = rows_();
+  const i = d.values.findIndex((r) => String(get_(r, d.col, TECH.parentToken)) === String(pt));
+  return i < 0 ? null : { ...d, i, row: i + 2, r: d.values[i] };
+}
+
+function apiParentMe_(q) {
+  const p = findByParent_(q.r);
+  if (!p) return { ok: false, error: "nieznany link" };
+  const rec = record_(p.r, p.col);
+  const consents = {};
+  CONSENTS.forEach((k) => (consents[k] = rec[k] === true));
+  const labels = {
+    rodo: "Przeczytałem/am informację o danych osobowych i zgadzam się na przetwarzanie danych mojego dziecka w celu organizacji pielgrzymki ŚDM 2027",
+    zgoda_zdrowie: "Zgadzam się na przetwarzanie informacji o zdrowiu, alergiach, lekach i diecie mojego dziecka oraz na przekazanie ich, w niezbędnym zakresie, hotelom, przewoźnikom i służbom medycznym, także w Japonii i Korei",
+    zgoda_przekazanie: "Zgadzam się na przekazanie danych mojego dziecka liniom lotniczym, hotelom, przewoźnikom, przewodnikom i ubezpieczycielowi, także w Japonii i Korei Południowej",
+  };
+  return { ok: true, kid: { imie: rec.imie, nazwisko: rec.nazwisko }, parent: { imie: rec.opiekun_imie, nazwisko: rec.opiekun_nazwisko }, consents, labels, zgodaPlik: !!rec.f_zgoda };
+}
+
+function apiParentConsent_(q) {
+  const p = findByParent_(q.r);
+  if (!p) return { ok: false, error: "nieznany link" };
+  const rec = record_(p.r, p.col);
+  const who = normEmail_(rec.opiekun_email);
+  const stamp = Utilities.formatDate(new Date(), "Europe/Warsaw", "yyyy-MM-dd HH:mm");
+  const changed = [];
+  CONSENTS.forEach((k) => {
+    const f = FIELDS.find((x) => x.key === k);
+    const want = !!(q.consents && q.consents[k] === true);
+    if (want === (rec[k] === true)) return;
+    p.sh.getRange(p.row, p.col[f.header] + 1).setValue(want ? `TAK, ${stamp}, rodzic: ${who}` : "");
+    changed.push(f.header + (want ? "" : " (wycofana)"));
+  });
+  if (changed.length) {
+    const prev = String(get_(p.r, p.col, TECH.changes) || "");
+    p.sh.getRange(p.row, p.col[TECH.changes] + 1).setValue((`${stamp}: rodzic ${who}: ${changed.join(", ")}` + (prev ? "\n" + prev : "")).slice(0, 4000));
+    const fresh = findByParent_(q.r);
+    const b = braki_(record_(fresh.r, fresh.col));
+    fresh.sh.getRange(fresh.row, fresh.col[TECH.braki] + 1).setValue(b.length ? b.join("; ") : "komplet");
+  }
+  return { ok: true, changed: changed.length };
+}
+
+// Zgoda na wyjazd do podpisu: PDF z danymi dziecka i rodzica, po polsku i po angielsku.
+function apiConsentPdf_(q) {
+  const p = findByToken_(q.t) || findByParent_(q.r);
+  if (!p) return { ok: false, error: "nieznany link" };
+  const rec = record_(p.r, p.col);
+  const kid = [rec.imie, rec.drugie_imie, rec.nazwisko].filter(Boolean).join(" ") || "………………………………";
+  const par = [rec.opiekun_imie, rec.opiekun_nazwisko].filter(Boolean).join(" ") || "………………………………";
+  const dot = (v) => v || "………………………………";
+  const doc = DocumentApp.create(`Zgoda rodzica ${kid}`);
+  const b = doc.getBody();
+  b.appendParagraph("Zgoda rodzica lub opiekuna prawnego na wyjazd").setHeading(DocumentApp.ParagraphHeading.HEADING1);
+  b.appendParagraph("Pielgrzymka do Japonii i Korei Południowej na Światowe Dni Młodzieży Seul 2027, 1–21 sierpnia 2027");
+  b.appendParagraph(`Ja, ${par}, tel. ${dot(rec.opiekun_telefon)}, e-mail ${dot(rec.opiekun_email)}, jako rodzic lub opiekun prawny, wyrażam zgodę na udział mojego dziecka ${kid}, ur. ${dot(rec.data_ur)}, nr paszportu ${dot(rec.paszport_nr)}, w pielgrzymce do Japonii i Korei Południowej w dniach 1–21 sierpnia 2027 r., organizowanej przy Parafii Rzymskokatolickiej św. Zygmunta w Warszawie.`);
+  b.appendParagraph("Oświadczam, że:");
+  [
+    "przekazałem(-am) organizatorom wszystkie istotne informacje o zdrowiu, alergiach, lekach i diecie dziecka;",
+    "w nagłym przypadku, gdy nie będzie ze mną kontaktu, upoważniam opiekunów grupy do podejmowania decyzji o leczeniu i pomocy medycznej dla dziecka;",
+    "dziecko zna zasady wyjazdu i zobowiązuje się słuchać opiekunów grupy;",
+    "zapoznałem(-am) się z informacją o przetwarzaniu danych osobowych.",
+  ].forEach((t) => b.appendListItem(t));
+  b.appendParagraph("\n\nData i podpis rodzica lub opiekuna prawnego: ………………………………………………");
+  b.appendParagraph("Można podpisać odręcznie (wtedy wgrywamy skan lub zdjęcie) albo elektronicznie: podpisem zaufanym (gov.pl) lub kwalifikowanym (wtedy wgrywamy podpisany plik PDF).").setItalic(true);
+  b.appendPageBreak();
+  b.appendParagraph("Parental consent for travel").setHeading(DocumentApp.ParagraphHeading.HEADING1);
+  b.appendParagraph(`I, ${par}, phone ${dot(rec.opiekun_telefon)}, e-mail ${dot(rec.opiekun_email)}, parent or legal guardian of ${kid}, born ${dot(rec.data_ur)}, passport no. ${dot(rec.paszport_nr)}, consent to my child travelling to Japan and the Republic of Korea from 1 to 21 August 2027 with a Catholic pilgrimage group from St. Sigismund Parish in Warsaw, Poland, for World Youth Day Seoul 2027. In an emergency, when I cannot be reached, I authorise the group leaders to make decisions about medical treatment for my child.`);
+  b.appendParagraph("\n\nDate and signature of parent or legal guardian: ………………………………………………");
+  doc.saveAndClose();
+  const file = DriveApp.getFileById(doc.getId());
+  const pdf = file.getAs("application/pdf");
+  file.setTrashed(true);
+  return { ok: true, name: `Zgoda rodzica ${kid}.pdf`, data: Utilities.base64Encode(pdf.getBytes()) };
+}
+
+// Czy PDF zawiera podpis elektroniczny (PAdES: podpis zaufany lub kwalifikowany)?
+// To tylko wskazówka dla organizatora. Ważność podpisu sprawdza się w usłudze weryfikacji na gov.pl.
+function signKind_(bytes, mime) {
+  if (mime !== "application/pdf") return "skan lub zdjęcie: sprawdź podpis ręcznie";
+  const head = Utilities.newBlob(bytes).getDataAsString("ISO-8859-1");
+  const signed = /\/Type\s*\/Sig\b/.test(head) && /\/ByteRange/.test(head);
+  return signed ? "PDF z podpisem elektronicznym: zweryfikuj na gov.pl" : "PDF bez podpisu elektronicznego: sprawdź podpis ręcznie";
 }

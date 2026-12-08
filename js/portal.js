@@ -24,12 +24,12 @@ function clauseHtml(minor) {
 }
 
 const GROUPS = [
-  ["dane", "Twoje dane", "Sprawdź, czy wszystko się zgadza. Jeśli coś jest nie tak, popraw."],
-  ["paszport", "Paszport", "Dane muszą być dokładnie takie jak w paszporcie, bo na ich podstawie kupujemy bilety i rezerwujemy noclegi."],
+  ["dane", "Twoje dane", "Imiona i nazwisko wpisz dokładnie tak jak w paszporcie, z polskimi znakami. Na ich podstawie kupujemy bilety."],
+  ["paszport", "Paszport", "Przepisz z paszportu. Paszport musi być ważny co najmniej do lutego 2028."],
   ["bezp", "Bezpieczeństwo i zdrowie", "Te informacje zobaczą tylko organizatorzy i opiekunowie, żeby móc Ci pomóc."],
   ["inne", "Ubrania pielgrzymki", ""],
   ["pliki", "Pliki", "Zdjęcie możesz zrobić telefonem. Plik zapisze się w prywatnym folderze organizatorów."],
-  ["zgody", "Zgoda", ""],
+  ["zgody", "Zgody", ""],
 ];
 
 async function call(action, body) {
@@ -70,6 +70,7 @@ function renderLogin(msg) {
         <button class="pg-btn" type="submit">Wyślij mi link</button>
       </form>
       <p class="pt-info" id="link-info" hidden></p>
+      <p class="muted small">Nie podawałeś maila przy zapisach albo link nie przychodzi? Zadzwoń lub napisz do Artura Jastrzębskiego albo Jakuba Ślusarczyka, dopiszą Twój adres do listy. Możesz też wysłać zgłoszenie poniżej.</p>
     </section>
     <details class="pt-card pt-reg">
       <summary>Nie ma mnie na liście albo zmieniłem adres e-mail</summary>
@@ -107,24 +108,56 @@ function renderLogin(msg) {
 let STATE = null;
 
 function fieldHtml(f, v, minor) {
-  const req = f.req === "all" || (f.req === "minor" && minor !== false);
-  if (f.req === "minor" && minor === false) return "";
+  const req = f.req === "all" || f.req === "minor";
+  const mo = f.req === "minor" ? ` data-minor${minor === false ? " hidden" : ""}` : "";
   const star = req ? ` <span class="pt-req" title="wymagane">*</span>` : "";
   const id = "f-" + f.key;
   if (!f.edit) return `<div class="pt-ro"><span>${escapeHtml(f.label)}</span><b>${escapeHtml(v || "jeszcze brak")}</b></div>`;
   if (f.type === "file") {
-    return `<div class="pt-file ${v ? "is-done" : ""}">
+    const dl = f.key === "f_zgoda" ? `<button type="button" class="pt-filebtn pt-dl" data-pdf>Pobierz zgodę do podpisu</button>` : "";
+    return `<div class="pt-file ${v ? "is-done" : ""}"${mo}>
       <div><b>${escapeHtml(f.label)}${star}</b><span>${v ? "Wgrany. Możesz wgrać nowy, jeśli trzeba." : "Jeszcze nie wgrany."}</span></div>
-      <label class="pt-filebtn">${v ? "Wgraj ponownie" : "Wybierz plik"}<input type="file" data-file="${f.key}" accept="${escapeHtml(f.accept || "image/*")}" hidden></label>
+      ${dl}<label class="pt-filebtn">${v ? "Wgraj ponownie" : "Wgraj plik"}<input type="file" data-file="${f.key}" accept="${escapeHtml(f.accept || "image/*")}" hidden></label>
       <span class="pt-prog" data-prog="${f.key}"></span>
     </div>`;
   }
   if (f.type === "check") return `${f.key === "rodo" ? clauseHtml(minor) : ""}<label class="pt-check"><input type="checkbox" id="${id}" data-k="${f.key}"${v ? " checked" : ""}> <span>${escapeHtml(f.label)}${star}</span></label>`;
-  if (f.type === "textarea") return `<label class="wide"><span>${escapeHtml(f.label)}${star}</span><textarea id="${id}" data-k="${f.key}" rows="3">${escapeHtml(v || "")}</textarea></label>`;
+  if (f.type === "textarea") return `<label class="wide"${mo}><span>${escapeHtml(f.label)}${star}</span><textarea id="${id}" data-k="${f.key}" rows="3">${escapeHtml(v || "")}</textarea></label>`;
   if (f.type === "select") return `<label><span>${escapeHtml(f.label)}${star}</span><select id="${id}" data-k="${f.key}"><option value="">wybierz</option>${(f.options || []).map((o) => `<option${o === v ? " selected" : ""}>${escapeHtml(o)}</option>`).join("")}</select></label>`;
   const type = f.type === "date" ? "date" : f.key === "email" ? "email" : f.key === "telefon" ? "tel" : "text";
-  const wide = /opiekun|kontakt|paszport_nazwisko/.test(f.key) ? " class=\"wide\"" : "";
-  return `<label${wide}><span>${escapeHtml(f.label)}${star}</span><input type="${type}" id="${id}" data-k="${f.key}" value="${escapeHtml(v || "")}"></label>`;
+  const wide = /kontakt/.test(f.key) ? " class=\"wide\"" : "";
+  const type2 = f.key === "opiekun_email" ? "email" : f.key === "opiekun_telefon" ? "tel" : type;
+  return `<label${wide}${mo}><span>${escapeHtml(f.label)}${star}</span><input type="${type2}" id="${id}" data-k="${f.key}" value="${escapeHtml(v || "")}"></label>`;
+}
+
+// Ten sam rachunek co w Portal.gs: wiek w dniu wylotu 1.08.2027.
+function minorFrom(dateStr) {
+  if (!dateStr) return null;
+  const b = new Date(dateStr), t = new Date("2027-08-01");
+  if (isNaN(b)) return null;
+  let age = t.getFullYear() - b.getFullYear();
+  if (t.getMonth() < b.getMonth() || (t.getMonth() === b.getMonth() && t.getDate() < b.getDate())) age--;
+  return age < 18;
+}
+
+function parentBox() {
+  const p = STATE.parent || {};
+  const st = p.done
+    ? `<p class="pt-ok"><b>Rodzic wyraził zgody.</b> Dziękujemy.</p>`
+    : p.asked
+      ? `<p>Prośba wysłana ${escapeHtml(p.asked)} na <b>${escapeHtml(p.email)}</b>. Czekamy, aż rodzic kliknie link w mailu.</p>`
+      : `<p>Za osobę niepełnoletnią zgody wyraża rodzic lub opiekun prawny. Wyślemy mu maila z linkiem. Najpierw wpisz i zapisz jego dane w sekcji „Bezpieczeństwo i zdrowie”.</p>`;
+  return `<div class="wide">${clauseHtml(true)}${st}
+    ${p.done ? "" : `<p><button class="pg-btn" type="button" data-parent>${p.asked ? "Wyślij prośbę jeszcze raz" : "Wyślij prośbę o zgodę do rodzica"}</button>${p.email ? ` <span class="muted small">na ${escapeHtml(p.email)}</span>` : ""}</p>`}
+    <p class="pt-info" data-parent-info hidden></p></div>`;
+}
+
+function download(name, b64data) {
+  const bin = atob(b64data), arr = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+  const url = URL.createObjectURL(new Blob([arr], { type: "application/pdf" }));
+  const a = document.createElement("a"); a.href = url; a.download = name; document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 1000);
 }
 
 function render() {
@@ -134,14 +167,14 @@ function render() {
   const pct = Math.round((done / Math.max(1, all.length)) * 100);
   const groups = GROUPS.map(([g, title, lead]) => {
     const fs = fields.filter((f) => f.group === g);
-    const inner = fs.map((f) => fieldHtml(f, data[f.key], minor)).join("");
+    const inner = g === "zgody" && minor === true ? parentBox() : fs.map((f) => fieldHtml(f, data[f.key], minor)).join("");
     if (!inner.trim()) return "";
     const missing = fs.filter((f) => braki.includes(f.label)).length;
     return `<section class="pt-card" data-g="${g}">
       <div class="pt-gh"><h2>${escapeHtml(title)}</h2>${missing ? `<span class="pt-badge">brakuje ${missing}</span>` : `<span class="pt-badge ok">gotowe</span>`}</div>
       ${lead ? `<p class="muted">${escapeHtml(lead)}</p>` : ""}
       <div class="pt-grid">${inner}</div>
-      ${g !== "pliki" ? `<p class="pt-save"><button class="pg-btn" type="button" data-save="${g}">Zapisz</button> <span class="pt-saved" data-saved="${g}"></span></p>` : ""}
+      ${g !== "pliki" && !(g === "zgody" && minor === true) ? `<p class="pt-save"><button class="pg-btn" type="button" data-save="${g}">Zapisz</button> <span class="pt-saved" data-saved="${g}"></span></p>` : ""}
     </section>`;
   }).join("");
   const ro = fields.filter((f) => !f.edit && data[f.key]);
@@ -152,7 +185,7 @@ function render() {
       <div class="pt-progress"><div style="width:${pct}%"></div></div>
       <p class="pt-progtxt">${braki.length ? `Masz już <b>${done} z ${all.length}</b>. Brakuje jeszcze:` : `<b>Komplet. Dziękujemy!</b> Jeśli coś się zmieni, popraw to tutaj.`}</p>
       ${braki.length ? `<ul class="pt-braki">${braki.map((b) => `<li>${escapeHtml(b)}</li>`).join("")}</ul>` : ""}
-      ${minor ? `<p class="pt-minor">Jesteś niepełnoletni w dniu wylotu, więc potrzebujemy też danych rodzica lub opiekuna i jego podpisanej zgody.</p>` : ""}
+      ${minor ? `<p class="pt-minor">W dniu wylotu będziesz mieć mniej niż 18 lat, więc potrzebujemy też danych rodzica lub opiekuna, jego zgód (przyjdą mailem do rodzica) i podpisanej zgody na wyjazd.</p>` : ""}
       ${ro.length ? `<div class="pt-ros">${ro.map((f) => fieldHtml(f, data[f.key], minor)).join("")}</div>` : ""}
     </section>
     ${groups}`;
@@ -167,6 +200,30 @@ function collect(g) {
 }
 
 function bind() {
+  const du = app.querySelector('[data-k="data_ur"]');
+  if (du) du.addEventListener("change", () => {
+    const m = minorFrom(du.value);
+    app.querySelectorAll("[data-minor]").forEach((el) => (el.hidden = m === false));
+  });
+  const pb = app.querySelector("[data-parent]");
+  if (pb) pb.addEventListener("click", async () => {
+    const info = app.querySelector("[data-parent-info]"); pb.disabled = true;
+    try {
+      const r = await call("parentAsk", { t: STATE.t });
+      info.textContent = r.ok ? r.info : r.error;
+      if (r.ok) { const me = await call("me", { t: STATE.t }); if (me.ok) { STATE = { t: STATE.t, ...me }; render(); const i2 = app.querySelector("[data-parent-info]"); if (i2) { i2.textContent = r.info; i2.hidden = false; } return; } }
+    } catch (_) { info.textContent = "Nie udało się połączyć. Spróbuj za chwilę."; }
+    info.hidden = false; pb.disabled = false;
+  });
+  app.querySelectorAll("[data-pdf]").forEach((b) => b.addEventListener("click", async () => {
+    const old = b.textContent; b.disabled = true; b.textContent = "Przygotowuję PDF…";
+    try {
+      const r = await call("consentPdf", STATE.t ? { t: STATE.t } : { r: STATE.r });
+      if (!r.ok) throw new Error(r.error);
+      download(r.name, r.data);
+    } catch (e) { alert("Nie udało się: " + e.message); }
+    b.disabled = false; b.textContent = old;
+  }));
   app.querySelectorAll("[data-save]").forEach((b) => b.addEventListener("click", async () => {
     const g = b.dataset.save, s = app.querySelector(`[data-saved="${g}"]`);
     b.disabled = true; s.textContent = "Zapisuję…";
@@ -174,7 +231,7 @@ function bind() {
     try {
       const r = await call("save", { t: STATE.t, data });
       if (!r.ok) throw new Error(r.error);
-      Object.assign(STATE.data, data); STATE.braki = r.braki; STATE.minor = r.minor;
+      Object.assign(STATE.data, data); STATE.braki = r.braki; STATE.minor = r.minor; if (r.parent) STATE.parent = r.parent;
       render();
       const s2 = app.querySelector(`[data-saved="${g}"]`); if (s2) s2.textContent = r.changed ? "Zapisane." : "Bez zmian.";
     } catch (e) { s.textContent = "Nie udało się zapisać: " + e.message; b.disabled = false; }
@@ -215,6 +272,55 @@ function b64(blob) {
   return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(",")[1]); r.onerror = rej; r.readAsDataURL(blob); });
 }
 
+/* ── rodzic: zgody z linku w mailu (#r=kod) ── */
+async function renderParent(r) {
+  app.innerHTML = `<p class="muted">Sprawdzam link…</p>`;
+  let d;
+  try { d = await call("parentMe", { r }); } catch (_) { app.innerHTML = `<section class="pt-card"><h1>Brak połączenia</h1><p>Odśwież stronę za chwilę.</p></section>`; return; }
+  if (!d.ok) { app.innerHTML = `<section class="pt-card"><h1>Link nieaktualny</h1><p>Poproście dziecko, żeby w portalu wysłało prośbę jeszcze raz.</p></section>`; return; }
+  STATE = { r, t: "" };
+  const kid = escapeHtml(`${d.kid.imie || ""} ${d.kid.nazwisko || ""}`.trim());
+  const all = Object.values(d.consents).every(Boolean);
+  app.innerHTML = `
+    <section class="pt-hello">
+      <p class="kicker">Zgoda rodzica</p>
+      <h1>${kid}</h1>
+      <p>Pielgrzymka do Japonii i Korei na ŚDM Seul 2027, 1–21 sierpnia 2027.</p>
+      ${all ? `<p class="pt-ok"><b>Zgody są zapisane.</b> Dziękujemy. Możecie je tu w każdej chwili wycofać.</p>` : ""}
+    </section>
+    <section class="pt-card">
+      <h2>Zgody na dane osobowe</h2>
+      ${clauseHtml(false).replace(" open>", ">")}
+      <div class="pt-grid">${Object.keys(d.consents).map((k) => `<label class="pt-check wide"><input type="checkbox" data-c="${k}"${d.consents[k] ? " checked" : ""}> <span>${escapeHtml(d.labels[k])} <i>(w imieniu dziecka: ${kid})</i></span></label>`).join("")}</div>
+      <p class="pt-save"><button class="pg-btn" type="button" id="pc-save">Zapisz zgody</button> <span class="pt-saved" id="pc-info"></span></p>
+    </section>
+    <section class="pt-card">
+      <h2>Zgoda na wyjazd</h2>
+      <p>1. Pobierzcie zgodę z danymi dziecka. 2. Podpiszcie ją odręcznie (potem zdjęcie albo skan) albo elektronicznie: podpisem zaufanym na gov.pl lub kwalifikowanym (wtedy wgrywacie podpisany PDF). 3. Wgrajcie ją tutaj.</p>
+      <p><button type="button" class="pg-btn" data-pdf>Pobierz zgodę do podpisu (PDF)</button></p>
+      <p>${d.zgodaPlik ? `<b>Zgoda jest już wgrana.</b> ` : ""}<label class="pt-filebtn">${d.zgodaPlik ? "Wgraj ponownie" : "Wgraj podpisaną zgodę"}<input type="file" id="pc-file" accept="image/*,application/pdf" hidden></label> <span class="pt-prog" id="pc-prog"></span></p>
+    </section>`;
+  document.getElementById("pc-save").addEventListener("click", async (e) => {
+    const b = e.target, info = document.getElementById("pc-info"); b.disabled = true; info.textContent = "Zapisuję…";
+    const consents = {}; app.querySelectorAll("[data-c]").forEach((x) => (consents[x.dataset.c] = x.checked));
+    try { const res = await call("parentConsent", { r, consents }); info.textContent = res.ok ? (res.changed ? "Zapisane. Dziękujemy!" : "Bez zmian.") : res.error; }
+    catch (_) { info.textContent = "Nie udało się połączyć."; }
+    b.disabled = false;
+  });
+  document.getElementById("pc-file").addEventListener("change", async (e) => {
+    const file = e.target.files && e.target.files[0]; if (!file) return;
+    const prog = document.getElementById("pc-prog"); prog.textContent = "Wysyłam…";
+    try { const { data, mime } = await prepare(file); const res = await call("upload", { r, key: "f_zgoda", mime, data }); if (!res.ok) throw new Error(res.error); prog.textContent = "Wgrane. Dziękujemy!"; }
+    catch (err) { prog.textContent = "Nie udało się: " + err.message; }
+  });
+  app.querySelectorAll("[data-pdf]").forEach((b) => b.addEventListener("click", async () => {
+    const old = b.textContent; b.disabled = true; b.textContent = "Przygotowuję PDF…";
+    try { const res = await call("consentPdf", { r }); if (!res.ok) throw new Error(res.error); download(res.name, res.data); }
+    catch (err) { alert("Nie udało się: " + err.message); }
+    b.disabled = false; b.textContent = old;
+  }));
+}
+
 /* ── start ── */
 (async function start() {
   try {
@@ -224,6 +330,8 @@ function b64(blob) {
   } catch (_) {}
   if (window.PORTAL_API) API = window.PORTAL_API; // tylko do testów
   if (!API) { app.innerHTML = `<section class="pt-card"><h1>Portal wkrótce</h1><p>Portal uczestnika jeszcze nie działa. Dostaniesz maila z osobistym linkiem, gdy będzie gotowy.</p></section>`; return; }
+  const pr = location.hash.match(/r=([A-Za-z0-9]{20,})/);
+  if (pr) return renderParent(pr[1]);
   const t = token();
   if (!t) return renderLogin();
   app.innerHTML = `<p class="muted">Sprawdzam Twój link…</p>`;
