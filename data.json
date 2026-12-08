@@ -1,0 +1,3234 @@
+{
+  "meta": {
+    "opis": "Dane publiczne: plan dzień po dniu, miejsca i warianty trasy. Koszty, decyzje i ustawienia organizatorów są w osobnym pliku.",
+    "wersja_planu": "4.12.2026 — Yamanaka 12:30, Akita niepotwierdzona, Konagai",
+    "planAppUrl": "",
+    "planAppUrl_uwaga": "Adres skryptu Zapis.gs (/exec). Strona jadących pyta go tylko o zatwierdzone opcje (?action=plan). Pusty = plan wstępny.",
+    "portalAppUrl": "https://script.google.com/macros/s/AKfycbwa88Lh6Fl549UcqUOq7K6pP-fROygZ5FsjMlN0yKJ199NLiADbjgoeMGCq-UnHwA7r/exec",
+    "portalAppUrl_uwaga": "Adres skryptu Portal.gs (/exec). Pusty = portal uczestnika pokazuje, że jeszcze nie działa.",
+    "portalAdministrator": "[DO UZUPEŁNIENIA: kto jest administratorem danych, np. parafia / wspólnota, adres, kontakt]"
+  },
+  "dni": [
+    {
+      "data": "2027-08-01",
+      "data_pl": "1.08.2027",
+      "dzien": "niedziela",
+      "kraj": "Polska / samolot",
+      "miejsce": "Warszawa → Doha",
+      "program": "Zbiórka na Lotnisku Chopina, modlitwa na początek pielgrzymki. Wylot QR260 o 17:40 do Dohy (przylot 00:10).",
+      "nocleg": "Samolot",
+      "transport": "Samolot Qatar Airways QR260",
+      "km": "",
+      "czas_h": "",
+      "miejsca": "waw,doha",
+      "status": "potwierdzone",
+      "posilki": {
+        "sniadanie": {
+          "gdzie": "samolot",
+          "jak": "samolot"
+        },
+        "obiad": {
+          "gdzie": "samolot",
+          "jak": "samolot"
+        },
+        "kolacja": {
+          "gdzie": "samolot",
+          "jak": "samolot"
+        }
+      },
+      "sens": "Wyruszamy. Modlitwa na lotnisku i długi lot przez Dohę."
+    },
+    {
+      "data": "2027-08-02",
+      "data_pl": "2.08.2027",
+      "dzien": "poniedziałek",
+      "kraj": "Japonia",
+      "miejsce": "Doha → Narita → Iwaki",
+      "program": "Lądowanie na Naricie o 19:10 (lot QR806). Odprawa paszportowa i celna 90 osób do ok. 21:00. Walizki jadą z grupą. Dwa autokary do Iwaki na wybrzeżu Pacyfiku (ok. 200 km), przyjazd ok. 0:00.",
+      "nocleg": "Iwaki",
+      "transport": "Samolot QR806; 2 autokary Narita–Iwaki",
+      "km": "200",
+      "czas_h": "2,5–2,75",
+      "miejsca": "doha,narita,iwaki",
+      "status": "lot potwierdzony; transfer szacunek",
+      "posilki": {
+        "sniadanie": {
+          "gdzie": "samolot",
+          "jak": "samolot"
+        },
+        "obiad": {
+          "gdzie": "samolot",
+          "jak": "samolot"
+        },
+        "kolacja": {
+          "gdzie": "samolot przed lądowaniem + przekąska na postoju",
+          "jak": "samolot"
+        }
+      },
+      "sens": "Lądujemy w Japonii i od razu jedziemy na północ wybrzeżem Pacyfiku."
+    },
+    {
+      "data": "2027-08-03",
+      "data_pl": "3.08.2027",
+      "dzien": "wtorek",
+      "kraj": "Japonia",
+      "miejsce": "Iwaki → Akita",
+      "program": "Jutrznia 6:45, wyjazd 7:30. Iwaki–Akita ok. 400 km autostradami Ban-etsu i Tōhoku (ok. 5–5,5 h z przerwami), obiad bento w drodze. Yuzawadai ok. 13:00: sanktuarium Matki Bożej z Akity. Tu chcemy zawierzyć Maryi grupę, cały wyjazd i intencje zebrane w parafiach. Eucharystia w sanktuarium, jeśli siostry się zgodzą (w sierpniu mają wakacje i sanktuarium jest zamknięte). O Akicie opowie Dorota Hałasa, autorka książki o tych wydarzeniach. Nocleg w ośrodku Training Center w parku centralnym (ok. 14 km). Wieczorem dla chętnych parada Kantō w centrum Akity.",
+      "nocleg": "Akita, Training Center w parku centralnym (ośrodek, 200 miejsc)",
+      "transport": "2 autokary po 2 kierowców",
+      "km": "ok. 400 + 20",
+      "czas_h": "ok. 5–5,5 jazdy",
+      "miejsca": "iwaki,akita,akita_noc",
+      "status": "NIEPOTWIERDZONE: w sierpniu sanktuarium zamknięte (wakacje sióstr). Dorota Hałasa pyta siostry (XII 2026). Bez zgody sióstr: ścieżka B albo C.",
+      "posilki": {
+        "sniadanie": {
+          "gdzie": "hotel Iwaki",
+          "jak": "hotel",
+          "od": "06:50",
+          "min": 35
+        },
+        "obiad": {
+          "gdzie": "bento w autokarze",
+          "jak": "bento",
+          "od": "11:00",
+          "min": 20
+        },
+        "kolacja": {
+          "gdzie": "ośrodek Training Center",
+          "jak": "stołówka",
+          "od": "18:00",
+          "min": 45
+        }
+      },
+      "sens": "Dzień maryjny: Msza w sanktuarium Matki Bożej z Akity i zawierzenie grupy przed ŚDM."
+    },
+    {
+      "data": "2027-08-04",
+      "data_pl": "4.08.2027",
+      "dzien": "środa",
+      "kraj": "Japonia",
+      "miejsce": "Akita → Matsushima → Nikkō",
+      "program": "Jutrznia 6:15, śniadanie, wyjazd 7:00. Akita–Matsushima ok. 230 km (ok. 3 h). Matsushima ok. 10:15–11:30: Zuiganji, Godaidō, cisza za ofiary tsunami 2011, katecheza o poselstwie Hasekury Tsunenagi do Rzymu. Obiad bento w drodze. Matsushima–Nikkō ok. 270 km (ok. 3,5 h). Tōshōgū ok. 15:15–16:30 (ostatnie wejście 16:30, zamknięcie 17:00), katecheza o Ieyasu i początku prześladowań. Nocleg w Nikkō (Hotel Iroha, naprzeciw Tōshōgū). Eucharystia ok. 18:30 — w kościele w Imaichi (8 km) albo w sali hotelu, do uzgodnienia.",
+      "nocleg": "Nikkō, Hotel Iroha (100 miejsc, z kolacją i śniadaniem)",
+      "transport": "2 autokary po 2 kierowców",
+      "km": "230 + 270",
+      "czas_h": "ok. 6,5 jazdy",
+      "miejsca": "akita_noc,matsushima,zuiganji,nikko",
+      "status": "km: szacunek; hotel i wejście do Tōshōgū do rezerwacji",
+      "posilki": {
+        "sniadanie": {
+          "gdzie": "ośrodek Training Center",
+          "jak": "stołówka",
+          "od": "06:30",
+          "min": 30
+        },
+        "obiad": {
+          "gdzie": "bento w autokarze",
+          "jak": "bento",
+          "od": "12:00",
+          "min": 20
+        },
+        "kolacja": {
+          "gdzie": "Hotel Iroha",
+          "jak": "restauracja",
+          "od": "19:30",
+          "min": 60
+        }
+      },
+      "sens": "Zatoka Matsushima, skąd wypłynęło poselstwo do Rzymu, i grób sioguna, który zakazał chrześcijaństwa."
+    },
+    {
+      "data": "2027-08-05",
+      "data_pl": "5.08.2027",
+      "dzien": "czwartek",
+      "kraj": "Japonia / Korea",
+      "miejsce": "Nikkō → Yamanakako → Haneda → Gimpo → Seul",
+      "program": "Jutrznia 5:45, wyjazd 6:30 (śniadanie w autokarze). Nikkō–Yamanakako ok. 250 km (ok. 3,5–4 h). Ok. 10:30 nad jeziorem, obiad ok. 11:00. Od 12:00 przygotowanie kaplicy, 12:30 Eucharystia u sióstr salezjanek na odpust Matki Bożej Śnieżnej (ok. 1,5 h; wyjątek od rytmu: wieczorem jesteśmy w samolocie), przy dobrej pogodzie z widokiem na Fuji. Wyjazd ok. 14:30, Haneda ok. 17:00–17:30 (ok. 110 km, możliwe korki na autostradzie Chūō). Wieczorny lot do Gimpo (w 2026: NH867 / OZ1035 o 20:05, ok. 2 h 15 min), przylot ok. 22:20, hotel w Mapo ok. 23:30.",
+      "nocleg": "Seul, Mapo (ustalony hotel)",
+      "transport": "2 autokary; samoloty Haneda–Gimpo (możliwy podział na kilka lotów, także do Incheon)",
+      "km": "250 + 110",
+      "czas_h": "ok. 6 jazdy",
+      "miejsca": "nikko,yamanaka,haneda,gimpo,mapo",
+      "status": "Msza u sióstr: wstępnie 12:30 (siostry proponują 9:00–11:00 albo od 12:30; Dorota Hałasa, 4.12.2026). Warunek: lot do Seulu nie wcześniej niż ok. 19:30. Lot do zablokowania.",
+      "posilki": {
+        "sniadanie": {
+          "gdzie": "w autokarze (z hotelu)",
+          "jak": "bento",
+          "od": "06:30",
+          "min": 20
+        },
+        "obiad": {
+          "gdzie": "nad jeziorem Yamanaka",
+          "jak": "restauracja",
+          "od": "11:00",
+          "min": 50
+        },
+        "kolacja": {
+          "gdzie": "Haneda, strefa odlotów",
+          "jak": "restauracja",
+          "od": "18:00",
+          "min": 45
+        }
+      },
+      "sens": "Odpust Matki Bożej Śnieżnej u stóp Fuji i lot do Seulu na ŚDM."
+    },
+    {
+      "data": "2027-08-06",
+      "data_pl": "6.08.2027",
+      "dzien": "piątek",
+      "kraj": "Korea Południowa",
+      "miejsce": "Seul (Seosomun, Myeongdong) / Sangam",
+      "program": "8:15 modlitwa w rocznicę Hiroszimy. Rano, jeśli godziny rejestracji pakietu pozwolą: Seosomun (sanktuarium, park i muzeum męczenników) i katedra Myeongdong — blisko siebie w centrum. Start pakietu B1+: rejestracja, plecaki, przejście do zakwaterowania. Msza. Po południu Droga Krzyżowa z Papieżem, Sangam.",
+      "nocleg": "Pakiet B1+ (nieletni osobno)",
+      "transport": "Metro (własne karty do rejestracji), potem karta ŚDM",
+      "km": "",
+      "czas_h": "",
+      "miejsca": "mapo,seosomun,myeongdong,sangam",
+      "status": "program potwierdzony; godziny do weryfikacji",
+      "posilki": {
+        "sniadanie": {
+          "gdzie": "pakiet B1+",
+          "jak": "pakiet"
+        },
+        "obiad": {
+          "gdzie": "pakiet B1+",
+          "jak": "pakiet"
+        },
+        "kolacja": {
+          "gdzie": "pakiet B1+",
+          "jak": "pakiet"
+        }
+      },
+      "sens": "Pierwszy pełny dzień ŚDM: katechezy, festiwal młodych i Droga Krzyżowa z Papieżem."
+    },
+    {
+      "data": "2027-08-07",
+      "data_pl": "7.08.2027",
+      "dzien": "sobota",
+      "kraj": "Korea Południowa",
+      "miejsce": "Seongnam",
+      "program": "Pielgrzymka piesza do Seoul Air Base. Czuwanie z Papieżem, adoracja, noc pod gołym niebem (karimaty kupione w Seulu).",
+      "nocleg": "Pole czuwania",
+      "transport": "Pieszo i karta ŚDM",
+      "km": "",
+      "czas_h": "",
+      "miejsca": "seongnam",
+      "status": "potwierdzone",
+      "posilki": {
+        "sniadanie": {
+          "gdzie": "pakiet B1+",
+          "jak": "pakiet"
+        },
+        "obiad": {
+          "gdzie": "pakiet B1+ (prowiant na pielgrzymkę)",
+          "jak": "pakiet"
+        },
+        "kolacja": {
+          "gdzie": "pole czuwania (pakiet)",
+          "jak": "pakiet"
+        }
+      },
+      "kafelek": {
+        "motyw": "namioty",
+        "tytul": "Czuwanie z papieżem Leonem XIV",
+        "podpis": "Noc na polu czuwania — namioty i karimaty pod gwiazdami (ilustracja)."
+      },
+      "sens": "Pielgrzymka na pole czuwania, adoracja z Papieżem i noc pod gwiazdami."
+    },
+    {
+      "data": "2027-08-08",
+      "data_pl": "8.08.2027",
+      "dzien": "niedziela",
+      "kraj": "Korea Południowa",
+      "miejsce": "Seongnam → Seul",
+      "program": "Msza Posłania z papieżem Leonem XIV na Seoul Air Base. Powrót do zakwaterowania pakietu, odpoczynek, pranie. Karimaty zostawiamy po czuwaniu.",
+      "nocleg": "Pakiet B1+",
+      "transport": "Karta ŚDM",
+      "km": "",
+      "czas_h": "",
+      "miejsca": "seongnam",
+      "status": "potwierdzone",
+      "posilki": {
+        "sniadanie": {
+          "gdzie": "pole czuwania (pakiet)",
+          "jak": "pakiet"
+        },
+        "obiad": {
+          "gdzie": "pakiet B1+",
+          "jak": "pakiet"
+        },
+        "kolacja": {
+          "gdzie": "pakiet B1+",
+          "jak": "pakiet"
+        }
+      },
+      "kafelek": {
+        "motyw": "osoba",
+        "tytul": "Msza Posłania z papieżem Leonem XIV",
+        "osoba": "Leon XIV",
+        "zdjecie_url": "",
+        "zdjecie_zrodlo": "",
+        "podpis": "Miejsce na zdjęcie papieża Leona XIV: wklej adres zdjęcia, do którego macie prawa (pole dni → 8.08 → kafelek.zdjecie_url) i źródło."
+      },
+      "sens": "Msza Posłania z papieżem Leonem XIV."
+    },
+    {
+      "data": "2027-08-09",
+      "data_pl": "9.08.2027",
+      "dzien": "poniedziałek",
+      "kraj": "Korea Południowa",
+      "miejsce": "Seul (Kiko, Jeoldusan, Saenamteo)",
+      "program": "11:02 modlitwa w rocznicę Nagasaki. Spotkanie powołaniowe z Kiko Argüello (wołanie). Msza. Po spotkaniu sanktuaria męczenników nad rzeką Han: Jeoldusan i Saenamteo (blisko siebie). Seosomun i Myeongdong — jeśli nie zmieściły się 6.08.",
+      "nocleg": "Pakiet B1+",
+      "transport": "Karta ŚDM",
+      "km": "",
+      "czas_h": "",
+      "miejsca": "jeoldusan,saenamteo",
+      "status": "spotkanie z Kiko do weryfikacji",
+      "posilki": {
+        "sniadanie": {
+          "gdzie": "pakiet B1+",
+          "jak": "pakiet"
+        },
+        "obiad": {
+          "gdzie": "pakiet B1+",
+          "jak": "pakiet"
+        },
+        "kolacja": {
+          "gdzie": "pakiet B1+",
+          "jak": "pakiet"
+        }
+      },
+      "kafelek": {
+        "motyw": "osoba",
+        "tytul": "Spotkanie powołaniowe z Kiko Argüello",
+        "osoba": "Kiko Argüello",
+        "zdjecie_url": "",
+        "zdjecie_zrodlo": "",
+        "podpis": "Miejsce na zdjęcie Kiko Argüello: wklej adres zdjęcia, do którego macie prawa (pole dni → 9.08 → kafelek.zdjecie_url) i źródło."
+      },
+      "sens": "Rocznica bomby na Nagasaki i spotkanie powołaniowe z Kiko Argüello."
+    },
+    {
+      "data": "2027-08-10",
+      "data_pl": "10.08.2027",
+      "dzien": "wtorek",
+      "kraj": "Korea Południowa",
+      "miejsce": "Seul → Solmoe → Busan",
+      "program": "Koniec pakietu B1+ po śniadaniu. Msza w Solmoe, miejscu urodzenia św. Andrzeja Kim Taegona (w 2014 r. papież Franciszek spotkał tu młodzież Azji). Potem przejazd do Busan.",
+      "nocleg": "Busan",
+      "transport": "Autokar",
+      "km": "",
+      "czas_h": "ok. 1,75 + ok. 4,5",
+      "miejsca": "solmoe,haeundae",
+      "status": "autokar i Msza do weryfikacji; czasy: szacunek",
+      "posilki": {
+        "sniadanie": {
+          "gdzie": "pakiet B1+",
+          "jak": "pakiet"
+        },
+        "obiad": {
+          "gdzie": "Solmoe / po drodze",
+          "jak": "restauracja",
+          "min": 45,
+          "od": "12:30"
+        },
+        "kolacja": {
+          "gdzie": "Busan, hotel lub restauracja",
+          "jak": "restauracja",
+          "min": 60,
+          "od": "19:30"
+        }
+      },
+      "sens": "Do domu św. Andrzeja Kim Taegona, pierwszego koreańskiego księdza, i dalej nad morze do Busan."
+    },
+    {
+      "data": "2027-08-11",
+      "data_pl": "11.08.2027",
+      "dzien": "środa",
+      "kraj": "Korea Południowa",
+      "miejsce": "Busan (dzień luzu) → prom",
+      "program": "Dzień luzu. Jutrznia w hotelu. Do wyboru rano jeden punkt po drugiej stronie miasta (ok. 1–1,5 h autokarem): Gamcheon albo targ Jagalchi. Plaża Haeundae i czas wolny. Eucharystia ok. 14:30 w kościele św. Andrzeja Kima w Jwadong (Haeundae) — parafia zgłasza udział w ŚDM; wieczorem nie da się, bo od 16:30 jesteśmy na promie. Odprawa promowa 16:30–18:30 (bagaż rejestrowany do 17:30), wejście na pokład ok. 19:40. New Camellia wypływa 22:30.",
+      "nocleg": "Prom New Camellia",
+      "transport": "New Camellia (Camellia Line)",
+      "km": "",
+      "czas_h": "rejs nocny",
+      "miejsca": "jwadong,haeundae,gamcheon,jagalchi,prom",
+      "status": "godziny 2026 potwierdzone; kalendarz 2027 do weryfikacji",
+      "posilki": {
+        "sniadanie": {
+          "gdzie": "hotel Busan",
+          "jak": "hotel",
+          "od": "08:00",
+          "min": 40
+        },
+        "obiad": {
+          "gdzie": "Haeundae albo targ Jagalchi",
+          "jak": "restauracja",
+          "od": "13:00",
+          "min": 60
+        },
+        "kolacja": {
+          "gdzie": "bufet na promie",
+          "jak": "prom"
+        }
+      },
+      "sens": "Dzień odpoczynku nad morzem i nocny prom do Japonii."
+    },
+    {
+      "data": "2027-08-12",
+      "data_pl": "12.08.2027",
+      "dzien": "czwartek",
+      "kraj": "Japonia",
+      "miejsce": "Hakata → Tabira → Hirado → Nagasaki",
+      "program": "Zejście z promu 7:30, odprawa. Kościół pamięci św. Franciszka Ksawerego w Tabirze, wioska Kasuga (UNESCO), Msza w kościele Ksawerego na Hirado. Wieczorem ośrodek NIYE w Isahaya, 26 km od Nagasaki — baza na 5 nocy (noc 1/5).",
+      "nocleg": "Isahaya, ośrodek NIYE 1/5 (26 km od Nagasaki)",
+      "transport": "Autokar",
+      "km": "",
+      "czas_h": "ok. 2–2,5 + ok. 2–2,5",
+      "miejsca": "hakata,tabira,hirado,isahaya",
+      "status": "Msza do weryfikacji",
+      "posilki": {
+        "sniadanie": {
+          "gdzie": "bufet na promie",
+          "jak": "prom"
+        },
+        "obiad": {
+          "gdzie": "Hirado",
+          "jak": "restauracja",
+          "min": 45,
+          "od": "12:30"
+        },
+        "kolacja": {
+          "gdzie": "baza Nagasaki",
+          "jak": "restauracja",
+          "min": 60,
+          "od": "19:30"
+        }
+      },
+      "sens": "Na wyspie, gdzie w 1550 r. wylądował św. Franciszek Ksawery."
+    },
+    {
+      "data": "2027-08-13",
+      "data_pl": "13.08.2027",
+      "dzien": "piątek",
+      "kraj": "Japonia",
+      "miejsce": "Nagasaki, wypad do Sotome i Ōura",
+      "program": "Początek Obonu. Kościół Shitsu (ks. de Rotz), muzeum Endō Shūsaku, Msza w Shitsu. Po południu kościół Ōura — miejsce odkrycia ukrytych chrześcijan w 1865 r.",
+      "nocleg": "Isahaya, ośrodek NIYE 2/5 (26 km od Nagasaki)",
+      "transport": "Autokar (wypad)",
+      "km": "",
+      "czas_h": "ok. 1 h w każdą stronę",
+      "miejsca": "nagasaki,shitsu,oura",
+      "status": "Msza do uzgodnienia",
+      "posilki": {
+        "sniadanie": {
+          "gdzie": "hotel",
+          "jak": "hotel",
+          "min": 30
+        },
+        "obiad": {
+          "gdzie": "Sotome",
+          "jak": "bento",
+          "min": 45,
+          "od": "12:30"
+        },
+        "kolacja": {
+          "gdzie": "baza Nagasaki",
+          "jak": "restauracja",
+          "min": 60,
+          "od": "19:00"
+        }
+      },
+      "sens": "Ukryci chrześcijanie: wybrzeże Sotome i kościół, w którym odkryto ich po 250 latach."
+    },
+    {
+      "data": "2027-08-14",
+      "data_pl": "14.08.2027",
+      "dzien": "sobota",
+      "kraj": "Japonia",
+      "miejsce": "Nagasaki: Hongochi i Nishizaka",
+      "program": "Święto św. Maksymiliana Kolbego. Rano Msza w Hongochi / Mugenzai no Sono (kaplica Kolbego, grota z Lourdes), muzeum Kolbego (9:00–17:00). Po południu ostatni odcinek drogi 26 męczenników pieszo do Nishizaki, w ciszy albo z różańcem.",
+      "nocleg": "Isahaya, ośrodek NIYE 3/5 (26 km od Nagasaki)",
+      "transport": "Autokar i pieszo",
+      "km": "",
+      "czas_h": "",
+      "miejsca": "hongochi,nishizaka",
+      "status": "godziny muzeum potwierdzone; Msza grupowa do uzgodnienia",
+      "posilki": {
+        "sniadanie": {
+          "gdzie": "hotel",
+          "jak": "hotel",
+          "min": 30
+        },
+        "obiad": {
+          "gdzie": "Nagasaki, okolice Nishizaka",
+          "jak": "restauracja",
+          "min": 60,
+          "od": "12:30"
+        },
+        "kolacja": {
+          "gdzie": "baza Nagasaki",
+          "jak": "restauracja",
+          "min": 60,
+          "od": "19:00"
+        }
+      },
+      "sens": "Dzień św. Maksymiliana Kolbego i 26 męczenników Nagasaki."
+    },
+    {
+      "data": "2027-08-15",
+      "data_pl": "15.08.2027",
+      "dzien": "niedziela",
+      "kraj": "Japonia",
+      "miejsce": "Nagasaki: Urakami, hipocentrum, Shōrō-nagashi",
+      "program": "Wniebowzięcie NMP: Msza w katedrze Urakami. Hipocentrum, Muzeum Bomby Atomowej, Nyokodō doktora Nagaia. Po południu odpoczynek. Wieczorem Shōrō-nagashi (łodzie przodków): ruch w mieście zamknięty ok. 17:00–23:00, tylko pieszo, grupy po 8–10 z opiekunem.",
+      "nocleg": "Isahaya, ośrodek NIYE 4/5 (26 km od Nagasaki)",
+      "transport": "Pieszo i autokar",
+      "km": "",
+      "czas_h": "",
+      "miejsca": "urakami,hipocentrum,nagasaki",
+      "status": "Msza do uzgodnienia",
+      "posilki": {
+        "sniadanie": {
+          "gdzie": "hotel",
+          "jak": "hotel",
+          "min": 30
+        },
+        "obiad": {
+          "gdzie": "Urakami",
+          "jak": "restauracja",
+          "min": 60,
+          "od": "12:30"
+        },
+        "kolacja": {
+          "gdzie": "przed Shōrō-nagashi",
+          "jak": "bento",
+          "min": 30,
+          "od": "17:30"
+        }
+      },
+      "sens": "Wniebowzięcie, rocznica przybycia Ksawerego do Japonii, modlitwa o pokój i wieczorne lampiony dla zmarłych."
+    },
+    {
+      "data": "2027-08-16",
+      "data_pl": "16.08.2027",
+      "dzien": "poniedziałek",
+      "kraj": "Japonia",
+      "miejsce": "Nagasaki, wypad do Unzen i Shimabary",
+      "program": "Rano Unzen Jigoku (męczennicy 1627–1631) i zamek Shimabara. Po południu Konagai (Isahaya): siostry Franciszkanki Rycerstwa Niepokalanej, dom generalny zgromadzenia założonego przez następcę św. Maksymiliana. Kaplica św. Maksymiliana, groby polskich misjonarzy z misji Kolbego, trzy polskie siostry. Eucharystia w kaplicy i spotkanie z siostrami o powołaniu. Miejsce na wzgórzu, z pięknym widokiem. Wieczór wolny w Isahaya.",
+      "nocleg": "Isahaya, ośrodek NIYE 5/5 (26 km od Nagasaki)",
+      "transport": "Autokar (wypad)",
+      "km": "",
+      "czas_h": "ok. 1,5–2 h w każdą stronę",
+      "miejsca": "unzen,shimabara,isahaya,konagai",
+      "status": "Msza i spotkanie w Konagai: Dorota Hałasa pyta siostry (XII 2026)",
+      "posilki": {
+        "sniadanie": {
+          "gdzie": "hotel",
+          "jak": "hotel",
+          "min": 30
+        },
+        "obiad": {
+          "gdzie": "Unzen / Shimabara",
+          "jak": "restauracja",
+          "min": 60,
+          "od": "12:30"
+        },
+        "kolacja": {
+          "gdzie": "baza Nagasaki",
+          "jak": "restauracja",
+          "min": 60,
+          "od": "19:00"
+        }
+      },
+      "sens": "Męczennicy Unzen i popołudnie odpoczynku."
+    },
+    {
+      "data": "2027-08-17",
+      "data_pl": "17.08.2027",
+      "dzien": "wtorek",
+      "kraj": "Japonia",
+      "miejsce": "Nagasaki → Yamaguchi → Hiroszima",
+      "program": "Wyjazd ok. 7:00. Kościół św. Franciszka Ksawerego w Yamaguchi: Msza po uzgodnieniu, ostatni odcinek pod kościół pieszo. Hiroszima od popołudnia: Park Pokoju, Muzeum, Kopuła Bomby Atomowej.",
+      "nocleg": "Hiroszima, hotel biznesowy",
+      "transport": "Autokar, 1 kierowca",
+      "km": "435",
+      "czas_h": "ok. 6",
+      "miejsca": "isahaya,yamaguchi,hiroshima",
+      "status": "czasy: szacunek; godziny muzeum i Msza do weryfikacji",
+      "posilki": {
+        "sniadanie": {
+          "gdzie": "hotel Nagasaki",
+          "jak": "hotel",
+          "min": 30,
+          "od": "06:15"
+        },
+        "obiad": {
+          "gdzie": "Yamaguchi, w czasie 11:00–13:15",
+          "jak": "restauracja",
+          "min": 45,
+          "od": "12:15"
+        },
+        "kolacja": {
+          "gdzie": "Hiroszima",
+          "jak": "restauracja",
+          "min": 60,
+          "od": "19:00"
+        }
+      },
+      "sens": "Śladami Ksawerego do Yamaguchi i do Hiroszimy."
+    },
+    {
+      "data": "2027-08-18",
+      "data_pl": "18.08.2027",
+      "dzien": "środa",
+      "kraj": "Japonia",
+      "miejsce": "Hiroszima → Miyajima → Himeji → Osaka",
+      "program": "Msza ok. 7:00 w Katedrze Pokoju Świata w Hiroszimie. Miyajima ok. 9:00–11:00 (prom 10 min, chram Itsukushima). Zamek Himeji po południu. Wieczorem Osaka, początek bazy (noc 1/2).",
+      "nocleg": "Osaka, Shin-Osaka Youth Hostel 1/2",
+      "transport": "Autokar + krótki prom na Miyajimę",
+      "km": "350",
+      "czas_h": "ok. 5,25",
+      "miejsca": "hiroshima,miyajima,himeji,osaka",
+      "status": "godziny Himeji do weryfikacji; czasy: szacunek",
+      "posilki": {
+        "sniadanie": {
+          "gdzie": "hotel Hiroszima",
+          "jak": "hotel",
+          "min": 30,
+          "od": "06:30"
+        },
+        "obiad": {
+          "gdzie": "bento w autokarze Miyajima → Himeji",
+          "jak": "bento",
+          "min": 20,
+          "od": "12:00"
+        },
+        "kolacja": {
+          "gdzie": "Osaka",
+          "jak": "restauracja",
+          "min": 60,
+          "od": "19:45"
+        }
+      },
+      "sens": "Msza za pokój w Hiroszimie, brama w morzu na Miyajimie i biały zamek Himeji."
+    },
+    {
+      "data": "2027-08-19",
+      "data_pl": "19.08.2027",
+      "dzien": "czwartek",
+      "kraj": "Japonia",
+      "miejsce": "Osaka, wypad do Kioto",
+      "program": "Fushimi Inari o świcie, Kiyomizu-dera. Miejsce wielkiego męczeństwa 1619 nad Kamo. Msza 13:30 w katedrze Kawaramachi (św. Franciszka Ksawerego) — liturgiczne zakończenie drogi Ksawerego. Wieczorem Gion, ewentualnie Takatsuki, powrót do Osaki.",
+      "nocleg": "Osaka, Shin-Osaka Youth Hostel 2/2",
+      "transport": "Autokar",
+      "km": "",
+      "czas_h": "ok. 1 h w każdą stronę",
+      "miejsca": "fushimi,kiyomizu,kawaramachi,osaka",
+      "status": "Msza do uzgodnienia",
+      "posilki": {
+        "sniadanie": {
+          "gdzie": "bento śniadaniowe do autokaru",
+          "jak": "bento",
+          "min": 20,
+          "od": "06:15"
+        },
+        "obiad": {
+          "gdzie": "Kioto, przed Mszą",
+          "jak": "restauracja",
+          "min": 60,
+          "od": "12:15"
+        },
+        "kolacja": {
+          "gdzie": "Osaka",
+          "jak": "restauracja",
+          "min": 60,
+          "od": "20:15"
+        }
+      },
+      "sens": "Kioto: tysiąc bram o świcie, męczennicy znad rzeki Kamo i Msza kończąca drogę Ksawerego."
+    },
+    {
+      "data": "2027-08-20",
+      "data_pl": "20.08.2027",
+      "dzien": "piątek",
+      "kraj": "Japonia / samolot",
+      "miejsce": "Osaka → KIX → Doha",
+      "program": "Msza dziękczynna 9:30 w katedrze NMP w Osace (Tamatsukuri; figury Takayamy Ukona i Gracji Hosokawy). Zamek Osaka z zewnątrz. Sakai. Na lotnisku Kansai ok. 15:30. QR803 o 18:55 do Dohy.",
+      "nocleg": "Samolot",
+      "transport": "Autokar Osaka–KIX (ok. 1 h); samolot QR803",
+      "km": "",
+      "czas_h": "ok. 1",
+      "miejsca": "osaka_katedra,osaka,kix,doha",
+      "status": "potwierdzone (bilety)",
+      "posilki": {
+        "sniadanie": {
+          "gdzie": "hotel Osaka",
+          "jak": "hotel",
+          "min": 45,
+          "od": "07:30"
+        },
+        "obiad": {
+          "gdzie": "lotnisko Kansai",
+          "jak": "restauracja",
+          "min": 45,
+          "od": "16:00"
+        },
+        "kolacja": {
+          "gdzie": "samolot",
+          "jak": "samolot"
+        }
+      },
+      "sens": "Msza dziękczynna w Osace i powrót do domu."
+    },
+    {
+      "data": "2027-08-21",
+      "data_pl": "21.08.2027",
+      "dzien": "sobota",
+      "kraj": "Polska",
+      "miejsce": "Doha → Warszawa",
+      "program": "QR263 o 2:00 z Dohy, lądowanie w Warszawie o 7:00. Rozwiązanie grupy.",
+      "nocleg": "—",
+      "transport": "Samolot QR263",
+      "km": "",
+      "czas_h": "",
+      "miejsca": "doha,waw",
+      "status": "potwierdzone (bilety)",
+      "posilki": {
+        "sniadanie": {
+          "gdzie": "samolot",
+          "jak": "samolot"
+        },
+        "obiad": {
+          "gdzie": "—",
+          "jak": "samolot"
+        },
+        "kolacja": {
+          "gdzie": "—",
+          "jak": "samolot"
+        }
+      },
+      "sens": "Lądujemy w Warszawie."
+    }
+  ],
+  "miejsca": [
+    {
+      "id": "waw",
+      "nazwa": "Lotnisko Chopina, Warszawa",
+      "kraj": "Polska",
+      "lat": 52.1657,
+      "lng": 20.9671,
+      "typ": "lotnisko",
+      "dni": "1.08, 21.08",
+      "opis": "Punkt zbiórki 1.08 i powrotu 21.08. Stąd zaczyna się pielgrzymka: modlitwa na początek i wylot Qatar Airways do Dohy.",
+      "zwiedzamy": "Zbiórka, odprawa, wspólna modlitwa przed wylotem QR260 o 17:40. Powrót QR263, lądowanie 21.08 o 7:00.",
+      "zdjecie_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Terminal_A_of_Warsaw_Chopin_Airport_July_2024.jpg/1280px-Terminal_A_of_Warsaw_Chopin_Airport_July_2024.jpg",
+      "zdjecie_zrodlo": "PerpetualTraveler — CC BY-SA 4.0, Wikimedia Commons"
+    },
+    {
+      "id": "doha",
+      "nazwa": "Port lotniczy Hamad, Doha",
+      "kraj": "Katar",
+      "lat": 25.2731,
+      "lng": 51.608,
+      "typ": "lotnisko",
+      "dni": "1–2.08, 20–21.08",
+      "opis": "Przesiadka Qatar Airways w obie strony. 1.08 przylot QR260 o 0:10, dalej QR806 do Narity. W drodze powrotnej QR803 z Kansai i QR263 do Warszawy.",
+      "zwiedzamy": "Tylko transfer lotniskowy — bez programu w mieście.",
+      "zdjecie_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Hamad_International_Airport_interior.jpg/1280px-Hamad_International_Airport_interior.jpg",
+      "zdjecie_zrodlo": "VulcanSphere — CC BY 4.0, Wikimedia Commons"
+    },
+    {
+      "id": "narita",
+      "nazwa": "Port lotniczy Narita",
+      "kraj": "Japonia",
+      "lat": 35.772,
+      "lng": 140.3929,
+      "typ": "lotnisko",
+      "dni": "2.08",
+      "opis": "Przylot QR806 o 19:10. Wejście do Japonii: odprawa imigracyjna i celna dla 90 osób, potem dwa autokary na północ. Walizki jadą z grupą.",
+      "zwiedzamy": "Odprawa do ok. 21:00–21:10, załadunek autokarów, wyjazd autostradą wzdłuż wybrzeża (Jōban) do Iwaki.",
+      "zdjecie_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Narita_Airport_Terminal_2_exterior.jpg/1280px-Narita_Airport_Terminal_2_exterior.jpg",
+      "zdjecie_zrodlo": "Banbam1029 — CC BY-SA 4.0, Wikimedia Commons"
+    },
+    {
+      "id": "iwaki",
+      "nazwa": "Iwaki",
+      "kraj": "Japonia",
+      "lat": 37.0504,
+      "lng": 140.8877,
+      "typ": "nocleg",
+      "dni": "2/3.08",
+      "opis": "Rekomendowany nocleg pierwszej nocy. Miasto na wybrzeżu Pacyfiku, ok. 200 km od lotniska; przyjazd ok. 0:00. Dzięki temu 3.08 docieramy do Akity ok. 15:45.",
+      "zwiedzamy": "Tylko nocleg i wczesny wyjazd 3.08 (jutrznia 6:15, wyjazd 7:00). Zdjęcie: latarnia Shioyazaki na wybrzeżu Iwaki — nie hotel.",
+      "zdjecie_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Shioyasaki_Light_House_%2813332232033%29.jpg/1280px-Shioyasaki_Light_House_%2813332232033%29.jpg",
+      "zdjecie_zrodlo": "hiroaki from Tokyo, Japan — CC BY 2.0, Wikimedia Commons. Zdjęcie przedstawia latarnię Shioyazaki na wybrzeżu Iwaki, nie obiekt noclegowy.",
+      "szczegoly": {
+        "co": "Miasto na wybrzeżu Pacyfiku, ok. 200 km od lotniska Narita.",
+        "dlaczego": "Tylko nocleg pierwszej nocy.",
+        "robimy": "Nocleg, rano jutrznia i wyjazd o 7:00.",
+        "praktyczne": "Przyjazd ok. 0:00 — warto wcześniej rozdać pokoje i klucze w autokarze."
+      }
+    },
+    {
+      "id": "matsushima",
+      "nazwa": "Matsushima",
+      "kraj": "Japonia",
+      "lat": 38.3683,
+      "lng": 141.0614,
+      "typ": "zwiedzanie",
+      "dni": "4.08 (A) / 3.08 (B)",
+      "opis": "Jedna z trzech klasycznych „najpiękniejszych scenerii” Japonii i pierwszy katolicki przystanek pętli. Tu zaczyna się rama „od Ignacego do Ksawerego”: katecheza o poselstwie Hasekury Tsunenagi do Rzymu. Cisza za ofiary tsunami z 11 marca 2011 r. (region Tōhoku).",
+      "zwiedzamy": "Zuiganji, pawilon Godaidō, widok na zatokę, katecheza o Hasekurze. W wariancie 1: 9:45–11:30.",
+      "zdjecie_url": "https://commons.wikimedia.org/wiki/Special:FilePath/A_tiny_island_of_Matsushima.jpg?width=1200",
+      "zdjecie_zrodlo": "Wikimedia Commons, plik „A tiny island of Matsushima.jpg” — autor i licencja na stronie pliku",
+      "szczegoly": {
+        "co": "Zatoka na wybrzeżu Pacyfiku, usiana ok. 260 wysepkami porośniętymi sosnami. Od wieków uznawana za jeden z trzech najpiękniejszych krajobrazów Japonii (Nihon Sankei). Nad zatoką stoi klasztor zen Zuiganji i mały pawilon Godaidō na wysepce połączonej mostkami.",
+        "historia": "Region należał do potężnego rodu Date. Daimyō Date Masamune z pobliskiego Sendai odbudował Zuiganji w 1609 r. W 1613 r. wysłał z pobliskiego portu Tsukinoura statek z poselstwem samuraja Hasekury Tsunenagi do króla Hiszpanii i do papieża. Hasekura dotarł do Rzymu w 1615 r., spotkał się z Pawłem V, przyjął chrzest i otrzymał obywatelstwo rzymskie. Gdy wrócił w 1620 r., chrześcijaństwo było już w Japonii zakazane. W 2011 r. wysepki osłoniły Matsushimę przed najgorszą falą tsunami, które zniszczyło wybrzeże regionu.",
+        "dlaczego": "Historia Hasekury to pierwszy most między Japonią a Rzymem — i zapowiedź dramatu prześladowań, który będzie towarzyszył nam całą pielgrzymkę. To także miejsce modlitwy za ofiary tsunami z 2011 r. (ponad 18 000 zabitych i zaginionych).",
+        "robimy": "Krótka katecheza o Hasekurze, spacer wzdłuż zatoki do Godaidō, zwiedzanie Zuiganji, chwila ciszy za ofiary tsunami.",
+        "praktyczne": "Ok. 1 h 45 min na miejscu. Wstęp do Zuiganji ok. 700 ¥. W świątyniach zdejmujemy buty, mówimy cicho, nie fotografujemy wnętrz tam, gdzie jest zakaz."
+      }
+    },
+    {
+      "id": "zuiganji",
+      "nazwa": "Zuiganji, Matsushima",
+      "kraj": "Japonia",
+      "lat": 38.3719,
+      "lng": 141.06,
+      "typ": "zwiedzanie",
+      "dni": "3.08",
+      "opis": "Zen-buddyjski klasztor nad zatoką Matsushima, jeden z najważniejszych w regionu Tōhoku. Punkt zwiedzania w ramach postoju 3.08, obok Godaidō.",
+      "zwiedzamy": "Zabudowania klasztoru Zuiganji podczas postoju w Matsushimie.",
+      "zdjecie_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/211030_Zuigan-ji_Matsushima_Miyagi_pref_Japan09s3.jpg/1280px-211030_Zuigan-ji_Matsushima_Miyagi_pref_Japan09s3.jpg",
+      "zdjecie_zrodlo": "663highland — CC BY-SA 4.0, Wikimedia Commons",
+      "szczegoly": {
+        "co": "Klasztor buddyjski szkoły zen, rodowa świątynia rodu Date, z pięknie rzeźbionymi wnętrzami i jaskiniami medytacyjnymi wykutymi w skale.",
+        "historia": "Założony w IX w., obecne budynki z 1609 r. (Date Masamune). Narodowy Skarb Japonii.",
+        "dlaczego": "Spotkanie z kulturą, w której żyli pierwsi japońscy chrześcijanie — i okazja do rozmowy o szacunku dla innych religii.",
+        "robimy": "Zwiedzanie w ramach postoju w Matsushimie."
+      }
+    },
+    {
+      "id": "akita",
+      "nazwa": "Yuzawadai — Matka Boża z Akity",
+      "kraj": "Japonia",
+      "lat": 39.7978,
+      "lng": 140.1503,
+      "typ": "sanktuarium",
+      "dni": "3.08 (ścieżka A), Msza 13:30",
+      "opis": "Sanktuarium Matki Bożej z Akity (Seitai Hoshikai) na wzgórzu Yuzawadai — miejsce objawień z 1973 r. i figury Maryi, która płakała. Główny maryjny punkt pielgrzymki: tu zawierzamy grupę Maryi przed ŚDM.",
+      "zwiedzamy": "Msza grupowa (za zgodą sióstr), zawierzenie Niepokalanej. Wariant awaryjny: kościół św. Augustyna w Akicie i modlitwa w Ogrodzie Maryi, jeśli będzie otwarty. W wariancie 4 (gdy siostry odmówią) ten punkt odpada na rzecz Sendai.",
+      "zdjecie_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Sakura_Matsuri_in_Senshu_Park_20190421a.jpg/1280px-Sakura_Matsuri_in_Senshu_Park_20190421a.jpg",
+      "zdjecie_zrodlo": "掬茶 — CC BY-SA 4.0, Wikimedia Commons. Brak wolnej fotografii samego sanktuarium Yuzawadai na Wikimedia Commons. Zdjęcie: park Senshū w mieście Akita, nie teren sióstr.",
+      "szczegoly": {
+        "co": "Sanktuarium Matki Bożej z Akity na wzgórzu Yuzawadai na przedmieściach Akity, prowadzone przez Instytut Służebnic Eucharystii (Seitai Hoshikai). W kaplicy stoi drewniana figura Maryi, która płakała.",
+        "historia": "W 1973 r. s. Agnieszka Katsuko Sasagawa, głucha zakonnica, otrzymała trzy orędzia Matki Bożej — wezwanie do modlitwy, pokuty i wynagradzania, podobne w treści do Fatimy. Od 1975 do 1981 r. drewniana figura Maryi płakała 101 razy; badania laboratoryjne potwierdziły, że to ludzkie łzy. W 1984 r. miejscowy biskup Jan Shōjirō Itō uznał nadprzyrodzony charakter wydarzeń.",
+        "dlaczego": "To jedyne w Japonii uznane objawienie maryjne i główny maryjny punkt pielgrzymki. Zawierzamy tu Maryi całą grupę i czas ŚDM, zanim polecimy do Seulu.",
+        "robimy": "Msza dla grupy (za zgodą sióstr), modlitwa przy figurze, zawierzenie Niepokalanej, krótko ogród sanktuarium.",
+        "praktyczne": "Sanktuarium w sierpniu jest zamknięte dla pielgrzymów — jesteśmy tam dzięki zgodzie sióstr. Obowiązuje cisza i skromny strój (zakryte ramiona i kolana)."
+      }
+    },
+    {
+      "id": "kitakami",
+      "nazwa": "Kitakami",
+      "kraj": "Japonia",
+      "lat": 39.2867,
+      "lng": 141.1132,
+      "typ": "nocleg",
+      "dni": "(poprzedni plan)",
+      "opis": "Nocleg 3.08 w wariancie wariant 1 (bez parady Kantō). Ok. 120 km od Akity, przyjazd ok. 20:00. Rano 4.08 skraca drogę do Nikkō (ok. 385 km, 5,25 h).",
+      "zwiedzamy": "Nocleg, Msza 5:45 w hotelu, wyjazd 6:45 do Nikkō. Zdjęcie: park Tenshōchi nad rzeką Kitakami — nie hotel.",
+      "zdjecie_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Tenshochi_Park.jpg/1280px-Tenshochi_Park.jpg",
+      "zdjecie_zrodlo": "Gribeco — CC BY-SA 4.0, Wikimedia Commons. Zdjęcie parku Tenshōchi w Kitakami, nie obiektu noclegowego.",
+      "szczegoly": {
+        "co": "Miasto w prefekturze Iwate, ok. 120 km od Akity.",
+        "dlaczego": "Tylko nocleg: dzięki niemu 4.08 droga do Nikkō jest krótsza.",
+        "robimy": "Nocleg, rano Msza w hotelu."
+      },
+      "wariant": true
+    },
+    {
+      "id": "nikko",
+      "nazwa": "Nikkō Tōshōgū",
+      "kraj": "Japonia",
+      "lat": 36.7581,
+      "lng": 139.5987,
+      "typ": "zwiedzanie",
+      "dni": "4.08 (ścieżka A)",
+      "opis": "Mauzoleum Tokugawy Ieyasu, pierwszego szoguna, który rozpoczął systematyczne prześladowania katolików. W ścieżce A 4.08 po Matsushimie: ok. 15:15–16:30, przed zamknięciem o 17:00. Nocleg w Hotelu Iroha naprzeciw Tōshōgū. W ścieżce B Nikkō odpada.",
+      "zwiedzamy": "Tōshōgū (Yōmeimon i teren chramu), katecheza o Ieyasu i zakazie chrześcijaństwa.",
+      "zdjecie_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Nikko_Toshogu_Yomeimon_Gate_2024.jpg/1280px-Nikko_Toshogu_Yomeimon_Gate_2024.jpg",
+      "zdjecie_zrodlo": "Jpatokal — CC BY-SA 4.0, Wikimedia Commons",
+      "szczegoly": {
+        "co": "Zespół świątyń w górach ok. 140 km na północ od Tokio, z sercem w postaci Tōshōgū — bogato zdobionego mauzoleum sioguna Tokugawy Ieyasu. Wpisany na listę UNESCO w 1999 r. Słynie z bramy Yōmeimon i rzeźby trzech małp („nie widzę, nie słyszę, nie mówię”).",
+        "historia": "Tokugawa Ieyasu zjednoczył Japonię i w 1603 r. został siogunem. W 1614 r. wydał edykt zakazujący chrześcijaństwa w całym kraju: misjonarzy wygnano, kościoły zburzono, a wiernych zmuszano do wyrzeczenia się wiary. Jego wnuk Iemitsu, który rozbudował Tōshōgū w 1636 r., zaostrzył prześladowania i zamknął Japonię przed światem na ponad 200 lat.",
+        "dlaczego": "Stoimy przy grobie człowieka, który zaczął prześladowania. Tu dobrze zrozumieć, z jaką siłą zmierzyli się męczennicy, których odwiedzimy w Nagasaki — i modlić się także za prześladowców.",
+        "robimy": "Zwiedzanie Tōshōgū, katecheza o Ieyasu i początku prześladowań.",
+        "praktyczne": "Ok. 1,5 h. Dużo schodów. Wstęp ok. 1 600 ¥. Wyjazd najpóźniej 14:30, żeby zdążyć na lot do Seulu."
+      }
+    },
+    {
+      "id": "haneda",
+      "nazwa": "Port lotniczy Haneda",
+      "kraj": "Japonia",
+      "lat": 35.5494,
+      "lng": 139.7798,
+      "typ": "lotnisko",
+      "dni": "5.08",
+      "opis": "Wylot do Seulu wieczorem 5.08 (w 2026: NH867 i OZ1035 o 20:05, lot ok. 2 h 15 min). Na Hanedzie wystarczą ok. 2 h przed odlotem. Zapas: poranne rejsy 6.08.",
+      "zwiedzamy": "Odprawa wieczornych lotów do Seulu. Zapas: poranne rejsy 6.08 (w 2026: JL91 8:20, NH861 8:40).",
+      "zdjecie_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Tokyo-International-Airport_Satellite.jpg/1280px-Tokyo-International-Airport_Satellite.jpg",
+      "zdjecie_zrodlo": "MaedaAkihiko — CC BY-SA 4.0, Wikimedia Commons"
+    },
+    {
+      "id": "gimpo",
+      "nazwa": "Port lotniczy Gimpo",
+      "kraj": "Korea Południowa",
+      "lat": 37.5583,
+      "lng": 126.7906,
+      "typ": "lotnisko",
+      "dni": "5.08",
+      "opis": "Przylot z Hanedy ok. 22:20. Gimpo leży blisko Mapo, gdzie mamy ustalony hotel.",
+      "zwiedzamy": "Odprawa, transfer autokarem lub autobusem do noclegu w Mapo.",
+      "zdjecie_url": "https://upload.wikimedia.org/wikipedia/commons/6/68/Gimpo_International_Airport_%281%29.jpg",
+      "zdjecie_zrodlo": "Brit in Seoul — CC BY-SA 4.0, Wikimedia Commons"
+    },
+    {
+      "id": "mapo",
+      "nazwa": "Seul, dzielnica Mapo",
+      "kraj": "Korea Południowa",
+      "lat": 37.556,
+      "lng": 126.924,
+      "typ": "nocleg",
+      "dni": "5/6.08",
+      "opis": "Dzielnica na zachód od centrum, blisko Jeoldusan i stadionu Sangam. Tu jest ustalony hotel na noc 5/6.08; od 6.08 noclegi z pakietu B1+.",
+      "zwiedzamy": "Noclegi własne poza pakietem (2 noce). Blisko sanktuarium Jeoldusan.",
+      "zdjecie_url": "",
+      "zdjecie_zrodlo": ""
+    },
+    {
+      "id": "jeoldusan",
+      "nazwa": "Sanktuarium męczenników Jeoldusan",
+      "kraj": "Korea Południowa",
+      "lat": 37.5444,
+      "lng": 126.9122,
+      "typ": "sanktuarium",
+      "dni": "9.08",
+      "opis": "„Góra ścięcia” nad Hanem w Mapo: miejsce egzekucji koreańskich męczenników w 1866 r. Odwiedzamy 9.08 po spotkaniu z Kiko, razem z pobliskim Saenamteo.",
+      "zwiedzamy": "Msza 10:30, muzeum i teren sanktuarium. Pobudka 9:00 (po północy przylotu nie planujemy Mszy o świcie).",
+      "zdjecie_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Jeoldusan_Shrine.jpg?width=1200",
+      "zdjecie_zrodlo": "Wikimedia Commons, plik „Jeoldusan Shrine.jpg” — autor i licencja na stronie pliku",
+      "szczegoly": {
+        "co": "Sanktuarium męczenników na skarpie nad rzeką Han w dzielnicy Mapo w Seulu. Nazwa znaczy „Góra ściętych głów”. Obok kościoła jest muzeum męczenników.",
+        "historia": "Chrześcijaństwo przyszło do Korei bez misjonarzy — w XVIII w. przynieśli je koreańscy uczeni, którzy czytali chińskie książki katolickie. Za wiarę zginęło ok. 10 000 osób. W 1866 r., w czasie najcięższego prześladowania, tu, na skarpie, ścięto setki katolików. Jan Paweł II modlił się tu w 1984 r., gdy kanonizował 103 koreańskich męczenników.",
+        "dlaczego": "Korea jest jedynym krajem, w którym Kościół założyli świeccy. To dobry początek ŚDM: młodzi ludzie, którzy oddali życie za wiarę.",
+        "robimy": "Msza o 10:30, muzeum, modlitwa przy pomnikach.",
+        "praktyczne": "Kilka minut od noclegu w Mapo. Pobudka 9:00 po nocnym przylocie."
+      }
+    },
+    {
+      "id": "sangam",
+      "nazwa": "Seoul World Cup Stadium, Sangam",
+      "kraj": "Korea Południowa",
+      "lat": 37.5683,
+      "lng": 126.8973,
+      "typ": "sdm",
+      "dni": "6.08",
+      "opis": "Stadion na Sangam: Droga Krzyżowa z Papieżem 6.08 po południu (powitanie Papieża 5.08 nie jest już w planie obowiązkowym).",
+      "zwiedzamy": "6.08 Droga Krzyżowa z Papieżem. Karta transportowa ŚDM od 6.08.",
+      "zdjecie_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Seoul_World_Cup_Stadium_01.jpg/1280px-Seoul_World_Cup_Stadium_01.jpg",
+      "zdjecie_zrodlo": "Exj — CC BY-SA 4.0, Wikimedia Commons",
+      "szczegoly": {
+        "co": "Stadion Pucharu Świata w Seulu (ok. 66 000 miejsc), zbudowany na mistrzostwa świata w piłce nożnej w 2002 r.",
+        "historia": "Na ŚDM w Seulu tu odbywa się powitanie Papieża (5.08) i Droga Krzyżowa (6.08).",
+        "dlaczego": "Pierwsze spotkanie z papieżem Leonem XIV i z młodzieżą z całego świata.",
+        "robimy": "6.08 po południu Droga Krzyżowa z Papieżem.",
+        "praktyczne": "Wejście z identyfikatorem ŚDM. Woda, nakrycie głowy, krem z filtrem; kontrola bezpieczeństwa trwa długo."
+      }
+    },
+    {
+      "id": "seongnam",
+      "nazwa": "Seoul Air Base, Seongnam",
+      "kraj": "Korea Południowa",
+      "lat": 37.4456,
+      "lng": 127.1139,
+      "typ": "sdm",
+      "dni": "7–8.08",
+      "opis": "Baza lotnicza w Seongnam: czuwanie z Papieżem w nocy 7/8.08 (adoracja, noc pod gołym niebem) i Msza Posłania 8.08. Karimaty kupione w Seulu zostają po czuwaniu.",
+      "zwiedzamy": "Pielgrzymka piesza, czuwanie, adoracja, noc na polu, Msza Posłania.",
+      "zdjecie_url": "",
+      "zdjecie_zrodlo": "",
+      "szczegoly": {
+        "co": "Wojskowe lotnisko w mieście Seongnam na południe od Seulu, zamienione na jedną noc w ogromne pole namiotów i karimat.",
+        "historia": "Na każdych ŚDM w sobotę wieczorem jest czuwanie z Papieżem, a w niedzielę rano Msza Posłania — pielgrzymi idą na miejsce pieszo i śpią pod gołym niebem.",
+        "dlaczego": "Szczyt ŚDM: adoracja Najświętszego Sakramentu z setkami tysięcy młodych, noc pod gwiazdami i posłanie przez papieża Leona XIV.",
+        "robimy": "7.08 pielgrzymka piesza, czuwanie, adoracja, noc na polu; 8.08 Msza Posłania.",
+        "praktyczne": "Karimata, śpiwór, latarka, czapka, woda, krem z filtrem. Podgrupy z opiekunem 1:5 tej samej płci, jeden punkt zbiórki."
+      }
+    },
+    {
+      "id": "seosomun",
+      "nazwa": "Seosomun, Seul",
+      "kraj": "Korea Południowa",
+      "lat": 37.5603,
+      "lng": 126.9689,
+      "typ": "sanktuarium",
+      "dni": "6.08 rano albo 9.08",
+      "opis": "Historyczne miejsce kaźni męczenników koreańskich, dziś park i sanktuarium. W planie z 15.11 na 9.08, jeśli starczy czasu po spotkaniu z Kiko (obok katedry Myeongdong).",
+      "zwiedzamy": "Teren historyczny Seosomun, modlitwa. 9.08 także modlitwa o 11:02 w rocznicę Nagasaki.",
+      "zdjecie_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/View_of_the_Seosomun_Historical_Park_in_Seoul.jpg/1280px-View_of_the_Seosomun_Historical_Park_in_Seoul.jpg",
+      "zdjecie_zrodlo": "Ethan Doyle White — CC BY-SA 4.0, Wikimedia Commons",
+      "szczegoly": {
+        "co": "Park i muzeum na miejscu dawnej kaźni przy Małej Zachodniej Bramie Seulu.",
+        "historia": "Tu zginęła największa grupa koreańskich męczenników — 44 ze 103 świętych. Papież Franciszek modlił się tu w 2014 r. Muzeum otwarto w 2019 r.",
+        "dlaczego": "Miejsce, gdzie świeccy, kobiety i młodzi oddawali życie za Chrystusa.",
+        "robimy": "Modlitwa, jeśli starczy czasu 9.08."
+      }
+    },
+    {
+      "id": "myeongdong",
+      "nazwa": "Katedra Myeongdong",
+      "kraj": "Korea Południowa",
+      "lat": 37.5633,
+      "lng": 126.9872,
+      "typ": "kosciol",
+      "dni": "6.08 rano albo 9.08",
+      "opis": "Katedra NMP Niepokalanego Poczęcia, główny kościół archidiecezji seulskiej, w centrum miasta. Planowana jako opcjonalny punkt 9.08 po spotkaniu z Kiko.",
+      "zwiedzamy": "Katedra i krótkie zwiedzanie, jeśli pozwoli czas.",
+      "zdjecie_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Myeongdong_Cathedral_6.jpg/1280px-Myeongdong_Cathedral_6.jpg",
+      "zdjecie_zrodlo": "kallerna — CC BY-SA 4.0, Wikimedia Commons",
+      "szczegoly": {
+        "co": "Neogotycka katedra Niepokalanego Poczęcia NMP w centrum Seulu, z czerwonej cegły.",
+        "historia": "Ukończona w 1898 r., pierwszy duży kościół w Korei. W krypcie są relikwie męczenników. W latach 70. i 80. była schronieniem ruchu demokratycznego.",
+        "dlaczego": "Serce Kościoła w Korei.",
+        "robimy": "Krótka wizyta 9.08, jeśli pozwoli czas."
+      }
+    },
+    {
+      "id": "solmoe",
+      "nazwa": "Solmoe — miejsce urodzenia św. Andrzeja Kim Taegona",
+      "kraj": "Korea Południowa",
+      "lat": 36.7836,
+      "lng": 126.7147,
+      "typ": "sanktuarium",
+      "dni": "10.08",
+      "opis": "Solmoe (솔뫼) w Dangjin: miejsce urodzenia pierwszego koreańskiego księdza i patrona kleru, św. Andrzeja Kim Taegona. W 2014 r. papież Franciszek spotkał tu młodzież Azji. Postój w drodze z Seulu do Busan — element linii Jakuba, którego nie było w planie Artura.",
+      "zwiedzamy": "Msza w Solmoe, teren sanktuarium. Potem autokar do Busan (ok. 1,75 h do Solmoe + ok. 4,5 h do Busan).",
+      "zdjecie_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Korea_Shrine_of_Somoe_22_%2814002125638%29.jpg/1280px-Korea_Shrine_of_Somoe_22_%2814002125638%29.jpg",
+      "zdjecie_zrodlo": "Korea.net / Korean Culture and Information Service (Jeon Han) — CC BY-SA 2.0, Wikimedia Commons",
+      "szczegoly": {
+        "co": "Sanktuarium w Dangjin, ok. 2 h od Seulu: odtworzony dom rodzinny, kościół i rozległy park w sosnowym lesie.",
+        "historia": "Tu w 1821 r. urodził się św. Andrzej Kim Taegon, pierwszy koreański ksiądz. Potajemnie wyjechał na studia do Makau, święcenia przyjął w Szanghaju w 1845 r., wrócił do Korei i rok później, mając 25 lat, został ścięty w Seulu. Jego ojciec i pradziadek też byli męczennikami. W 2014 r. papież Franciszek spotkał się tu z młodzieżą Azji.",
+        "dlaczego": "Patron koreańskiej młodzieży i kapłanów — człowiek w wieku naszych starszych uczestników. Dobry moment na rozmowę o powołaniu, dzień po spotkaniu z Kiko.",
+        "robimy": "Msza, modlitwa w domu narodzin, spacer po parku.",
+        "praktyczne": "Po drodze z Seulu do Busan; dalej ok. 4,5 h autokarem."
+      }
+    },
+    {
+      "id": "oryundae",
+      "nazwa": "Sanktuarium męczenników Oryundae, Busan",
+      "kraj": "Korea Południowa",
+      "lat": 35.1256,
+      "lng": 129.1019,
+      "typ": "sanktuarium",
+      "dni": "11.08 (zapas na Mszę)",
+      "opis": "Sanktuarium męczenników w Nam-gu w Busan. Msza o 11:00 w dniu luzu, zanim grupa pójdzie nad morze i na prom. Świadomie zamiast buddyjskiej świątyni Haedong Yonggungsa z planu Artura.",
+      "zwiedzamy": "Msza 11:00, teren sanktuarium.",
+      "zdjecie_url": "",
+      "zdjecie_zrodlo": "",
+      "szczegoly": {
+        "co": "Sanktuarium męczenników diecezji Pusan.",
+        "historia": "Upamiętnia katolików z okolic Busan straconych w czasie prześladowań w XIX w.",
+        "dlaczego": "Spokojna Msza w dniu odpoczynku.",
+        "robimy": "Msza o 11:00."
+      },
+      "wariant": true
+    },
+    {
+      "id": "haeundae",
+      "nazwa": "Plaża Haeundae, Busan",
+      "kraj": "Korea Południowa",
+      "lat": 35.1587,
+      "lng": 129.1604,
+      "typ": "zwiedzanie",
+      "dni": "11.08",
+      "opis": "Najsłynniejsza plaża Busan. Dzień luzu po ŚDM: odpoczynek nad morzem, zanim zacznie się intensywny tydzień na Kiusiu. Popołudnie można złagodzić, jeśli grupa będzie wyczerpana.",
+      "zwiedzamy": "Czas wolny nad plażą, w ramach dnia luzu 11.08.",
+      "zdjecie_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Haeundae_Beach_in_Busan.jpg/1280px-Haeundae_Beach_in_Busan.jpg",
+      "zdjecie_zrodlo": "StephNurnberg — CC BY 2.0, Wikimedia Commons",
+      "szczegoly": {
+        "co": "Najsłynniejsza plaża Korei.",
+        "dlaczego": "Odpoczynek po ŚDM.",
+        "robimy": "Czas wolny nad morzem.",
+        "praktyczne": "Kąpiel tylko w wyznaczonej strefie i pod okiem opiekunów."
+      }
+    },
+    {
+      "id": "gamcheon",
+      "nazwa": "Gamcheon, Busan",
+      "kraj": "Korea Południowa",
+      "lat": 35.0976,
+      "lng": 129.0106,
+      "typ": "zwiedzanie",
+      "dni": "11.08",
+      "opis": "Kolorowa dzielnica na wzgórzu, dawna osada uchodźców po wojnie koreańskiej. W planie z 15.11 w dniu luzu 11.08 (Artur miał ją 10.08, bez Solmoe).",
+      "zwiedzamy": "Spacer po Gamcheon Culture Village, zdjęcia, czas wolny.",
+      "zdjecie_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Colorful_houses_in_Gamcheon_Culture_Village_at_sunset_in_Busan_South_Korea.jpg/1280px-Colorful_houses_in_Gamcheon_Culture_Village_at_sunset_in_Busan_South_Korea.jpg",
+      "zdjecie_zrodlo": "Basile Morin — CC BY-SA 4.0, Wikimedia Commons",
+      "szczegoly": {
+        "co": "Kolorowe osiedle na zboczu wzgórza w Busan.",
+        "historia": "Powstało w latach 50., gdy w czasie wojny koreańskiej do Busan uciekły setki tysięcy ludzi. Od 2009 r. artyści zamienili je w galerię pod gołym niebem.",
+        "dlaczego": "Opowieść o uchodźcach i podzielonej Korei.",
+        "robimy": "Spacer, czas wolny."
+      }
+    },
+    {
+      "id": "jagalchi",
+      "nazwa": "Targ Jagalchi, Busan",
+      "kraj": "Korea Południowa",
+      "lat": 35.0966,
+      "lng": 129.0306,
+      "typ": "zwiedzanie",
+      "dni": "11.08",
+      "opis": "Największy targ rybny Korei, przy porcie w Busan. Element dnia luzu, blisko drogi na prom.",
+      "zwiedzamy": "Krótki postój / spacer po targu, we własnym zakresie w ramach dnia luzu.",
+      "zdjecie_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Jagalchi_Market_02.jpg/1280px-Jagalchi_Market_02.jpg",
+      "zdjecie_zrodlo": "Bernard Gagnon — CC0, Wikimedia Commons",
+      "szczegoly": {
+        "co": "Największy targ rybny w Korei, przy porcie w Busan.",
+        "dlaczego": "Kawałek codzienności i lokalnego jedzenia.",
+        "robimy": "Spacer, obiad."
+      }
+    },
+    {
+      "id": "prom",
+      "nazwa": "Prom New Camellia, Busan–Hakata",
+      "kraj": "Korea / Japonia",
+      "lat": 35.096,
+      "lng": 129.0355,
+      "typ": "transport",
+      "dni": "11–12.08",
+      "opis": "Nocny prom Camellia Line z Busan do Hakaty. Wypłynięcie 22:30, zejście 7:30. Godziny według rozkładu 2026; kalendarz sierpnia 2027 trzeba potwierdzić (ok. lutego 2027). 11.08.2027 to środa — w 2026 nie było rejsów z Busan w soboty.",
+      "zwiedzamy": "Odprawa 16:30–18:30, bagaż rejestrowany do 17:30, wejście na pokład ok. 19:40, nocleg w kabinach. Plan awaryjny: lot Busan–Fukuoka ok. 55 min.",
+      "zdjecie_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Car_ferry_New_Camellia.jpg/1280px-Car_ferry_New_Camellia.jpg",
+      "zdjecie_zrodlo": "ぱちょぴ（pacyopi） — CC BY-SA 3.0, Wikimedia Commons",
+      "szczegoly": {
+        "co": "Nocny prom New Camellia z Busan do Hakaty (Fukuoka) przez Cieśninę Koreańską.",
+        "dlaczego": "Wracamy do Japonii tak jak dawni podróżnicy — morzem, w nocy, bez lotniska.",
+        "robimy": "Odprawa 16:30–18:30, wypłynięcie 22:30, zejście 7:30.",
+        "praktyczne": "Kabiny wspólne z matami. Tabletki na chorobę morską dla wrażliwych."
+      }
+    },
+    {
+      "id": "hakata",
+      "nazwa": "Port Hakata, Fukuoka",
+      "kraj": "Japonia",
+      "lat": 33.6064,
+      "lng": 130.4017,
+      "typ": "transport",
+      "dni": "12.08",
+      "opis": "Przyjście New Camellia ok. 7:30. Wejście powrotne do Japonii i start „drogi Ksawerego” na zachód: Hirado (1550) → Yamaguchi (1551) → Kioto.",
+      "zwiedzamy": "Zejście z promu, odprawa, załadunek autokarów, wyjazd do Tabiry i Hirado.",
+      "zdjecie_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Hakata_Port_and_Ferry_%22Yunami%22.jpg/1280px-Hakata_Port_and_Ferry_%22Yunami%22.jpg",
+      "zdjecie_zrodlo": "そらみみ — CC BY-SA 4.0, Wikimedia Commons"
+    },
+    {
+      "id": "tabira",
+      "nazwa": "Kościół pamięci św. Franciszka Ksawerego, Tabira",
+      "kraj": "Japonia",
+      "lat": 33.3514,
+      "lng": 129.5789,
+      "typ": "kosciol",
+      "dni": "12.08",
+      "opis": "Neogotycki kościół na półwyspie Tabira, naprzeciw wyspy Hirado. Upamiętnia miejsce, z którego Ksawery patrzył na Japonię i skąd zaczynała się misja 1550 r.",
+      "zwiedzamy": "Postój i zwiedzanie kościoła w drodze z Hakaty na Hirado.",
+      "zdjecie_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Tabira_Cathoric_Church.jpg/1280px-Tabira_Cathoric_Church.jpg",
+      "zdjecie_zrodlo": "Atsasebo — CC BY-SA 3.0, Wikimedia Commons",
+      "szczegoly": {
+        "co": "Ceglany kościół na półwyspie Tabira, naprzeciw wyspy Hirado, z widokiem na morze.",
+        "historia": "Zbudowany w 1918 r. przez potomków ukrytych chrześcijan, którzy pod koniec XIX w. przenieśli się tu z ubogiego wybrzeża Sotome. Zaprojektował go Tetsukawa Yosuke, budowniczy wielu kościołów regionu.",
+        "dlaczego": "Pierwszy kościół na drodze Ksawerego — świadectwo, że wiara przetrwała.",
+        "robimy": "Krótki postój i modlitwa.",
+        "praktyczne": "Wizytę trzeba zgłosić 2 dni wcześniej w centrum informacji o miejscach ukrytych chrześcijan (tel. 095-823-7650)."
+      }
+    },
+    {
+      "id": "hirado",
+      "nazwa": "Hirado",
+      "kraj": "Japonia",
+      "lat": 33.3685,
+      "lng": 129.5535,
+      "typ": "zwiedzanie",
+      "dni": "12.08",
+      "opis": "Wyspa, na której św. Franciszek Ksawery wylądował w 1550 r. Wioska Kasuga (UNESCO) zachowuje krajobraz ukrytych chrześcijan. Msza w kościele Ksawerego. Potem autokar do Nagasaki na pierwszą z pięciu nocy.",
+      "zwiedzamy": "Wioska Kasuga (UNESCO), Msza w kościele św. Franciszka Ksawerego, krótki kontekst zamku i portu Hirado.",
+      "zdjecie_url": "https://commons.wikimedia.org/wiki/Special:FilePath/East_meets_west_in_hirado.jpg?width=1200",
+      "zdjecie_zrodlo": "STA3816 — CC BY 3.0, Wikimedia Commons. Kościół pamięci św. Franciszka Ksawerego nad świątyniami buddyjskimi.",
+      "szczegoly": {
+        "co": "Wyspa przy zachodnim krańcu Kiusiu, dawny port handlu z Portugalczykami i Holendrami.",
+        "historia": "W 1550 r. przypłynął tu św. Franciszek Ksawery i ochrzcił ok. 100 osób. Gdy przyszły prześladowania, wioski takie jak Kasuga przez 250 lat potajemnie zachowywały wiarę: modlitwy po łacinie i portugalsku przekazywano ustnie, a obrazy ukrywano jako buddyjskie. Kasuga i święte miejsca Hirado są od 2018 r. na liście UNESCO jako część miejsc ukrytych chrześcijan regionu Nagasaki. Na wzgórzu stoi zielony kościół pamięci Ksawerego z 1931 r.",
+        "dlaczego": "Początek drogi Ksawerego: od Hirado do Kioto pójdziemy jego śladami.",
+        "robimy": "Wioska Kasuga, Msza w kościele Ksawerego."
+      }
+    },
+    {
+      "id": "nagasaki",
+      "nazwa": "Nagasaki — baza 5 nocy",
+      "kraj": "Japonia",
+      "lat": 32.7503,
+      "lng": 129.8777,
+      "typ": "nocleg",
+      "dni": "12–17.08",
+      "opis": "Główna baza zachodniej Japonii: pięć nocy (12–17.08), zamiast zmieniać hotele i jechać shinkansenem 16.08 w szczycie powrotów po Obonie. Stąd wypadają Sotome, Unzen i Shimabara. Baza noclegowa to ośrodek NIYE w Isahaya (26 km), a w razie odmowy — hotele w mieście.",
+      "zwiedzamy": "Punkt wypadowy 13–16.08. 16.08 po południu jest wolne — jedyny zaplanowany oddech w japońskiej części po ŚDM.",
+      "zdjecie_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Nagasaki_Peace_Park_260915_08.jpg/1280px-Nagasaki_Peace_Park_260915_08.jpg",
+      "zdjecie_zrodlo": "Aspere — CC BY-SA 4.0, Wikimedia Commons",
+      "szczegoly": {
+        "co": "Portowe miasto na zachodzie Japonii, nazywane „Rzymem Wschodu”. Nasza baza na pięć nocy.",
+        "historia": "Port założyli w 1571 r. Portugalczycy i jezuici; przez kilka lat miasto było nawet w zarządzie jezuitów. Tu w 1597 r. stracono 26 męczenników, tu przez 250 lat przetrwali ukryci chrześcijanie, tu pracował św. Maksymilian Kolbe i tu 9.08.1945 spadła bomba atomowa.",
+        "dlaczego": "Najważniejsza część pielgrzymki w Japonii: męczeństwo, wierność, Maryja, Kolbe i modlitwa o pokój.",
+        "robimy": "13–16.08 wypady do Sotome, Ōury, Hongochi, Nishizaki, Urakami, Unzen. 16.08 po południu czas wolny."
+      }
+    },
+    {
+      "id": "shitsu",
+      "nazwa": "Kościół Shitsu i Sotome",
+      "kraj": "Japonia",
+      "lat": 32.8431,
+      "lng": 129.695,
+      "typ": "kosciol",
+      "dni": "13.08",
+      "opis": "Wybrzeże Sotome na północny zachód od Nagasaki: kościół Shitsu związany z pracą ks. Marca Marie de Rotz wśród ubogich i ukrytych chrześcijan, oraz muzeum Endō Shūsaku, autora „Milczenia”.",
+      "zwiedzamy": "Kościół Shitsu, Msza, muzeum Endō. Autokar ok. 1 h w każdą stronę. Początek Obonu.",
+      "zdjecie_url": "",
+      "zdjecie_zrodlo": "",
+      "szczegoly": {
+        "co": "Biały kościół w wiosce Shitsu na wybrzeżu Sotome, ok. 1 h od Nagasaki, i muzeum pisarza Endō Shūsaku.",
+        "historia": "W 1879 r. przybył tu francuski misjonarz o. Marc Marie de Rotz. Zbudował kościół (1882), uczył kobiety tkactwa, wypieku chleba i robienia makaronu — tak, by ubogie rodziny potomków ukrytych chrześcijan mogły się utrzymać. Sotome jest tłem powieści Endō „Milczenie”, sfilmowanej przez Martina Scorsese. Wioska jest na liście UNESCO.",
+        "dlaczego": "Opowieść o wierze ukrytej i o misjonarzu, który służył całemu człowiekowi.",
+        "robimy": "Msza, kościół, muzeum Endō.",
+        "praktyczne": "Wizytę zgłosić 2 dni wcześniej (095-823-7650)."
+      }
+    },
+    {
+      "id": "oura",
+      "nazwa": "Kościół Ōura, Nagasaki",
+      "kraj": "Japonia",
+      "lat": 32.7342,
+      "lng": 129.8703,
+      "typ": "kosciol",
+      "dni": "13.08",
+      "opis": "Bazylika 26 męczenników japońskich. 17 marca 1865 r. ukryci chrześcijanie (kirishitan) przyszli tu do o. Petitajeana — „odkrycie chrześcijan”, jedno z najważniejszych zdarzeń w historii Kościoła w Japonii. Biuro przy Ōurze pomaga uzgadniać Msze grupowe (m.in. Urakami 15.08).",
+      "zwiedzamy": "Kościół Ōura i muzeum, popołudnie 13.08 po powrocie z Sotome.",
+      "zdjecie_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Oura_Church_in_Nagasaki%2C_20240814_0839_3201.jpg/1280px-Oura_Church_in_Nagasaki%2C_20240814_0839_3201.jpg",
+      "zdjecie_zrodlo": "Jakub Hałun — CC BY 4.0, Wikimedia Commons",
+      "szczegoly": {
+        "co": "Najstarszy zachowany kościół w Japonii (1864), poświęcony 26 męczennikom. Skarb Narodowy i część listy UNESCO.",
+        "historia": "17 marca 1865 r. do francuskiego księdza Petitjeana podeszła grupa kobiet z Urakami i szepnęła: „Nasze serca są takie same jak twoje. Gdzie jest figura Maryi?”. Tak świat dowiedział się, że przez 250 lat, bez księży i sakramentów, w Japonii przetrwali chrześcijanie. Papież Franciszek nazwał to „odkryciem ukrytych chrześcijan”.",
+        "dlaczego": "Miejsce cudu wierności świeckich, którzy przekazywali wiarę w rodzinach.",
+        "robimy": "Kościół i muzeum.",
+        "praktyczne": "Wstęp ok. 1 000 ¥."
+      }
+    },
+    {
+      "id": "hongochi",
+      "nazwa": "Hongochi — Mugenzai no Sono (Kolbe)",
+      "kraj": "Japonia",
+      "lat": 32.7715,
+      "lng": 129.8615,
+      "typ": "sanktuarium",
+      "dni": "14.08",
+      "opis": "Ogród Niepokalanego Poczęcia założony przez św. Maksymiliana Kolbego. 14.08, w jego święto, Msza w kaplicy i muzeum (9:00–17:00). Grota z Lourdes, którą Kolbe tu zbudował, utrzymuje maryjny wątek pielgrzymki nawet wtedy, gdyby Akita odpadła. Prośba o pośrednictwo Niepokalanowa u franciszkanów — do 31.12.2026.",
+      "zwiedzamy": "Msza w kaplicy Kolbego, muzeum, grota z Lourdes.",
+      "zdjecie_url": "",
+      "zdjecie_zrodlo": "",
+      "szczegoly": {
+        "co": "Mugenzai no Sono — „Ogród Niepokalanej”: klasztor franciszkański założony przez św. Maksymiliana Kolbego na zboczu góry w dzielnicy Hongochi, z muzeum i grotą z Lourdes.",
+        "historia": "Kolbe przypłynął do Nagasaki w 1930 r. i bez znajomości języka zaczął wydawać po japońsku „Rycerza Niepokalanej”. W 1931 r. zbudował klasztor w miejscu, które miejscowi odradzali — po drugiej stronie góry. Dzięki temu w 1945 r. bomba atomowa go nie zniszczyła. Grotę z Lourdes zbudowali bracia za klasztorem w 1932 r. Kolbe wrócił do Polski w 1936 r., a 14.08.1941 oddał życie za współwięźnia w Auschwitz.",
+        "dlaczego": "14 sierpnia to dzień śmierci i wspomnienie św. Maksymiliana. Polski święty, który dla Niepokalanej przepłynął pół świata — i program jego życia, Regulamin życia Kolbego, możemy przyjąć jako ramę całej pielgrzymki.",
+        "robimy": "Msza w kaplicy Kolbego, muzeum, modlitwa w grocie z Lourdes, rozważanie Regulaminu życia."
+      }
+    },
+    {
+      "id": "nishizaka",
+      "nazwa": "Nishizaka — 26 męczenników",
+      "kraj": "Japonia",
+      "lat": 32.7553,
+      "lng": 129.8683,
+      "typ": "sanktuarium",
+      "dni": "14.08",
+      "opis": "Wzgórze, na którym 5 lutego 1597 r. ukrzyżowano 26 męczenników (św. Paweł Miki i towarzysze). Plan: ostatni odcinek ich drogi przejść pieszo, w ciszy albo z różańcem — nie tylko zwiedzać muzeum.",
+      "zwiedzamy": "Pieszo ostatni odcinek drogi męczenników, pomnik i muzeum 26 męczenników.",
+      "zdjecie_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Twenty-Six_Martyrs_Museum_and_Monument_March_27_2022_various_17_37_09_133000.jpeg/1280px-Twenty-Six_Martyrs_Museum_and_Monument_March_27_2022_various_17_37_09_133000.jpeg",
+      "zdjecie_zrodlo": "Nesnad — CC BY 4.0, Wikimedia Commons",
+      "szczegoly": {
+        "co": "Wzgórze w centrum Nagasaki, przy dworcu, z pomnikiem 26 męczenników, kościołem i muzeum.",
+        "historia": "5 lutego 1597 r. na rozkaz władcy Hideyoshiego ukrzyżowano tu 26 chrześcijan: 6 franciszkanów, 3 japońskich jezuitów (w tym św. Pawła Miki) i 17 świeckich, wśród nich trzech chłopców: Ludwika (12 lat), Antoniego (13) i Tomasza (14). Pojmano ich w Kioto i Osace, obcięto im uszy i pędzono zimą ok. 800 km do Nagasaki. Z krzyża Paweł Miki przebaczył oprawcom. Kanonizowani w 1862 r.",
+        "dlaczego": "Pierwsi męczennicy Japonii — wśród nich dzieci w wieku naszych najmłodszych uczestników. Idziemy ostatni odcinek ich drogi.",
+        "robimy": "Pieszo ostatni odcinek drogi męczenników, modlitwa przy pomniku, muzeum."
+      }
+    },
+    {
+      "id": "urakami",
+      "nazwa": "Katedra Urakami, Nagasaki",
+      "kraj": "Japonia",
+      "lat": 32.7749,
+      "lng": 129.8684,
+      "typ": "kosciol",
+      "dni": "15.08",
+      "opis": "Katedra Niepokalanego Poczęcia w Urakami, w dniu Wniebowzięcia NMP. Pierwotna świątynia stanęła w centrum dzielnicy potomków ukrytych chrześcijan i została zniszczona bombą atomową 9.08.1945; obecna jest odbudową. Msza do uzgodnienia przez biuro przy Ōurze.",
+      "zwiedzamy": "Msza Wniebowzięcia, katedra.",
+      "zdjecie_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/200321_Urakami_Cathedral_Nagasaki_Japan01bs.jpg/1280px-200321_Urakami_Cathedral_Nagasaki_Japan01bs.jpg",
+      "zdjecie_zrodlo": "663highland — CC BY 2.5, Wikimedia Commons",
+      "szczegoly": {
+        "co": "Katedra Niepokalanego Poczęcia w dzielnicy Urakami, ok. 500 m od miejsca wybuchu bomby.",
+        "historia": "Mieszkańcy Urakami byli potomkami ukrytych chrześcijan. Po ujawnieniu się w 1865 r. ok. 3 400 z nich zesłano (1868–1873), wielu zmarło. Po powrocie przez 30 lat budowali z cegły największy kościół Azji Wschodniej (ukończony 1925). 9.08.1945 bomba zniszczyła katedrę i zabiła ok. 8 500 z 12 000 parafian. Z ruin ocalała głowa figury Maryi z wypalonymi oczami — „Maryja z Nagasaki”. Katedrę odbudowano w 1959 r.",
+        "dlaczego": "15.08 — Wniebowzięcie NMP i rocznica przybycia św. Franciszka Ksawerego do Japonii (15.08.1549). Msza z miejscową parafią.",
+        "robimy": "Msza z parafią, modlitwa przy „Maryi z Nagasaki”."
+      }
+    },
+    {
+      "id": "hipocentrum",
+      "nazwa": "Hipocentrum i Park Pokoju, Nagasaki",
+      "kraj": "Japonia",
+      "lat": 32.7736,
+      "lng": 129.8636,
+      "typ": "zwiedzanie",
+      "dni": "15.08",
+      "opis": "Miejsce wybuchu bomby 9 sierpnia 1945 r., Park Pokoju, Muzeum Bomby Atomowej i Nyokodō doktora Takashiego Nagaia. Wieczorem festiwal Shōrō-nagashi (łodzie przodków): ruch zamknięty ok. 17:00–23:00, tylko pieszo, grupy 8–10 z opiekunem. Pomysł: spotkanie ze świadkiem pamięci (hibakusha).",
+      "zwiedzamy": "Hipocentrum, muzeum, Nyokodō; po południu odpoczynek; wieczorem Shōrō-nagashi w małych grupach.",
+      "zdjecie_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Hypocenter_Park_with_the_atomic_bomb_hypocenter_monument%2C_Nagasaki%2C_April_2015.jpg/1280px-Hypocenter_Park_with_the_atomic_bomb_hypocenter_monument%2C_Nagasaki%2C_April_2015.jpg",
+      "zdjecie_zrodlo": "NevinThompson — CC BY-SA 4.0, Wikimedia Commons",
+      "szczegoly": {
+        "co": "Park Pokoju, miejsce wybuchu bomby (hipocentrum), Muzeum Bomby Atomowej i chatka dr. Takashiego Nagai.",
+        "historia": "9.08.1945 o 11:02 nad Urakami wybuchła bomba „Fat Man”. Do końca roku zmarło ok. 74 000 osób. Dr Takashi Nagai, katolicki lekarz i radiolog, stracił żonę, sam chory na białaczkę opiekował się rannymi, a w małej chatce Nyokodō pisał książki o pokoju, m.in. „Dzwony Nagasaki”. Zmarł w 1951 r., trwa jego proces beatyfikacyjny.",
+        "dlaczego": "Modlitwa o pokój i pytanie, jak wiara odpowiada na cierpienie.",
+        "robimy": "Muzeum, hipocentrum, Nyokodō. Wieczorem Shōrō-nagashi — procesja łodzi z lampionami dla zmarłych, przy ogromnym huku petard.",
+        "praktyczne": "Muzeum bywa trudne dla młodszych — przygotować ich wcześniej. Na Shōrō-nagashi zatyczki do uszu, małe grupy z opiekunem."
+      }
+    },
+    {
+      "id": "unzen",
+      "nazwa": "Unzen Jigoku",
+      "kraj": "Japonia",
+      "lat": 32.7386,
+      "lng": 130.2625,
+      "typ": "sanktuarium",
+      "dni": "16.08",
+      "opis": "Wulkaniczne „piekło” Unzen: tu w latach 1627–1631 męczono chrześcijan, w tym św. Michała Kiryōi i towarzyszy, wrzucając ich do gorących źródeł. Wypad z bazy w Nagasaki (nie zmieniamy hotelu 16.08, szczyt powrotów po Obonie).",
+      "zwiedzamy": "Teren Jigoku, Msza w Unzen, potem zamek Shimabara. Autokar ok. 1,5–2 h w każdą stronę. Popołudnie wolne w Nagasaki.",
+      "zdjecie_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/140322_Unzen_Onsen_Jigoku_Unzen_Nagasaki_pref_Japan13o.JPG/1280px-140322_Unzen_Onsen_Jigoku_Unzen_Nagasaki_pref_Japan13o.JPG",
+      "zdjecie_zrodlo": "663highland — CC BY 2.5, Wikimedia Commons",
+      "szczegoly": {
+        "co": "Wulkaniczne źródła siarkowe na półwyspie Shimabara — „piekła” (jigoku) z parą i wrzącą wodą.",
+        "historia": "W latach 1627–1631 wrzucano tu do wrzątku chrześcijan, którzy nie chcieli wyrzec się wiary. Część z nich należy do 188 męczenników japońskich beatyfikowanych w 2008 r.",
+        "dlaczego": "Wierność w najstraszniejszych torturach.",
+        "robimy": "Teren Jigoku, modlitwa przy krzyżu męczenników, Msza."
+      }
+    },
+    {
+      "id": "shimabara",
+      "nazwa": "Zamek Shimabara",
+      "kraj": "Japonia",
+      "lat": 32.7892,
+      "lng": 130.3703,
+      "typ": "zwiedzanie",
+      "dni": "16.08",
+      "opis": "Zamek związany z powstaniem chrześcijan na półwyspie Shimabara (1637–1638) i z twierdzą Hara. Postój w drodze powrotnej z Unzen do Nagasaki.",
+      "zwiedzamy": "Zamek Shimabara, krótki kontekst powstania i prześladowań.",
+      "zdjecie_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/140321_Shimabara_Castle_Shimabara_Nagasaki_pref_Japan01bs5.jpg/1280px-140321_Shimabara_Castle_Shimabara_Nagasaki_pref_Japan01bs5.jpg",
+      "zdjecie_zrodlo": "663highland — CC BY 2.5, Wikimedia Commons",
+      "szczegoly": {
+        "co": "Zamek w Shimabarze (odbudowany w 1964 r.) z muzeum.",
+        "historia": "W 1637 r. udręczeni podatkami i prześladowaniami chłopi, w większości chrześcijanie, wzniecili powstanie pod wodzą 16-letniego Amakusy Shirō. Zginęło ok. 37 000 osób. Po powstaniu Japonia całkowicie zamknęła się przed światem, a chrześcijanie zeszli do podziemia na 250 lat.",
+        "dlaczego": "Zrozumieć, dlaczego wiara musiała się ukryć.",
+        "robimy": "Krótki postój."
+      }
+    },
+    {
+      "id": "yamaguchi",
+      "nazwa": "Kościół św. Franciszka Ksawerego, Yamaguchi",
+      "kraj": "Japonia",
+      "lat": 34.1786,
+      "lng": 131.4739,
+      "typ": "kosciol",
+      "dni": "17.08",
+      "opis": "Yamaguchi było drugą wielką stacją misji Ksawerego (1551). Kościół-pomnik stoi na wzgórzu; ostatni odcinek grupa idzie pieszo. Msza po uzgodnieniu. Potem droga do Hiroszimy. Cały dzień: ok. 435 km, ok. 6 h jazdy, wyjazd ok. 7:00.",
+      "zwiedzamy": "Piesze podejście, Msza, kościół pamięci Ksawerego.",
+      "zdjecie_url": "",
+      "zdjecie_zrodlo": "",
+      "szczegoly": {
+        "co": "Nowoczesny kościół pamięci św. Franciszka Ksawerego na wzgórzu w Yamaguchi.",
+        "historia": "W 1551 r. Ksawery uzyskał tu od władcy Ōuchiego zgodę na głoszenie Ewangelii i ochrzcił ok. 500 osób, w tym niewidomego grajka Lourenço, który został pierwszym japońskim jezuitą. Pierwszy kościół pamięci z 1952 r. spłonął w 1991 r.; obecny stoi od 1998 r.",
+        "dlaczego": "Ksawery uczył się tu, że Ewangelię trzeba głosić w języku i kulturze słuchaczy.",
+        "robimy": "Ostatni odcinek pieszo, Msza."
+      }
+    },
+    {
+      "id": "hiroshima",
+      "nazwa": "Hiroszima — Park Pokoju",
+      "kraj": "Japonia",
+      "lat": 34.3955,
+      "lng": 132.4536,
+      "typ": "zwiedzanie",
+      "dni": "17–18.08",
+      "opis": "Miasto bomby z 6 sierpnia 1945 r. Park Pokoju, Muzeum i Kopuła Genbaku. Nocleg 17/18.08 (jedna noc). 18.08 rano Msza ok. 7:00 w Katedrze Pokoju Świata., w którym",
+      "zwiedzamy": "17.08 od popołudnia: Park Pokoju, muzeum, Kopuła. 18.08 Msza w katedrze, potem wyjazd na Miyajimę.",
+      "zdjecie_url": "https://upload.wikimedia.org/wikipedia/commons/5/51/A-Bomb_Dome.jpg",
+      "zdjecie_zrodlo": "Dan Smith — CC BY-SA 2.5, Wikimedia Commons",
+      "szczegoly": {
+        "co": "Park Pokoju z Kopułą Bomby Atomowej (UNESCO) i Muzeum Pokoju; katedra Pokoju Świata.",
+        "historia": "6.08.1945 o 8:15 pierwsza bomba atomowa zabiła do końca roku ok. 140 000 osób. W nowicjacie jezuitów w Nagatsuce o. Pedro Arrupe, późniejszy generał zakonu, z braćmi zamienił dom w szpital. Katedrę Pokoju Świata zbudował w 1954 r. o. Hugo Lassalle, sam ocalały z wybuchu.",
+        "dlaczego": "Modlitwa o pokój — dzień po Mszy z parafią w Urakami.",
+        "robimy": "Park, Kopuła, muzeum; 18.08 rano Msza w katedrze.",
+        "praktyczne": "Bilety do muzeum przez internet. W sierpniu otwarte 8:30–19:00."
+      }
+    },
+    {
+      "id": "miyajima",
+      "nazwa": "Miyajima — chram Itsukushima",
+      "kraj": "Japonia",
+      "lat": 34.2959,
+      "lng": 132.3199,
+      "typ": "zwiedzanie",
+      "dni": "18.08",
+      "opis": "Wyspa Itsukushima z „pływającą” bramą torii — jeden z najbardziej rozpoznawalnych krajobrazów Japonii i przystanek kulturowy w katolickiej drodze na wschód, w drodze z Hiroszimy do Himeji i Osaki. Prom ok. 10 min. Plan wariant 1: ok. 9:00–11:00.",
+      "zwiedzamy": "Prom, torii i teren chramu Itsukushima, krótki spacer po Miyajimie.",
+      "zdjecie_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Itsukushima-jinja_torii_at_sunset%2C_Miyajima%2C_Japan%2C_20240816_1812_4144.jpg/1280px-Itsukushima-jinja_torii_at_sunset%2C_Miyajima%2C_Japan%2C_20240816_1812_4144.jpg",
+      "zdjecie_zrodlo": "Jakub Hałun — CC BY 4.0, Wikimedia Commons",
+      "szczegoly": {
+        "co": "Wyspa Itsukushima z sintoistycznym chramem na palach i wielką czerwoną bramą torii stojącą w morzu (UNESCO).",
+        "historia": "Chram w obecnej formie wzniósł w 1168 r. wódz Taira no Kiyomori. Obecna brama torii pochodzi z 1875 r.",
+        "dlaczego": "Jeden z najpiękniejszych widoków Japonii i spotkanie z religią sinto — okazja do rozmowy o szacunku i inkulturacji.",
+        "robimy": "Prom (10 min), brama, chram, spacer.",
+        "praktyczne": "Daniele chodzą wolno — nie karmić, potrafią wyrwać torbę."
+      }
+    },
+    {
+      "id": "himeji",
+      "nazwa": "Zamek Himeji",
+      "kraj": "Japonia",
+      "lat": 34.8394,
+      "lng": 134.6939,
+      "typ": "zwiedzanie",
+      "dni": "18.08",
+      "opis": "Najlepiej zachowany zamek Japonii, UNESCO, „Biała Czapla”. Postój po południu 18.08 w drodze do Osaki. Cały dzień: ok. 350 km, ok. 5,25 h jazdy, wyjazd z Hiroszimy ok. 8:15.",
+      "zwiedzamy": "Zamek Himeji (godziny otwarcia do weryfikacji), potem dojazd do Osaki.",
+      "zdjecie_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Himeji_Castle_0804_1.jpg/1280px-Himeji_Castle_0804_1.jpg",
+      "zdjecie_zrodlo": "Gorgo — Public domain, Wikimedia Commons",
+      "szczegoly": {
+        "co": "Biały zamek „Białej Czapli” — najpiękniejszy i najlepiej zachowany zamek Japonii (UNESCO od 1993 r.).",
+        "historia": "Obecny zamek ukończono w 1609 r. Nigdy nie został zniszczony — ani w wojnach, ani w bombardowaniach. Wcześniej zamek należał do Kurody Kanbeia, daimyō, który przyjął chrzest (imię Szymon).",
+        "dlaczego": "Arcydzieło dawnej Japonii — czasów, w których żyli męczennicy.",
+        "robimy": "Zwiedzanie zamku po południu 18.08.",
+        "praktyczne": "Do 18 lat wstęp wolny, dorośli ok. 2 500 ¥ (od 3.2026). Strome drewniane schody, buty zdejmujemy."
+      }
+    },
+    {
+      "id": "osaka",
+      "nazwa": "Osaka — baza 2 nocy",
+      "kraj": "Japonia",
+      "lat": 34.6873,
+      "lng": 135.5262,
+      "typ": "nocleg",
+      "dni": "18–20.08",
+      "opis": "Druga baza zachodu: dwie noce (18/19 i 19/20.08). Stąd wypad do Kioto 19.08 i wyjazd na Kansai 20.08. W mieście: katedra NMP w Tamatsukuri (Msza dziękczynna 20.08 o 9:30; figury Takayamy Ukona i Gracji Hosokawy) oraz zamek z zewnątrz.",
+      "zwiedzamy": "Noclegi; 20.08 Msza 9:30 w katedrze, zamek z zewnątrz, Sakai, wyjazd na KIX ok. tak, by być na lotnisku o 15:30.",
+      "zdjecie_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Osaka_Castle_02bs3200.jpg/1280px-Osaka_Castle_02bs3200.jpg",
+      "zdjecie_zrodlo": "663highland — CC BY 2.5, Wikimedia Commons",
+      "szczegoly": {
+        "co": "Drugie miasto Japonii, nasza baza na dwie noce.",
+        "historia": "Sakai pod Osaką odwiedził Ksawery w 1550 r. w drodze do Kioto; park Ksawerego upamiętnia dom, w którym go przyjęto.",
+        "robimy": "Noclegi; 20.08 Msza w katedrze, zamek z zewnątrz, park Ksawerego w Sakai."
+      }
+    },
+    {
+      "id": "osaka_katedra",
+      "nazwa": "Katedra NMP, Osaka (Tamatsukuri)",
+      "kraj": "Japonia",
+      "lat": 34.6758,
+      "lng": 135.5314,
+      "typ": "kosciol",
+      "dni": "20.08",
+      "opis": "Katedra Najświętszej Maryi Panny w Tamatsukuri. Msza dziękczynna na zakończenie pielgrzymki w Japonii, 20.08 o 9:30. W świątyni figury bł. Justusa Takayamy Ukona i Gracji Hosokawy.",
+      "zwiedzamy": "Msza dziękczynna 9:30, krótkie zwiedzanie katedry.",
+      "zdjecie_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/210610_St._Mary%27s_Cathedral%2C_Osaka_Japan01bs7.jpg/1280px-210610_St._Mary%27s_Cathedral%2C_Osaka_Japan01bs7.jpg",
+      "zdjecie_zrodlo": "663highland — CC BY-SA 4.0, Wikimedia Commons",
+      "szczegoly": {
+        "co": "Katedra NMP w Osace (Tamatsukuri), z mozaikami i figurami bł. Justusa Takayamy Ukona i Gracji Hosokawy.",
+        "historia": "Stoi na miejscu rezydencji Hosokawów, gdzie w 1600 r. zginęła Gracja Hosokawa, arystokratka i gorliwa katoliczka. Takayama Ukon był chrześcijańskim daimyō Takatsuki; wolał stracić ziemie niż wiarę, zmarł na wygnaniu w Manili w 1615 r. Beatyfikowano go w Osace w 2017 r.",
+        "dlaczego": "Msza dziękczynna na zakończenie pielgrzymki w Japonii.",
+        "robimy": "Msza o 9:30."
+      }
+    },
+    {
+      "id": "fushimi",
+      "nazwa": "Fushimi Inari, Kioto",
+      "kraj": "Japonia",
+      "lat": 34.9671,
+      "lng": 135.7727,
+      "typ": "zwiedzanie",
+      "dni": "19.08",
+      "opis": "Chram tysiąca czerwonych torii na wzgórzu Inari. W planie o świcie 19.08, żeby uniknąć upału i tłumów, zanim grupa pójdzie do Kiyomizu i na Mszę w Kawaramachi.",
+      "zwiedzamy": "Fushimi Inari o świcie, senbon-torii (część drogi, nie całe wejście na szczyt).",
+      "zdjecie_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Fushimi_Inari-taisha_senbon-torii%2C_August_2019.jpg/1280px-Fushimi_Inari-taisha_senbon-torii%2C_August_2019.jpg",
+      "zdjecie_zrodlo": "Jason Zhang — CC BY-SA 3.0, Wikimedia Commons",
+      "szczegoly": {
+        "co": "Sintoistyczny chram boga ryżu Inari, z ok. 10 000 czerwonych bram torii tworzących tunele na zboczu góry.",
+        "historia": "Chram istnieje od 711 r. Bramy ofiarowują firmy i rodziny w podziękowaniu za powodzenie.",
+        "dlaczego": "Ikona Japonii — i poranny spacer, zanim zrobi się gorąco.",
+        "robimy": "O świcie część drogi przez bramy (nie całe wejście na szczyt)."
+      }
+    },
+    {
+      "id": "kiyomizu",
+      "nazwa": "Kiyomizu-dera, Kioto",
+      "kraj": "Japonia",
+      "lat": 34.9949,
+      "lng": 135.785,
+      "typ": "zwiedzanie",
+      "dni": "19.08",
+      "opis": "Kiyomizu-dera, drewniana tarasowa świątynia nad wschodnim Kioto. Punkt kulturowy dnia w Kioto, przed Mszą kończącą „drogę Ksawerego”. W okolicy także miejsce wielkiego męczeństwa 1619 r. nad rzeką Kamo.",
+      "zwiedzamy": "Kiyomizu-dera, kontekst męczeństwa 1619 nad Kamo.",
+      "zdjecie_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Kiyomizu-dera%2C_Kyoto%2C_November_2016_-07.jpg/1280px-Kiyomizu-dera%2C_Kyoto%2C_November_2016_-07.jpg",
+      "zdjecie_zrodlo": "Martin Falbisoner — CC BY-SA 4.0, Wikimedia Commons",
+      "szczegoly": {
+        "co": "Buddyjska świątynia z ogromnym drewnianym tarasem nad wzgórzami wschodniego Kioto (UNESCO).",
+        "historia": "Założona w 778 r., obecne budynki z 1633 r., zbudowane bez jednego gwoździa.",
+        "dlaczego": "Kioto przez tysiąc lat było stolicą Japonii.",
+        "robimy": "Zwiedzanie; w drodze nad rzekę Kamo, gdzie w 1619 r. spalono żywcem 52 chrześcijan, w tym dzieci (beatyfikowani w 2008 r.)."
+      }
+    },
+    {
+      "id": "kawaramachi",
+      "nazwa": "Katedra Kawaramachi, Kioto",
+      "kraj": "Japonia",
+      "lat": 35.0078,
+      "lng": 135.7686,
+      "typ": "kosciol",
+      "dni": "19.08",
+      "opis": "Katedra św. Franciszka Ksawerego przy Kawaramachi — liturgiczne zakończenie drogi Ksawerego, która zaczęła się katechezą w Matsushimie i przeszła przez Hirado oraz Yamaguchi. Msza o 13:30, do uzgodnienia.",
+      "zwiedzamy": "Msza 13:30, katedra. Wieczorem Gion, ewentualnie Takatsuki, powrót do Osaki.",
+      "zdjecie_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Roman_Catholic_Kawaramachi_Church%2C_St_Francis_Xavier%27s_Cathedral_front_%28renewal%29.jpg/1280px-Roman_Catholic_Kawaramachi_Church%2C_St_Francis_Xavier%27s_Cathedral_front_%28renewal%29.jpg",
+      "zdjecie_zrodlo": "今紫 — CC BY-SA 4.0, Wikimedia Commons",
+      "szczegoly": {
+        "co": "Katedra św. Franciszka Ksawerego w Kioto, przy ulicy Kawaramachi.",
+        "historia": "Ksawery dotarł do Kioto w 1551 r., ale nie został przyjęty przez cesarza. Dawną katedrę z 1890 r. przeniesiono do muzeum Meiji-mura; obecna jest nowoczesna.",
+        "dlaczego": "Liturgiczne zakończenie drogi Ksawerego, którą zaczęliśmy na Hirado.",
+        "robimy": "Msza o 13:30."
+      }
+    },
+    {
+      "id": "kix",
+      "nazwa": "Port lotniczy Kansai (KIX)",
+      "kraj": "Japonia",
+      "lat": 34.4342,
+      "lng": 135.2328,
+      "typ": "lotnisko",
+      "dni": "20.08",
+      "opis": "Wylot z Japonii. Grupa ma być na lotnisku ok. 15:30. QR803 o 18:55 do Dohy, dalej QR263 do Warszawy (lądowanie 21.08 o 7:00). Bilety potwierdzone. Autokar z Osaki ok. 1 h.",
+      "zwiedzamy": "Odprawa wylotowa, pożegnanie Japonii.",
+      "zdjecie_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Kansai_International_Airport_Terminal_1_Interior1_2014.jpg/1280px-Kansai_International_Airport_Terminal_1_Interior1_2014.jpg",
+      "zdjecie_zrodlo": "Wpcpey — CC BY 3.0, Wikimedia Commons"
+    },
+    {
+      "id": "sendai",
+      "nazwa": "Sendai — katedra Mototerakōji",
+      "kraj": "Japonia",
+      "lat": 38.264,
+      "lng": 140.876,
+      "typ": "kosciol",
+      "dni": "(poprzedni wariant)",
+      "opis": "W ścieżce B nocleg 3.08 w Sendai. Miasto Date Masamune, który wysłał poselstwo Hasekury do Rzymu. Katedra Mototerakōji — Msza, jeśli nie odprawimy jej w Ōkago.",
+      "zwiedzamy": "Muzeum Miasta Sendai, pomnik męczenników 1624, Msza w katedrze Mototerakōji, po południu Matsushima.",
+      "zdjecie_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Catholic_Mototerakoji_Church.JPG/1280px-Catholic_Mototerakoji_Church.JPG",
+      "zdjecie_zrodlo": "Abasaa — Public domain, Wikimedia Commons",
+      "wariant": true,
+      "szczegoly": {
+        "co": "Największe miasto północnej Japonii, siedziba rodu Date.",
+        "historia": "Date Masamune wysłał stąd w 1613 r. poselstwo Hasekury do papieża. W lutym 1624 r. w lodowatej rzece Hirose zamrożono o. Diego Carvalho i kilku chrześcijan (beatyfikowani w 2008 r.).",
+        "dlaczego": "W wariancie 4 zastępuje Akitę.",
+        "robimy": "Muzeum miasta (pamiątki Hasekury), pomnik męczenników, Msza w katedrze."
+      }
+    },
+    {
+      "id": "mito",
+      "nazwa": "Mito",
+      "kraj": "Japonia",
+      "lat": 36.3659,
+      "lng": 140.4714,
+      "typ": "nocleg",
+      "dni": "2/3.08 (wariant)",
+      "opis": "Nocleg 2.08 w wariancie: gdy Msza w Akicie będzie ok. 17:00 (przyjazd ok. 23:00, +1 h snu) albo w wariancie 4.",
+      "zwiedzamy": "Tylko nocleg.",
+      "zdjecie_url": "",
+      "zdjecie_zrodlo": "",
+      "wariant": true
+    },
+    {
+      "id": "utsunomiya",
+      "nazwa": "Utsunomiya",
+      "kraj": "Japonia",
+      "lat": 36.5551,
+      "lng": 139.8828,
+      "typ": "nocleg",
+      "dni": "2/3.08 (wariant)",
+      "opis": "Nocleg 2 sierpnia, jeśli nie chcemy jechać wybrzeżem obok strefy wokół elektrowni Fukushima. Dzień 3 sierpnia jest wtedy dłuższy o ok. 1 godzinę: do Matsushimy jedziemy autostradą w głębi lądu.",
+      "zwiedzamy": "Tylko nocleg.",
+      "zdjecie_url": "",
+      "zdjecie_zrodlo": "",
+      "wariant": true
+    },
+    {
+      "id": "akita_noc",
+      "nazwa": "Akita — Training Center w parku centralnym (nocleg)",
+      "kraj": "Japonia",
+      "lat": 39.623795,
+      "lng": 140.206177,
+      "typ": "nocleg",
+      "dni": "3/4.08 (ścieżka A)",
+      "opis": "Ośrodek prefektury przy parku centralnym, ok. 14 km od centrum Akity: 200 miejsc, stołówka, parking dla autokarów. Dorośli ok. 2 080 ¥, młodzież 1 550 ¥ za noc. W noc Kantō Matsuri hotele w mieście są najtrudniejsze w roku, więc ośrodek rozwiązuje problem.",
+      "zwiedzamy": "Nocleg 3/4.08 (ścieżka A); wieczorem dla chętnych parada Kantō.",
+      "zdjecie_url": "",
+      "zdjecie_zrodlo": "",
+      "szczegoly": {
+        "co": "Centrum Akity w noc festiwalu Kantō Matsuri (3–6 sierpnia).",
+        "historia": "Festiwal ma ok. 270 lat. Jego sens to modlitwa o dobre zbiory ryżu i odpędzenie złych mocy przed żniwami. Tyczki (kantō) mają do 12 m i niosą kilkadziesiąt lampionów — przypominają kłosy ryżu.",
+        "dlaczego": "Spotkanie z żywą kulturą Japonii, w wariancie 2.",
+        "robimy": "Wieczorem pieszo na paradę (ok. 19:10–21:00).",
+        "praktyczne": "Ogromne tłumy — stały punkt zbiórki, opiekunowie przy grupach."
+      }
+    },
+    {
+      "id": "fuji",
+      "nazwa": "Fuji — szlak Yoshida (dla chętnych, ścieżka B)",
+      "kraj": "Japonia",
+      "lat": 35.3955,
+      "lng": 138.733,
+      "typ": "zwiedzanie",
+      "dni": "4–5.08 (ścieżka B, chętni)",
+      "opis": "Tylko w ścieżce B. 4.08 autokar na 5. stację szlaku Yoshida (2305 m), wejście do schroniska na 7.–8. stacji; 5.08 wschód słońca na szczycie (3776 m), zejście do ok. 11:00 i dołączenie do grupy nad jeziorem. Niepełnoletni za zgodą rodziców i z opiekunem. Bramka 14:00–3:00 tylko z rezerwacją schroniska; opłata 4000 ¥.",
+      "zwiedzamy": "Wejście ze schroniskiem, wschód słońca na szczycie, zejście przed południem.",
+      "zdjecie_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Fujinomiya_Trail_5th_Station%2C_Mount_Fuji_-_Oct_22%2C_2026.jpg/1280px-Fujinomiya_Trail_5th_Station%2C_Mount_Fuji_-_Oct_22%2C_2026.jpg",
+      "zdjecie_zrodlo": "Ryo FUKAsawa — CC BY 4.0, Wikimedia Commons",
+      "wariant": true,
+      "szczegoly": {
+        "co": "Najwyższa góra Japonii (3 776 m), czynny wulkan i symbol kraju.",
+        "dlaczego": "Tylko dla chętnych pełnoletnich, jeśli moduł zostanie przyjęty.",
+        "praktyczne": "Szlak Fujinomiya od 2 400 m. Na szczycie bywa poniżej zera."
+      }
+    },
+    {
+      "id": "yamanaka",
+      "nazwa": "Yamanakako — siostry salezjanki (Matka Boża Śnieżna)",
+      "kraj": "Japonia",
+      "lat": 35.4096,
+      "lng": 138.8745,
+      "typ": "kosciol",
+      "dni": "5.08 (w ścieżce B także nocleg 4/5.08)",
+      "opis": "Dom sióstr salezjanek pod wezwaniem Matki Bożej Śnieżnej w Yamanaka nad jeziorem Yamanaka, u stóp Fuji, z centrum duchowości (spotkania dla młodzieży odbywały się tu także w sierpniu). 5 sierpnia to wspomnienie Matki Bożej Śnieżnej — odpust domu. Położenie na mapie przybliżone.",
+      "zwiedzamy": "Msza na odpust 5.08, modlitwa z widokiem na Fuji (przy dobrej pogodzie), obiad nad jeziorem.",
+      "zdjecie_url": "",
+      "zdjecie_zrodlo": "",
+      "szczegoly": {
+        "co": "Dom sióstr salezjanek i centrum duchowości nad jeziorem Yamanaka.",
+        "dlaczego": "Ostatnia Msza w Japonii przed ŚDM, w dniu odpustu domu — zawierzenie grupy Maryi przed Seulem.",
+        "robimy": "Msza odpustowa, krótka modlitwa nad jeziorem, obiad, wyjazd na Hanedę.",
+        "praktyczne": "Godzinę Mszy i miejsce dla 90 osób trzeba uzgodnić z siostrami."
+      }
+    },
+    {
+      "id": "okago",
+      "nazwa": "Ōkago — park i muzeum męczenników",
+      "kraj": "Japonia",
+      "lat": 38.84,
+      "lng": 141.39,
+      "typ": "sanktuarium",
+      "dni": "3.08 (ścieżka B)",
+      "wariant": true,
+      "opis": "Wioska w górach na granicy Iwate i Miyagi (Fujisawa, Ichinoseki). Na początku epoki Edo zginęło tu ponad 300 chrześcijan — miejsce nazywa się „Shimabarą Tōhoku”. Wiarę przynieśli tu chrześcijańscy mistrzowie wytopu żelaza. Park męczenników, muzeum z dioramami i kaplica Cruz Hall na wzgórzu. Położenie na mapie przybliżone.",
+      "zwiedzamy": "Muzeum (9:00–16:00, w poniedziałki zamknięte), park, kaplica Cruz Hall (ponad 300 stromych stopni), modlitwa za męczenników.",
+      "zdjecie_url": "",
+      "zdjecie_zrodlo": ""
+    },
+    {
+      "id": "saenamteo",
+      "nazwa": "Saenamteo — sanktuarium męczenników",
+      "kraj": "Korea Południowa",
+      "lat": 37.5247,
+      "lng": 126.9627,
+      "typ": "sanktuarium",
+      "dni": "9.08",
+      "opis": "Miejsce egzekucji nad rzeką Han, gdzie zginęli m.in. św. Andrzej Kim Taegon i francuscy misjonarze. Kanonizacja 103 męczenników odbyła się 6.05.1984 na pobliskim placu Yeouido — nie w samym Saenamteo. Położenie na mapie przybliżone.",
+      "zwiedzamy": "Sanktuarium i modlitwa po spotkaniu z Kiko, razem z Jeoldusan.",
+      "zdjecie_url": "",
+      "zdjecie_zrodlo": ""
+    },
+    {
+      "id": "jwadong",
+      "nazwa": "Busan — kościół św. Andrzeja Kima (Jwadong)",
+      "kraj": "Korea Południowa",
+      "lat": 35.1694,
+      "lng": 129.1768,
+      "typ": "kosciol",
+      "dni": "11.08",
+      "opis": "Parafia w dzielnicy Haeundae, która zgłasza udział w ŚDM — naturalny gospodarz Mszy grupy w dniu promu. Blisko plaży Haeundae. Położenie na mapie przybliżone.",
+      "zwiedzamy": "Msza ok. 10:30, potem plaża Haeundae.",
+      "zdjecie_url": "",
+      "zdjecie_zrodlo": ""
+    },
+    {
+      "id": "isahaya",
+      "nazwa": "Isahaya — ośrodek NIYE (baza 5 nocy)",
+      "kraj": "Japonia",
+      "lat": 32.923374,
+      "lng": 130.073242,
+      "typ": "nocleg",
+      "dni": "12–17.08",
+      "opis": "Państwowy ośrodek młodzieżowy (National Isahaya Youth Outdoor Learning Center), 280 miejsc w budynku głównym, ok. 26 km od Nagasaki. Dorośli 2 500 ¥ za noc, niepełnoletni 1 800 ¥ za cały pobyt. Sale wieloosobowe, stołówka. Wymaga zgłoszenia programu zajęć.",
+      "zwiedzamy": "Nocleg 12–17.08; codziennie ok. 40 min autokarem do Nagasaki.",
+      "zdjecie_url": "",
+      "zdjecie_zrodlo": ""
+    },
+    {
+      "id": "tozanso",
+      "nazwa": "YMCA Tozanso — ośrodek chrześcijański (Gotemba)",
+      "kraj": "Japonia",
+      "lat": 35.297695,
+      "lng": 138.957306,
+      "typ": "nocleg",
+      "dni": "4/5.08 (ścieżka B)",
+      "wariant": true,
+      "opis": "Międzynarodowe centrum młodzieżowe YMCA, 419 miejsc, kaplica i aula, ok. 14 km od jeziora Yamanaka. Sale 6-os. ok. 5 280 ¥, domki 5 610–6 600 ¥ za osobę i noc, bez posiłków. Kontakt po angielsku możliwy.",
+      "zwiedzamy": "Nocleg 4/5.08 w ścieżce B; Eucharystia wieczorem w kaplicy.",
+      "zdjecie_url": "",
+      "zdjecie_zrodlo": ""
+    },
+    {
+      "id": "incheon",
+      "nazwa": "Lotnisko Incheon",
+      "kraj": "Korea Południowa",
+      "lat": 37.4602,
+      "lng": 126.4407,
+      "typ": "lotnisko",
+      "dni": "3.08 (ścieżka C)",
+      "wariant": true,
+      "opis": "Przylot z Narity w ścieżce C. Ok. 1 h autokarem do Mapo.",
+      "zwiedzamy": "Przylot 3.08.",
+      "zdjecie_url": "",
+      "zdjecie_zrodlo": ""
+    },
+    {
+      "id": "gwanghwamun",
+      "nazwa": "Gyeongbokgung i brama Gwanghwamun",
+      "kraj": "Korea Południowa",
+      "lat": 37.5759,
+      "lng": 126.9768,
+      "typ": "zwiedzanie",
+      "dni": "4.08 (ścieżka C)",
+      "wariant": true,
+      "opis": "Główny pałac dynastii Joseon i plac przed bramą Gwanghwamun, gdzie papież Franciszek beatyfikował 124 męczenników koreańskich (16.08.2014).",
+      "zwiedzamy": "Pałac rano, przed upałem; plac beatyfikacji.",
+      "zdjecie_url": "",
+      "zdjecie_zrodlo": ""
+    },
+    {
+      "id": "gahoedong",
+      "nazwa": "Kościół Gahoedong (Bukchon)",
+      "kraj": "Korea Południowa",
+      "lat": 37.5815,
+      "lng": 126.9852,
+      "typ": "kosciol",
+      "dni": "4.08 (ścieżka C)",
+      "wariant": true,
+      "opis": "Kościół w wiosce Bukchon, w miejscu, gdzie ks. Zhou Wenmo odprawił w 1795 r. pierwszą Mszę w Korei. Położenie przybliżone.",
+      "zwiedzamy": "Modlitwa, spacer po Bukchon.",
+      "zdjecie_url": "",
+      "zdjecie_zrodlo": ""
+    },
+    {
+      "id": "konagai",
+      "nazwa": "Konagai — Siostry Franciszkanki Rycerstwa Niepokalanej",
+      "kraj": "Japonia",
+      "lat": 32.96,
+      "lng": 130.18,
+      "typ": "sanktuarium",
+      "dni": "16.08",
+      "opis": "Dom generalny zgromadzenia założonego przez następcę św. Maksymiliana Kolbego. Kaplica św. Maksymiliana, groby polskich misjonarzy z misji Kolbego, trzy polskie siostry. Miejsce na wzgórzu. Polecone przez Dorotę Hałasę (XII 2026). Położenie na mapie przybliżone.",
+      "zwiedzamy": "Eucharystia w kaplicy i spotkanie z siostrami o powołaniu (do uzgodnienia).",
+      "zdjecie_url": "",
+      "zdjecie_zrodlo": ""
+    }
+  ],
+  "warianty": {
+    "sen_tokio": {
+      "ukryj": [],
+      "pokaz": [],
+      "dni": {
+        "2027-08-02": {
+          "miejsce": "Doha → Narita → Tokio (Ueno)",
+          "nocleg": "Tokio / Ueno",
+          "program": "QR806 o 19:10, odprawa, transfer do Tokio, sen ok. 7 h."
+        },
+        "2027-08-03": {
+          "transport": "Hayabusa ok. 7:30 do Sendai, dalej autokar (walizki autokarem)"
+        }
+      }
+    },
+    "nagasaki_tani": {
+      "ukryj": [],
+      "pokaz": [],
+      "dni": {}
+    },
+    "A1": {
+      "ukryj": [],
+      "pokaz": [],
+      "dni": {
+        "2027-08-05": {
+          "nocleg": "Zakwaterowanie pakietu A1+ (organizator ŚDM)"
+        }
+      }
+    },
+    "fuji": {
+      "ukryj": [],
+      "pokaz": [
+        "fuji"
+      ],
+      "dni": {
+        "2027-08-04": {},
+        "2027-08-05": {}
+      }
+    },
+    "trzeci": {
+      "ukryj": [],
+      "pokaz": [],
+      "dni": {}
+    },
+    "bez_biura": {
+      "ukryj": [],
+      "pokaz": [],
+      "dni": {}
+    },
+    "bagazowka": {
+      "ukryj": [],
+      "pokaz": [],
+      "dni": {}
+    },
+    "sciezka_B": {
+      "ukryj": [
+        "akita",
+        "akita_noc",
+        "nikko"
+      ],
+      "pokaz": [
+        "okago",
+        "tozanso"
+      ],
+      "dni": {
+        "2027-08-03": {
+          "miejsce": "Iwaki → Matsushima → Ōkago → Sendai",
+          "program": "Jutrznia 6:45, wyjazd 7:30. Matsushima ok. 10:00–11:30 (Zuiganji, Godaidō, katecheza o Hasekurze). Ōkago (Fujisawa, Ichinoseki) ok. 13:00–15:30: park i muzeum męczenników — ponad 300 chrześcijan zabitych na początku epoki Edo, „Shimabara Tōhoku”. Kaplica Cruz Hall jest na górze (ponad 300 stromych stopni) — kto nie da rady, zostaje przy muzeum. Modlitwa za męczenników. Wieczorem Eucharystia ok. 18:30 w kościele w Shiogamie, nocleg w ośrodku Matsushima Nature Retreat (Higashi-Matsushima).",
+          "nocleg": "Matsushima Nature Retreat (ośrodek publiczny, 160 miejsc)",
+          "km": "180 + 90 + 105",
+          "czas_h": "ok. 5 jazdy",
+          "miejsca": "iwaki,matsushima,zuiganji,okago",
+          "status": "Msza i hotel do uzgodnienia; muzeum 9:00–16:00, w poniedziałki zamknięte (3.08 to wtorek)",
+          "posilki": {
+            "sniadanie": {
+              "gdzie": "hotel Iwaki",
+              "jak": "hotel",
+              "od": "06:50",
+              "min": 35
+            },
+            "obiad": {
+              "gdzie": "w drodze do Ōkago",
+              "jak": "bento",
+              "od": "12:15",
+              "min": 30
+            },
+            "kolacja": {
+              "gdzie": "ośrodek (stołówka)",
+              "jak": "stołówka",
+              "od": "19:30",
+              "min": 45
+            }
+          },
+          "sens": "Od zatoki Matsushima do wioski męczenników Ōkago — wierność pod prześladowaniem."
+        },
+        "2027-08-04": {
+          "kraj": "Japonia",
+          "miejsce": "Sendai → Yamanakako (Fuji dla chętnych)",
+          "program": "Jutrznia i śniadanie 5:15, wyjazd 6:00. Higashi-Matsushima–Yamanakako ok. 480 km (ok. 6–6,5 h z przerwami). Ok. 12:30 nad jeziorem. Chętni na Fuji (decyzja „Fuji”): autokar na 5. stację szlaku Yoshida, wyjście ok. 13:30, nocleg w schronisku Taishikan na 8. stacji. Reszta: popołudnie nad jeziorem albo Tokio (decyzja „Kto nie wchodzi na Fuji”). Wieczorem Eucharystia w kaplicy YMCA Tozanso, tam nocleg. Nikkō w tej ścieżce odpada.",
+          "nocleg": "YMCA Tozanso, Gotemba (ośrodek chrześcijański z kaplicą, 14 km od jeziora); chętni — schronisko Taishikan",
+          "km": "ok. 480",
+          "czas_h": "ok. 6–6,5 z przerwami",
+          "miejsca": "yamanaka,tozanso",
+          "status": "km: szacunek; hotel nad jeziorem i schronisko do rezerwacji",
+          "posilki": {
+            "sniadanie": {
+              "gdzie": "hotel w Sendai",
+              "jak": "hotel",
+              "od": "05:15",
+              "min": 30
+            },
+            "obiad": {
+              "gdzie": "nad jeziorem Yamanaka",
+              "jak": "restauracja",
+              "od": "12:30",
+              "min": 45
+            },
+            "kolacja": {
+              "gdzie": "hotel nad jeziorem / schronisko",
+              "jak": "restauracja",
+              "od": "18:30",
+              "min": 60
+            }
+          },
+          "sens": "Przejazd pod Fuji; chętni wychodzą na górę."
+        },
+        "2027-08-05": {
+          "miejsce": "Yamanakako → Haneda → Gimpo → Seul",
+          "program": "Chętni: wschód słońca na szczycie ok. 4:45, zejście na 5. stację do ok. 11:00, autokar nad jezioro. Pozostali: jutrznia w Tozanso, przedpołudnie nad jeziorem. Od 12:00 przygotowanie kaplicy, 12:30 Eucharystia u sióstr salezjanek na odpust Matki Bożej Śnieżnej, już razem z wchodzącymi (ok. 1,5 h; wyjątek od rytmu: wieczorem jesteśmy w samolocie). Wyjazd ok. 14:30 (obiad bento w autokarze), Haneda ok. 17:00, wieczorny lot do Gimpo (jak w ścieżce A), hotel w Mapo ok. 23:30.",
+          "km": "ok. 130",
+          "czas_h": "ok. 2–2,5",
+          "miejsca": "tozanso,yamanaka,haneda,gimpo,mapo",
+          "posilki": {
+            "sniadanie": {
+              "gdzie": "hotel nad jeziorem / schronisko",
+              "jak": "hotel",
+              "od": "06:30",
+              "min": 40
+            },
+            "obiad": {
+              "gdzie": "w autokarze na Hanedę",
+              "jak": "bento",
+              "od": "14:30",
+              "min": 20
+            },
+            "kolacja": {
+              "gdzie": "Haneda, strefa odlotów",
+              "jak": "restauracja",
+              "od": "18:00",
+              "min": 45
+            }
+          },
+          "sens": "Wschód słońca na Fuji albo odpust u sióstr — i lot do Seulu.",
+          "status": "Msza u sióstr: wstępnie 12:30 (Dorota Hałasa, 4.12.2026). Bez wejścia na Fuji możliwa też 9:00 (nocleg nad tym samym jeziorem)."
+        }
+      }
+    },
+    "przylot_6": {
+      "ukryj": [],
+      "pokaz": [],
+      "dni": {
+        "2027-08-05": {
+          "miejsce": "Yamanakako → Haneda (nocleg przed lotem 6.08)",
+          "nocleg": "Tokio, hotel przy Hanedzie",
+          "transport": "2 autokary; lot do Seulu dopiero 6.08 rano",
+          "status": "WARIANT AWARYJNY: brak miejsc na lot 5.08 wieczorem"
+        },
+        "2027-08-06": {
+          "miejsce": "Haneda → Gimpo → Sangam",
+          "program": "Pobudka ok. 5:00, lot ok. 8:20–8:40 (w 2026: JL91, NH861), przylot do Gimpo ok. 10:40. Prosto na rejestrację pakietu B1+. Seosomun i Myeongdong przechodzą na 9.08. Po południu Droga Krzyżowa z Papieżem.",
+          "miejsca": "haneda,gimpo,sangam"
+        }
+      }
+    },
+    "tokio_B2": {
+      "ukryj": [],
+      "pokaz": [],
+      "dni": {}
+    },
+    "tokio_B3": {
+      "ukryj": [],
+      "pokaz": [],
+      "dni": {}
+    },
+    "sciezka_C": {
+      "ukryj": [
+        "iwaki",
+        "akita",
+        "akita_noc",
+        "matsushima",
+        "zuiganji",
+        "nikko",
+        "yamanaka",
+        "haneda",
+        "gimpo",
+        "okago",
+        "tozanso",
+        "fuji"
+      ],
+      "pokaz": [
+        "incheon",
+        "gwanghwamun",
+        "gahoedong"
+      ],
+      "dni": {
+        "2027-08-02": {
+          "miejsce": "Doha → Narita (nocleg przy lotnisku)",
+          "program": "Lądowanie na Naritę o 19:10 (lot QR806). Odprawa paszportowa i celna, odbiór bagażu. Krótki transfer do hotelu przy lotnisku (ok. 15 min), kolacja, modlitwa wieczorna i sen po długiej podróży.",
+          "nocleg": "Narita, hotel przy lotnisku",
+          "km": "ok. 10",
+          "czas_h": "ok. 0,5",
+          "miejsca": "narita",
+          "status": "hotel przy lotnisku do rezerwacji",
+          "posilki": {
+            "sniadanie": {
+              "gdzie": "samolot",
+              "jak": "samolot"
+            },
+            "obiad": {
+              "gdzie": "samolot",
+              "jak": "samolot"
+            },
+            "kolacja": {
+              "gdzie": "hotel przy lotnisku",
+              "jak": "restauracja",
+              "od": "21:00",
+              "min": 45
+            }
+          },
+          "sens": "Lądujemy w Japonii i od razu odpoczywamy przed lotem do Seulu."
+        },
+        "2027-08-03": {
+          "kraj": "Japonia / Korea",
+          "miejsce": "Narita → Incheon → Seul",
+          "program": "Jutrznia, śniadanie, ok. 8:00 transfer na lotnisko. Lot do Seulu przed południem (do zablokowania dla ok. 90 osób, możliwy podział na kilka lotów), przylot na Incheon ok. 13:00. Przejazd do Mapo (ok. 1 h), zakwaterowanie. Wieczorem Eucharystia w kościele Seogyodong w Mapo.",
+          "nocleg": "Seul, Mapo (ustalony hotel, noc 1/3)",
+          "transport": "Transfer na lotnisko; lot Narita–Incheon; autokar Incheon–Mapo",
+          "km": "ok. 10 + 60",
+          "czas_h": "ok. 1,5 jazdy",
+          "miejsca": "narita,incheon,mapo",
+          "status": "lot Narita–Incheon 3.08 do zablokowania",
+          "posilki": {
+            "sniadanie": {
+              "gdzie": "hotel przy lotnisku",
+              "jak": "hotel",
+              "od": "06:45",
+              "min": 40
+            },
+            "obiad": {
+              "gdzie": "lotnisko / samolot",
+              "jak": "bento",
+              "od": "11:30",
+              "min": 30
+            },
+            "kolacja": {
+              "gdzie": "Mapo",
+              "jak": "restauracja",
+              "od": "19:00",
+              "min": 60
+            }
+          },
+          "sens": "Z Japonii prosto do Korei — mamy dwa dni więcej na Seul przed ŚDM."
+        },
+        "2027-08-04": {
+          "kraj": "Korea",
+          "miejsce": "Seul (pałac, Bukchon, Gahoedong, Myeongdong)",
+          "program": "Jutrznia. Pałac Gyeongbokgung i brama Gwanghwamun — miejsce beatyfikacji 124 męczenników przez papieża Franciszka (2014). Wioska Bukchon i kościół Gahoedong, przy którym w 1795 r. odprawiono pierwszą Mszę w Korei. Obiad na targu Gwangjang. Po południu katedra Myeongdong i czas wolny. Eucharystia wieczorem w katedrze Myeongdong (do uzgodnienia z parafią).",
+          "nocleg": "Seul, Mapo (noc 2/3)",
+          "transport": "Metro (karty miejskie)",
+          "km": "—",
+          "czas_h": "—",
+          "miejsca": "gwanghwamun,gahoedong,myeongdong",
+          "status": "Eucharystia w Myeongdong do uzgodnienia",
+          "posilki": {
+            "sniadanie": {
+              "gdzie": "hotel Mapo",
+              "jak": "hotel",
+              "od": "07:30",
+              "min": 40
+            },
+            "obiad": {
+              "gdzie": "targ Gwangjang",
+              "jak": "restauracja",
+              "od": "12:30",
+              "min": 60
+            },
+            "kolacja": {
+              "gdzie": "Myeongdong",
+              "jak": "restauracja",
+              "od": "19:30",
+              "min": 60
+            }
+          },
+          "sens": "Pałace królów, którzy prześladowali chrześcijan, i miejsce pierwszej Mszy w Korei."
+        },
+        "2027-08-05": {
+          "kraj": "Korea",
+          "miejsce": "Seul (Jeoldusan, Saenamteo, powitanie Papieża)",
+          "program": "Jutrznia. Rano sanktuaria męczenników nad rzeką Han: Jeoldusan i Saenamteo (blisko siebie). Po południu powitanie Papieża na stadionie Sangam (ŚDM). Eucharystia w programie ŚDM albo wieczorem w Jeoldusan.",
+          "nocleg": "Seul, Mapo (noc 3/3)",
+          "transport": "Metro (karty miejskie)",
+          "km": "—",
+          "czas_h": "—",
+          "miejsca": "jeoldusan,saenamteo,sangam",
+          "status": "rejestracja na powitanie (ŚDM)",
+          "posilki": {
+            "sniadanie": {
+              "gdzie": "hotel Mapo",
+              "jak": "hotel",
+              "od": "07:30",
+              "min": 40
+            },
+            "obiad": {
+              "gdzie": "Mapo",
+              "jak": "restauracja",
+              "od": "12:30",
+              "min": 60
+            },
+            "kolacja": {
+              "gdzie": "Sangam",
+              "jak": "bento",
+              "od": "18:00",
+              "min": 30
+            }
+          },
+          "sens": "Miejsca męczeństwa świętych koreańskich i powitanie Papieża."
+        },
+        "2027-08-09": {
+          "program": "11:02 modlitwa w rocznicę Nagasaki. Spotkanie powołaniowe z Kiko Argüello (wołanie). Msza. Po spotkaniu Seosomun (jeśli 6.08 się nie udało) albo czas wolny — Jeoldusan i Saenamteo były już 5.08.",
+          "miejsca": "seosomun"
+        }
+      }
+    }
+  },
+  "decyzje": [
+    {
+      "id": "petla",
+      "decyzja": "Pierwsze dni (2–5.08): A z Akitą, B Japonia bez Akity, C od razu do Korei",
+      "opcja_id": "A",
+      "opcja": "Ścieżka A — siostry się zgadzają: Iwaki → Akita (Msza 13:30) → Matsushima → Nikkō → Yamanakako",
+      "zmiany": "",
+      "efekt": "",
+      "wplyw": "3.08 ok. 400 km prosto do Akity (sanktuarium przyjmuje Msze pielgrzymek o 9:30, 10:00, 13:00, 13:30); 4.08 ok. 500 km przez Matsushimę do Nikkō. Fuji odpada.",
+      "termin": "po odpowiedzi sióstr (faks do 30.11.2026)",
+      "domyslna": true,
+      "rekomendacja": true,
+      "kontekst": "Ustalone 26.11.2026: przylot do Seulu 5.08 wieczorem (warunkowo), Nikkō w ścieżce A zostaje nawet na ok. 1,5 h, Fuji tylko dla chętnych.",
+      "opis": "Co robimy między lądowaniem na Naricie 2.08 a ŚDM. A i B zostają w Japonii do 5.08 (lot do Seulu wieczorem), C leci do Seulu już 3.08 i ma w Korei dwa dni więcej.",
+      "ograniczenia": "Faks do sióstr w Akicie (018-868-4728) do 30.11.2026, prośba w dwóch stopniach: Msza, a jeśli nie — modlitwa grupy na terenie. Zgoda = A, odmowa obu = B. W ścieżce A Fuji odpada, w ścieżce B odpada Nikkō.",
+      "wplyw_inne": "",
+      "rekomendacja_tekst": "",
+      "plusy": "",
+      "minusy": "",
+      "tlo": "",
+      "krotko": "A — Akita"
+    },
+    {
+      "id": "petla",
+      "decyzja": "Pierwsze dni (2–5.08): A z Akitą, B Japonia bez Akity, C od razu do Korei",
+      "opcja_id": "B",
+      "opcja": "Ścieżka B — bez Akity, ale Japonia: Matsushima, Ōkago, Fuji dla chętnych (noclegi: hotel Iwaki, ośrodek Matsushima, YMCA Tozanso)",
+      "zmiany": "bus_wschod:-6000",
+      "efekt": "sciezka_B",
+      "wplyw": "Krótszy 3.08 (park męczenników Ōkago zamiast Akity), Nikkō odpada, 4.08 ok. 470 km pod Fuji. Mniej km łącznie [szacunek].",
+      "termin": "po odpowiedzi sióstr (faks do 30.11.2026)",
+      "domyslna": false,
+      "rekomendacja": false,
+      "kontekst": "Ustalone 26.11.2026: przylot do Seulu 5.08 wieczorem (warunkowo), Nikkō w ścieżce A zostaje nawet na ok. 1,5 h, Fuji tylko dla chętnych.",
+      "opis": "Co robimy między lądowaniem na Naricie 2.08 a ŚDM. A i B zostają w Japonii do 5.08 (lot do Seulu wieczorem), C leci do Seulu już 3.08 i ma w Korei dwa dni więcej.",
+      "ograniczenia": "Faks do sióstr w Akicie (018-868-4728) do 30.11.2026, prośba w dwóch stopniach: Msza, a jeśli nie — modlitwa grupy na terenie. Zgoda = A, odmowa obu = B. W ścieżce A Fuji odpada, w ścieżce B odpada Nikkō.",
+      "wplyw_inne": "",
+      "rekomendacja_tekst": "",
+      "plusy": "",
+      "minusy": "",
+      "tlo": "",
+      "krotko": "B — bez Akity, Japonia"
+    },
+    {
+      "id": "petla",
+      "decyzja": "Pierwsze dni (2–5.08): A z Akitą, B Japonia bez Akity, C od razu do Korei",
+      "opcja_id": "C",
+      "opcja": "Ścieżka C — bez Akity, do Korei już 3.08: w Seulu pałac Gyeongbokgung, Bukchon i Gahoedong, Jeoldusan, Saenamteo i powitanie Papieża",
+      "zmiany": "bus_wschod:=13500; nocleg_wschod:=200; jedzenie_jp:=1237.5; korea_extra:=490",
+      "efekt": "sciezka_C",
+      "wplyw": "Odpadają Akita, Matsushima, Nikkō, Yamanaka i Fuji oraz ok. 1 300 km autokarem. 2.08 nocleg przy lotnisku Narita, 3.08 lot do Incheon (poza szczytem przylotów ŚDM). Wraca powitanie Papieża 5.08.",
+      "termin": "po odpowiedzi sióstr (faks do 30.11.2026)",
+      "domyslna": false,
+      "rekomendacja": false,
+      "kontekst": "Ustalone 26.11.2026: przylot do Seulu 5.08 wieczorem (warunkowo), Nikkō w ścieżce A zostaje nawet na ok. 1,5 h, Fuji tylko dla chętnych.",
+      "opis": "Pierwsze dni od lądowania na Naricie do lotu do Seulu. Wybór zależy od odpowiedzi sióstr z Akity. W obu ścieżkach 5.08 jest Msza u sióstr salezjanek nad jeziorem Yamanaka na odpust Matki Bożej Śnieżnej i wieczorny lot do Seulu.",
+      "ograniczenia": "Faks do sióstr w Akicie (018-868-4728) do 30.11.2026, prośba w dwóch stopniach: Msza, a jeśli nie — modlitwa grupy na terenie. Zgoda = A, odmowa obu = B. W ścieżce A Fuji odpada, w ścieżce B odpada Nikkō.",
+      "wplyw_inne": "",
+      "rekomendacja_tekst": "",
+      "plusy": "",
+      "minusy": "",
+      "tlo": "",
+      "wybrana": false,
+      "krotko": "C — do Korei 3.08"
+    },
+    {
+      "id": "przylot",
+      "decyzja": "Przylot do Seulu",
+      "opcja_id": "5_wieczor",
+      "opcja": "5.08 wieczorem z Hanedy do Gimpo (DECYZJA warunkowa)",
+      "zmiany": "",
+      "efekt": "",
+      "wplyw": "Cały 5.08 w Japonii (odpust u sióstr). Do czuwania 7.08 zostaje półtorej doby zapasu.",
+      "termin": "teraz: zapytanie grupowe do linii",
+      "domyslna": true,
+      "rekomendacja": true,
+      "kontekst": "",
+      "opis": "Kiedy lecimy z Tokio do Seulu. Najważniejsze punkty ŚDM to czuwanie 7/8.08, Msza 8.08 i spotkanie z Kiko 9.08 — powitanie Papieża 5.08 nie jest obowiązkowe.",
+      "ograniczenia": "Lot musi pomieścić ok. 90 osób; zgoda na podział na kilka lotów, także do Incheon. Jeśli nie ma miejsc ani 5.08 wieczorem, ani 6.08 rano — powrót do lotu 4.08 wieczorem (poprzedni plan, bez Yamanakako).",
+      "wplyw_inne": "",
+      "rekomendacja_tekst": "",
+      "plusy": "",
+      "minusy": "",
+      "tlo": "",
+      "krotko": "5.08 wieczorem"
+    },
+    {
+      "id": "przylot",
+      "decyzja": "Przylot do Seulu",
+      "opcja_id": "6_rano",
+      "opcja": "6.08 rano — tylko gdy 5.08 wieczorem zabraknie miejsc",
+      "zmiany": "nocleg_seul:=0; nocleg_extra:=320",
+      "efekt": "przylot_6",
+      "wplyw": "Dodatkowa noc przy Hanedzie, pobudka ok. 5:00, przepada poranek 6.08 w Seulu; prosto na rejestrację pakietu.",
+      "termin": "teraz: zapytanie grupowe do linii",
+      "domyslna": false,
+      "rekomendacja": false,
+      "kontekst": "",
+      "opis": "Kiedy lecimy z Tokio do Seulu. Najważniejsze punkty ŚDM to czuwanie 7/8.08, Msza 8.08 i spotkanie z Kiko 9.08 — powitanie Papieża 5.08 nie jest obowiązkowe.",
+      "ograniczenia": "Lot musi pomieścić ok. 90 osób; zgoda na podział na kilka lotów, także do Incheon. Jeśli nie ma miejsc ani 5.08 wieczorem, ani 6.08 rano — powrót do lotu 4.08 wieczorem (poprzedni plan, bez Yamanakako).",
+      "wplyw_inne": "",
+      "rekomendacja_tekst": "",
+      "plusy": "",
+      "minusy": "",
+      "tlo": "",
+      "krotko": "6.08 rano"
+    },
+    {
+      "id": "noclegi_wschod",
+      "decyzja": "Noclegi na wschodzie (2–5.08)",
+      "opcja_id": "osrodki",
+      "opcja": "Ośrodki i hotele grupowe (A: ośrodek w Akicie, Hotel Iroha w Nikkō; B: ośrodek Matsushima, YMCA Tozanso)",
+      "zmiany": "nocleg_wschod:=450",
+      "efekt": "",
+      "wplyw": "Ok. 450 zł na osobę za 3 noce [szacunek].",
+      "termin": "rezerwacje od lutego 2027 (ośrodki); Iroha i Tozanso już teraz",
+      "domyslna": true,
+      "rekomendacja": true,
+      "kontekst": "",
+      "opis": "Noclegi 2/3–4/5.08. Ośrodki publiczne są bardzo tanie, ale mają reguły (godziny, sprzątanie, czasem zakaz działalności religijnej).",
+      "ograniczenia": "Iwaki 2.08 zawsze hotel (poniedziałek, przyjazd o północy). Ośrodki w Akicie i Matsushimie: zapytać o modlitwę grupową. Hotel Iroha i YMCA Tozanso nie mają tego problemu.",
+      "wplyw_inne": "Największa pojedyncza oszczędność w budżecie: tani nocleg obniża cenę o ok. 1 240 zł na osobę. Trasa się nie zmienia.",
+      "rekomendacja_tekst": "W budżecie trzymać hotele standard (ostrożnie), a równolegle zapytać o Hiyoshi i parafie. Jeśli tania opcja się potwierdzi, cena dla rodziców spada o ok. 1 200 zł.",
+      "plusy": "Wygodnie, realistyczna cena, pokoje dla rodzin i opiekunów.",
+      "minusy": "Ok. 1 800 zł na osobę za 5 nocy.",
+      "tlo": [
+        "Nagasaki to serce japońskiego chrześcijaństwa: męczennicy z 1597 r., ukryci chrześcijanie, którzy przez 250 lat bez księży zachowali wiarę, św. Maksymilian Kolbe, bomba atomowa 9.08.1945. Dlatego to nasza największa baza — pięć nocy w jednym miejscu, bez codziennego pakowania.",
+        "13–16.08 trwa w Japonii Obon — buddyjskie święto pamięci zmarłych, coś jak nasze Zaduszki połączone z wakacjami. Japończycy masowo jeżdżą wtedy do rodzin, więc hotele są pełne i droższe.",
+        "W Nagasaki 15.08 wieczorem odbywa się Shōrō-nagashi: rodziny prowadzą ulicami łodzie z lampionami dla zmarłych, przy ogromnym huku petard. To niezwykłe przeżycie, ale wymaga pilnowania młodzieży.",
+        "Najtańsza opcja to miejski ośrodek Hiyoshi (dom przyrody dla grup szkolnych, 174 miejsca; 1 500 ¥ za noc dla dorosłych, 750 ¥ dla uczniów [fakt: cennik ośrodka]) albo gościna w parafiach. Warunki prostsze: sale, materace, wspólne łazienki."
+      ],
+      "wybrana": false,
+      "krotko": "ośrodki (tanio)"
+    },
+    {
+      "id": "noclegi_wschod",
+      "decyzja": "Noclegi na wschodzie (2–5.08)",
+      "opcja_id": "hotele",
+      "opcja": "Hotele w miastach",
+      "zmiany": "nocleg_wschod:=600",
+      "efekt": "",
+      "wplyw": "Ok. 600 zł na osobę za 3 noce; w Akicie w czasie Kantō Matsuri trudno o 90 łóżek.",
+      "termin": "rezerwacje od lutego 2027 (ośrodki); Iroha i Tozanso już teraz",
+      "domyslna": false,
+      "rekomendacja": false,
+      "kontekst": "",
+      "opis": "Noclegi 2/3–4/5.08. Ośrodki publiczne są bardzo tanie, ale mają reguły (godziny, sprzątanie, czasem zakaz działalności religijnej).",
+      "ograniczenia": "Iwaki 2.08 zawsze hotel (poniedziałek, przyjazd o północy). Ośrodki w Akicie i Matsushimie: zapytać o modlitwę grupową. Hotel Iroha i YMCA Tozanso nie mają tego problemu.",
+      "wplyw_inne": "Największa pojedyncza oszczędność w budżecie: tani nocleg obniża cenę o ok. 1 240 zł na osobę. Trasa się nie zmienia.",
+      "rekomendacja_tekst": "W budżecie trzymać hotele standard (ostrożnie), a równolegle zapytać o Hiyoshi i parafie. Jeśli tania opcja się potwierdzi, cena dla rodziców spada o ok. 1 200 zł.",
+      "plusy": "Wygodnie, realistyczna cena, pokoje dla rodzin i opiekunów.",
+      "minusy": "Ok. 1 800 zł na osobę za 5 nocy.",
+      "tlo": [
+        "Nagasaki to serce japońskiego chrześcijaństwa: męczennicy z 1597 r., ukryci chrześcijanie, którzy przez 250 lat bez księży zachowali wiarę, św. Maksymilian Kolbe, bomba atomowa 9.08.1945. Dlatego to nasza największa baza — pięć nocy w jednym miejscu, bez codziennego pakowania.",
+        "13–16.08 trwa w Japonii Obon — buddyjskie święto pamięci zmarłych, coś jak nasze Zaduszki połączone z wakacjami. Japończycy masowo jeżdżą wtedy do rodzin, więc hotele są pełne i droższe.",
+        "W Nagasaki 15.08 wieczorem odbywa się Shōrō-nagashi: rodziny prowadzą ulicami łodzie z lampionami dla zmarłych, przy ogromnym huku petard. To niezwykłe przeżycie, ale wymaga pilnowania młodzieży.",
+        "Najtańsza opcja to miejski ośrodek Hiyoshi (dom przyrody dla grup szkolnych, 174 miejsca; 1 500 ¥ za noc dla dorosłych, 750 ¥ dla uczniów [fakt: cennik ośrodka]) albo gościna w parafiach. Warunki prostsze: sale, materace, wspólne łazienki."
+      ],
+      "wybrana": false,
+      "krotko": "hotele"
+    },
+    {
+      "id": "sen",
+      "decyzja": "Czy dokładamy „lepszy sen” pierwszej nocy",
+      "opcja_id": "standard",
+      "opcja": "Bez zmian: autokar z lotniska jeszcze tego wieczoru (rekomendacja)",
+      "zmiany": "",
+      "efekt": "",
+      "wplyw": "Bez zmiany trasy i kosztu.",
+      "termin": "15.12.2026",
+      "domyslna": true,
+      "rekomendacja": true,
+      "kontekst": "",
+      "opis": "Czy zamiast jechać w nocy autokarem, śpimy pierwszą noc w Tokio, a rano 3.08 jedziemy szybkim pociągiem (shinkansen) na północ.",
+      "ograniczenia": "Termin: 15.12.2026. Wymaga rezerwacji grupowej w kolejach JR.",
+      "wplyw_inne": "Przy tej opcji decyzja „Pierwsza noc” przestaje mieć znaczenie (śpimy w Tokio). Koszt ok. +250 zł na osobę [szacunek].",
+      "rekomendacja_tekst": "Bez tej opcji — zostajemy przy autokarze. Opcja zostaje tylko do porównania.",
+      "plusy": "Prosto, walizki z grupą, taniej.",
+      "minusy": "Pierwsza noc krótka (ok. 5–6 h snu).",
+      "tlo": [
+        "Po locie z Warszawy przez Dohę (ok. 17 h podróży) grupa w planie bazowym jedzie jeszcze ok. 3 h autokarem i śpi ok. 5–6 h.",
+        "Alternatywa: hotel przy lotnisku albo w Tokio, ok. 7 h snu, a rano pociąg Hayabusa do Sendai (ok. 1,5 h), walizki jadą autokarem osobno.",
+        "To wraca do pociągu z 90 osobami i rozdziela ludzi od bagażu — czyli dokładnie to, czego chcieliśmy uniknąć (DECYZJA: autokary zamiast pociągów)."
+      ]
+    },
+    {
+      "id": "sen",
+      "decyzja": "Czy dokładamy „lepszy sen” pierwszej nocy",
+      "opcja_id": "tokio",
+      "opcja": "Noc w Tokio i shinkansen rano 3.08 (wbrew DECYZJI „autokary”)",
+      "zmiany": "sen:=250",
+      "efekt": "sen_tokio",
+      "wplyw": "Noc 2.08 w Tokio zastępuje Iwaki/Mito/Utsunomiya — decyzja o noclegu 2.08 przestaje mieć znaczenie i nie dolicza się. Wraca pociąg, co jest sprzeczne z DECYZJĄ „autokary zamiast pociągów”.",
+      "termin": "15.12.2026",
+      "domyslna": false,
+      "rekomendacja": false,
+      "kontekst": "",
+      "opis": "Czy zamiast jechać w nocy autokarem, śpimy pierwszą noc w Tokio, a rano 3.08 jedziemy szybkim pociągiem (shinkansen) na północ.",
+      "ograniczenia": "Termin: 15.12.2026. Wymaga rezerwacji grupowej w kolejach JR.",
+      "wplyw_inne": "Przy tej opcji decyzja „Pierwsza noc” przestaje mieć znaczenie (śpimy w Tokio). Koszt ok. +250 zł na osobę [szacunek].",
+      "rekomendacja_tekst": "Bez tej opcji — zostajemy przy autokarze. Opcja zostaje tylko do porównania.",
+      "plusy": "Ok. 7 h snu, krótszy dzień 3.08 w autokarze.",
+      "minusy": "Pociąg z 90 osobami, walizki osobno, ok. +250 zł na osobę.",
+      "tlo": [
+        "Po locie z Warszawy przez Dohę (ok. 17 h podróży) grupa w planie bazowym jedzie jeszcze ok. 3 h autokarem i śpi ok. 5–6 h.",
+        "Alternatywa: hotel przy lotnisku albo w Tokio, ok. 7 h snu, a rano pociąg Hayabusa do Sendai (ok. 1,5 h), walizki jadą autokarem osobno.",
+        "To wraca do pociągu z 90 osobami i rozdziela ludzi od bagażu — czyli dokładnie to, czego chcieliśmy uniknąć (DECYZJA: autokary zamiast pociągów)."
+      ]
+    },
+    {
+      "id": "nagasaki",
+      "decyzja": "Noclegi w Nagasaki (5 nocy, 12–17 sierpnia)",
+      "opcja_id": "standard",
+      "opcja": "Hotele w mieście albo w pobliskim Isahaya/Ōmura (ok. 14 400 ¥ za noc)",
+      "zmiany": "",
+      "efekt": "",
+      "wplyw": "Zapas, jeśli Isahaya odmówi (modlitwa, program albo zamknięcie 16.08). Ok. 1 800 zł na osobę za 5 nocy.",
+      "termin": "zapytanie do Isahaya teraz (rezerwacje otwarte)",
+      "domyslna": false,
+      "rekomendacja": false,
+      "kontekst": "",
+      "opis": "Gdzie śpimy przez 5 nocy w Nagasaki (12–17.08). Obon 13–16.08: hotele w mieście pełne i droższe.",
+      "ograniczenia": "Ośrodek Hiyoshi odpada (regulamin zakazuje działalności religijnej, grupy spoza miasta dopiero od 1.06.2027). Centrum Katolickie w Nagasaki nie prowadzi noclegów od 2020 r. Isahaya: przed rezerwacją zapytać o modlitwę grupową, program zajęć i poniedziałek 16.08.",
+      "wplyw_inne": "Największa pojedyncza oszczędność w budżecie: tani nocleg obniża cenę o ok. 1 240 zł na osobę. Trasa się nie zmienia.",
+      "rekomendacja_tekst": "W budżecie trzymać hotele standard (ostrożnie), a równolegle zapytać o Hiyoshi i parafie. Jeśli tania opcja się potwierdzi, cena dla rodziców spada o ok. 1 200 zł.",
+      "plusy": "Wygodnie, realistyczna cena, pokoje dla rodzin i opiekunów.",
+      "minusy": "Ok. 1 800 zł na osobę za 5 nocy.",
+      "tlo": [
+        "Nagasaki to serce japońskiego chrześcijaństwa: męczennicy z 1597 r., ukryci chrześcijanie, którzy przez 250 lat bez księży zachowali wiarę, św. Maksymilian Kolbe, bomba atomowa 9.08.1945. Dlatego to nasza największa baza — pięć nocy w jednym miejscu, bez codziennego pakowania.",
+        "13–16.08 trwa w Japonii Obon — buddyjskie święto pamięci zmarłych, coś jak nasze Zaduszki połączone z wakacjami. Japończycy masowo jeżdżą wtedy do rodzin, więc hotele są pełne i droższe.",
+        "W Nagasaki 15.08 wieczorem odbywa się Shōrō-nagashi: rodziny prowadzą ulicami łodzie z lampionami dla zmarłych, przy ogromnym huku petard. To niezwykłe przeżycie, ale wymaga pilnowania młodzieży.",
+        "Najtańsza opcja to miejski ośrodek Hiyoshi (dom przyrody dla grup szkolnych, 174 miejsca; 1 500 ¥ za noc dla dorosłych, 750 ¥ dla uczniów [fakt: cennik ośrodka]) albo gościna w parafiach. Warunki prostsze: sale, materace, wspólne łazienki."
+      ],
+      "krotko": "hotele"
+    },
+    {
+      "id": "nagasaki",
+      "decyzja": "Noclegi w Nagasaki (5 nocy, 12–17 sierpnia)",
+      "opcja_id": "isahaya",
+      "opcja": "Ośrodek NIYE w Isahaya, 26 km od miasta (2 500 ¥ za noc, niepełnoletni 1 800 ¥ za cały pobyt)",
+      "zmiany": "nocleg_nagasaki:=250",
+      "efekt": "",
+      "wplyw": "Nocleg w Nagasaki spada z ok. 1 800 do ok. 250 zł na osobę za 5 nocy [szacunek, ze średnią dla 29 niepełnoletnich i pościelą]. Codziennie ok. 40 min autokarem w każdą stronę.",
+      "termin": "15.12.2026",
+      "domyslna": true,
+      "rekomendacja": true,
+      "kontekst": "",
+      "opis": "W jakim typie noclegu mieszkamy przez pięć nocy w Nagasaki — i jaką cenę przyjmujemy w budżecie.",
+      "ograniczenia": "Czy w Obonie jest 90 miejsc i czy da się zapewnić osobne sale dla niepełnoletnich. Termin zapytań: 15.12.2026 (trzy zapytania naraz, z bezpłatną anulacją).",
+      "wplyw_inne": "Największa pojedyncza oszczędność w budżecie: tani nocleg obniża cenę o ok. 1 240 zł na osobę. Trasa się nie zmienia.",
+      "rekomendacja_tekst": "W budżecie trzymać hotele standard (ostrożnie), a równolegle zapytać o Hiyoshi i parafie. Jeśli tania opcja się potwierdzi, cena dla rodziców spada o ok. 1 200 zł.",
+      "plusy": "Ok. −1 240 zł na osobę; typowe dla pielgrzymek.",
+      "minusy": "Prostsze warunki; trzeba potwierdzić 90 miejsc w czasie Obonu.",
+      "tlo": [
+        "Nagasaki to serce japońskiego chrześcijaństwa: męczennicy z 1597 r., ukryci chrześcijanie, którzy przez 250 lat bez księży zachowali wiarę, św. Maksymilian Kolbe, bomba atomowa 9.08.1945. Dlatego to nasza największa baza — pięć nocy w jednym miejscu, bez codziennego pakowania.",
+        "13–16.08 trwa w Japonii Obon — buddyjskie święto pamięci zmarłych, coś jak nasze Zaduszki połączone z wakacjami. Japończycy masowo jeżdżą wtedy do rodzin, więc hotele są pełne i droższe.",
+        "W Nagasaki 15.08 wieczorem odbywa się Shōrō-nagashi: rodziny prowadzą ulicami łodzie z lampionami dla zmarłych, przy ogromnym huku petard. To niezwykłe przeżycie, ale wymaga pilnowania młodzieży.",
+        "Najtańsza opcja to miejski ośrodek Hiyoshi (dom przyrody dla grup szkolnych, 174 miejsca; 1 500 ¥ za noc dla dorosłych, 750 ¥ dla uczniów [fakt: cennik ośrodka]) albo gościna w parafiach. Warunki prostsze: sale, materace, wspólne łazienki."
+      ],
+      "krotko": "Isahaya NIYE (tanio)"
+    },
+    {
+      "id": "nagasaki",
+      "decyzja": "Noclegi w Nagasaki (5 nocy, 12–17 sierpnia)",
+      "opcja_id": "drogi",
+      "opcja": "Ostrożnie: hotele w szczycie Obonu (ok. 20 000 ¥ za noc)",
+      "zmiany": "nocleg_nagasaki:=2500",
+      "efekt": "",
+      "wplyw": "W modelu nocleg w Nagasaki = 2500 zł na osobę za cały pobyt. Przedział ceny dla rodziców trzeba wtedy podnieść.",
+      "termin": "zapytanie do Isahaya teraz (rezerwacje otwarte)",
+      "domyslna": false,
+      "rekomendacja": false,
+      "kontekst": "",
+      "opis": "Gdzie śpimy przez 5 nocy w Nagasaki (12–17.08). Obon 13–16.08: hotele w mieście pełne i droższe.",
+      "ograniczenia": "Ośrodek Hiyoshi odpada (regulamin zakazuje działalności religijnej, grupy spoza miasta dopiero od 1.06.2027). Centrum Katolickie w Nagasaki nie prowadzi noclegów od 2020 r. Isahaya: przed rezerwacją zapytać o modlitwę grupową, program zajęć i poniedziałek 16.08.",
+      "wplyw_inne": "Największa pojedyncza oszczędność w budżecie: tani nocleg obniża cenę o ok. 1 240 zł na osobę. Trasa się nie zmienia.",
+      "rekomendacja_tekst": "W budżecie trzymać hotele standard (ostrożnie), a równolegle zapytać o Hiyoshi i parafie. Jeśli tania opcja się potwierdzi, cena dla rodziców spada o ok. 1 200 zł.",
+      "plusy": "Bezpiecznie dla budżetu, gdy tanie miejsca się wyczerpią.",
+      "minusy": "Ok. +700 zł na osobę względem standardu.",
+      "tlo": [
+        "Nagasaki to serce japońskiego chrześcijaństwa: męczennicy z 1597 r., ukryci chrześcijanie, którzy przez 250 lat bez księży zachowali wiarę, św. Maksymilian Kolbe, bomba atomowa 9.08.1945. Dlatego to nasza największa baza — pięć nocy w jednym miejscu, bez codziennego pakowania.",
+        "13–16.08 trwa w Japonii Obon — buddyjskie święto pamięci zmarłych, coś jak nasze Zaduszki połączone z wakacjami. Japończycy masowo jeżdżą wtedy do rodzin, więc hotele są pełne i droższe.",
+        "W Nagasaki 15.08 wieczorem odbywa się Shōrō-nagashi: rodziny prowadzą ulicami łodzie z lampionami dla zmarłych, przy ogromnym huku petard. To niezwykłe przeżycie, ale wymaga pilnowania młodzieży.",
+        "Najtańsza opcja to miejski ośrodek Hiyoshi (dom przyrody dla grup szkolnych, 174 miejsca; 1 500 ¥ za noc dla dorosłych, 750 ¥ dla uczniów [fakt: cennik ośrodka]) albo gościna w parafiach. Warunki prostsze: sale, materace, wspólne łazienki."
+      ],
+      "krotko": "hotele w szczycie"
+    },
+    {
+      "id": "seul_stawka",
+      "decyzja": "Nocleg i wyżywienie w Korei poza pakietem (5/6.08 i 10/11.08)",
+      "opcja_id": "150",
+      "opcja": "150 zł/noc ze śniadaniem i obiadem — stawka Artura",
+      "zmiany": "",
+      "efekt": "",
+      "wplyw": "Seul 5/6.08 i Busan 10/11.08 po 150 zł, w tym śniadanie i obiad. W ścieżce C także dwie dodatkowe noce w Seulu po 150 zł.",
+      "termin": "15.12.2026",
+      "domyslna": true,
+      "rekomendacja": true,
+      "kontekst": "",
+      "opis": "Ile liczymy za noclegi w Korei, które nie są w pakiecie ŚDM: noc 5/6.08 w Seulu i noc 10/11.08 w Busan (w ścieżce C dochodzą noce 3/4 i 4/5.08 w Seulu).",
+      "ograniczenia": "Kryterium: Artur potwierdza 150 zł/os na noc 5/6.08 (szczyt ŚDM) dla całej grupy. Jeśli nie — opcja 290 zł.",
+      "wplyw_inne": "Koszt dwóch nocy (od ok. 200 do 800 zł na osobę) i porównanie pakietów B1+ i A1+.",
+      "rekomendacja_tekst": "150 zł wg Artura; 290 zł jako bufor, gdyby stawka nie objęła tygodnia ŚDM.",
+      "plusy": "Konkretna stawka od Artura; zawiera dwa posiłki.",
+      "minusy": "Trzeba potwierdzić, że obowiązuje w tygodniu ŚDM (5/6.08) i dla ok. 90 osób w jednym miejscu.",
+      "tlo": [
+        "Artur (27.11.2026): 150 zł na osobę za nocleg ze śniadaniem i obiadem w Korei.",
+        "Od 6.08 do 10.08 noclegi zapewnia pakiet B1+."
+      ],
+      "krotko": "150 zł (Artur)"
+    },
+    {
+      "id": "seul_stawka",
+      "decyzja": "Nocleg i wyżywienie w Korei poza pakietem (5/6.08 i 10/11.08)",
+      "opcja_id": "290",
+      "opcja": "Ok. 290 zł/noc, hotel bez wyżywienia (bufor)",
+      "zmiany": "nocleg_seul:*1.9333; nocleg_busan:*0.8; jedzenie_kr:*2.5375; korea_extra:*1.94",
+      "efekt": "",
+      "wplyw": "Seul 290 zł, Busan 120 zł, wyżywienie osobno (ok. 406 zł). W C dodatkowe noce po 290 zł.",
+      "termin": "15.12.2026",
+      "domyslna": false,
+      "rekomendacja": false,
+      "kontekst": "",
+      "opis": "Ile przyjmujemy w budżecie za dwie noce w Seulu, zanim zacznie się zakwaterowanie z pakietu ŚDM.",
+      "ograniczenia": "Termin: 15.12.2026 (blok ok. 90 łóżek z bezpłatną anulacją). Nie dotyczy, jeśli wybierzemy pakiet A1+ (wtedy te noce zapewnia organizator).",
+      "wplyw_inne": "Koszt dwóch nocy (od ok. 200 do 800 zł na osobę) i porównanie pakietów B1+ i A1+.",
+      "rekomendacja_tekst": "W budżecie ok. 290 zł za noc; równolegle zapytać o sale parafialne.",
+      "plusy": "Ostrożne założenie na wypadek, gdyby stawka Artura nie objęła ŚDM.",
+      "minusy": "Droższe o ok. 400 zł na osobę (A/B).",
+      "tlo": [],
+      "krotko": "290 zł hotel"
+    },
+    {
+      "id": "seul_stawka",
+      "decyzja": "Nocleg i wyżywienie w Korei poza pakietem (5/6.08 i 10/11.08)",
+      "opcja_id": "400",
+      "opcja": "Ok. 400 zł/noc — szczyt, mało ofert",
+      "zmiany": "nocleg_seul:*2.6667; nocleg_busan:*0.8; jedzenie_kr:*2.5375; korea_extra:*2.39",
+      "efekt": "",
+      "wplyw": "Wariant pesymistyczny.",
+      "termin": "15.12.2026",
+      "domyslna": false,
+      "rekomendacja": false,
+      "kontekst": "",
+      "opis": "Ile przyjmujemy w budżecie za dwie noce w Seulu, zanim zacznie się zakwaterowanie z pakietu ŚDM.",
+      "ograniczenia": "Termin: 15.12.2026 (blok ok. 90 łóżek z bezpłatną anulacją). Nie dotyczy, jeśli wybierzemy pakiet A1+ (wtedy te noce zapewnia organizator).",
+      "wplyw_inne": "Koszt dwóch nocy (od ok. 200 do 800 zł na osobę) i porównanie pakietów B1+ i A1+.",
+      "rekomendacja_tekst": "W budżecie ok. 290 zł za noc; równolegle zapytać o sale parafialne.",
+      "plusy": "Bufor na najgorszy przypadek.",
+      "minusy": "Najdroższe.",
+      "tlo": [],
+      "krotko": "400 zł szczyt"
+    },
+    {
+      "id": "pakiet",
+      "decyzja": "Pakiet uczestnika ŚDM",
+      "opcja_id": "B1",
+      "opcja": "B1+ i dwie noce własne w Seulu (rekomendacja)",
+      "zmiany": "",
+      "efekt": "",
+      "wplyw": "Plan bazowy. Wymaga zadania Artura (łóżka) i pytania Jakuba do KBO.",
+      "termin": "15.12.2026",
+      "domyslna": true,
+      "rekomendacja": true,
+      "kontekst": "",
+      "opis": "Który pakiet ŚDM kupujemy: B1+ (bez noclegów 4–6.08) czy A1+ (z noclegami od 4.08).",
+      "ograniczenia": "Czy uda się zarezerwować 90 łóżek w Seulu na 4–6.08 i czy B1+ daje wejście 5.08. Termin wstępny: 15.12.2026, ostateczny: 15.05.2027.",
+      "wplyw_inne": "Noclegi i wyżywienie 4–6.08, koszt (A1+ nie musi być droższy, gdy hotele w Seulu są drogie), godzina rozpoczęcia programu 5.08.",
+      "rekomendacja_tekst": "B1+ i dwie noce we własnym zakresie, o ile mamy łóżka i wejście 5.08. W przeciwnym razie A1+.",
+      "plusy": "Tańszy pakiet, swoboda wyboru hotelu blisko stadionu.",
+      "minusy": "Trzeba samemu znaleźć 90 łóżek; niepewne wejście 5.08.",
+      "tlo": [
+        "Pakiet uczestnika ŚDM to rejestracja grupy: identyfikator, plecak pielgrzyma, wyżywienie, bilet komunikacji miejskiej, ubezpieczenie organizatora i — w niektórych pakietach — zakwaterowanie w szkołach i parafiach (niepełnoletni śpią osobno, 1 opiekun na 5 osób tej samej płci).",
+        "B1+ (190 USD) obejmuje dni 6–10.08 z noclegami. Noce 4/5 i 5/6.08 organizujemy sami. A1+ (ok. 340 USD) obejmuje też noclegi od 4.08.",
+        "Pakiety sprzedaje polskie Krajowe Biuro Organizacyjne ŚDM (KBO, biuro@sdmpolska.pl); rejestrację noclegów prowadzi komitet w Seulu (LOC). Wpłata do KBO do 15.05.2027, rejestracja w LOC do 31.05.2027. Po wpłacie zwrotu nie ma.",
+        "Otwarte pytanie do KBO: czy z pakietem B1+ wejdziemy 5.08 do sektora na powitanie Papieża (pakiet zaczyna się 6.08)."
+      ]
+    },
+    {
+      "id": "pakiet",
+      "decyzja": "Pakiet uczestnika ŚDM",
+      "opcja_id": "A1",
+      "opcja": "A1+ — noclegi od 5.08 zapewnia organizator ŚDM",
+      "zmiany": "pakiet:=1275; nocleg_seul:=0; jedzenie_kr:=203; komunikacja:=40",
+      "efekt": "A1",
+      "wplyw": "Zeruje własne noclegi w Seulu i obniża własne wyżywienie oraz komunikację w Korei w modelu. Zmienia logistykę 4–6 sierpnia.",
+      "termin": "15.12.2026 / 15.05.2027",
+      "domyslna": false,
+      "rekomendacja": false,
+      "kontekst": "",
+      "opis": "Który pakiet ŚDM kupujemy: B1+ (bez noclegów 4–6.08) czy A1+ (z noclegami od 4.08).",
+      "ograniczenia": "Czy uda się zarezerwować 90 łóżek w Seulu na 4–6.08 i czy B1+ daje wejście 5.08. Termin wstępny: 15.12.2026, ostateczny: 15.05.2027.",
+      "wplyw_inne": "Noclegi i wyżywienie 4–6.08, koszt (A1+ nie musi być droższy, gdy hotele w Seulu są drogie), godzina rozpoczęcia programu 5.08.",
+      "rekomendacja_tekst": "B1+ i dwie noce we własnym zakresie, o ile mamy łóżka i wejście 5.08. W przeciwnym razie A1+.",
+      "plusy": "Nie szukamy hoteli; pewniejsze wejście 5.08.",
+      "minusy": "Droższy pakiet, nocleg tam, gdzie wskaże organizator.",
+      "tlo": [
+        "Pakiet uczestnika ŚDM to rejestracja grupy: identyfikator, plecak pielgrzyma, wyżywienie, bilet komunikacji miejskiej, ubezpieczenie organizatora i — w niektórych pakietach — zakwaterowanie w szkołach i parafiach (niepełnoletni śpią osobno, 1 opiekun na 5 osób tej samej płci).",
+        "B1+ (190 USD) obejmuje dni 6–10.08 z noclegami. Noce 4/5 i 5/6.08 organizujemy sami. A1+ (ok. 340 USD) obejmuje też noclegi od 4.08.",
+        "Pakiety sprzedaje polskie Krajowe Biuro Organizacyjne ŚDM (KBO, biuro@sdmpolska.pl); rejestrację noclegów prowadzi komitet w Seulu (LOC). Wpłata do KBO do 15.05.2027, rejestracja w LOC do 31.05.2027. Po wpłacie zwrotu nie ma.",
+        "Otwarte pytanie do KBO: czy z pakietem B1+ wejdziemy 5.08 do sektora na powitanie Papieża (pakiet zaczyna się 6.08)."
+      ]
+    },
+    {
+      "id": "fuji",
+      "decyzja": "Fuji dla chętnych (ścieżka B, 4–5.08)",
+      "opcja_id": "nie",
+      "opcja": "Bez wejścia — cała grupa razem",
+      "zmiany": "",
+      "efekt": "",
+      "wplyw": "Nikt nie wchodzi; cała grupa razem nad jeziorem.",
+      "termin": "po odpowiedzi sióstr; schronisko wiosną 2027",
+      "domyslna": false,
+      "rekomendacja": false,
+      "kontekst": "",
+      "opis": "Wejście na Fuji szlakiem Yoshida z noclegiem w schronisku. Tylko w ścieżce B (bez Akity); w ścieżce A nie ma na nie dnia.",
+      "ograniczenia": "Bramka szlaku Yoshida zamknięta 14:00–3:00 dla osób bez rezerwacji w schronisku; opłata 4000 ¥; limit 4000 osób dziennie. Schronisko rezerwować od razu po otwarciu rezerwacji 2027.",
+      "wplyw_inne": "Dopłata tylko dla wchodzących, osobny opiekun, podział grupy na dwa dni.",
+      "rekomendacja_tekst": "Nie proponować — trasa Ksawerego jest sercem tej części pielgrzymki, a ryzyko i logistyka duże. Jeśli jednak tak, to tylko dla pełnoletnich, z wymaganiami jak wyżej.",
+      "plusy": "Grupa razem, bez dopłat i ryzyka.",
+      "minusy": "Brak Fudżi dla chętnych.",
+      "tlo": [
+        "Fudżi (3 776 m) to najwyższa góra i symbol Japonii. Wchodzi się nocą, żeby o świcie być na szczycie. Szlak jest długi, stromy i zimny; na górze bywa poniżej zera, a choroba wysokościowa jest realna.",
+        "Moduł: 17.08 shinkansen z Nagasaki (ok. 6 h), autobus na 5. stację (2 400 m), noc w schronisku, 18.08 wschód słońca na szczycie, zejście i shinkansen do Osaki.",
+        "Wchodzący tracą Yamaguchi, Hiroszimę, Miyajimę i Himeji. Podział grupy jest dopuszczalny tylko dla Fudżi (DECYZJA)."
+      ],
+      "krotko": "nie"
+    },
+    {
+      "id": "fuji",
+      "decyzja": "Fuji dla chętnych (ścieżka B, 4–5.08)",
+      "opcja_id": "tak",
+      "opcja": "Wejście dla chętnych (niepełnoletni za zgodą rodziców i z opiekunem) — tylko w ścieżce B",
+      "zmiany": "",
+      "efekt": "fuji",
+      "wplyw": "4.08 wyjście ze schroniskiem na 7.–8. stacji, 5.08 wschód słońca na szczycie i zejście do ok. 11:00. Koszt liczy się na wchodzącego.",
+      "termin": "po odpowiedzi sióstr; schronisko wiosną 2027",
+      "domyslna": true,
+      "rekomendacja": true,
+      "kontekst": "",
+      "opis": "Wejście na Fuji szlakiem Yoshida z noclegiem w schronisku. Tylko w ścieżce B (bez Akity); w ścieżce A nie ma na nie dnia.",
+      "ograniczenia": "Bramka szlaku Yoshida zamknięta 14:00–3:00 dla osób bez rezerwacji w schronisku; opłata 4000 ¥; limit 4000 osób dziennie. Schronisko rezerwować od razu po otwarciu rezerwacji 2027.",
+      "wplyw_inne": "Dopłata tylko dla wchodzących, osobny opiekun, podział grupy na dwa dni.",
+      "rekomendacja_tekst": "Nie proponować — trasa Ksawerego jest sercem tej części pielgrzymki, a ryzyko i logistyka duże. Jeśli jednak tak, to tylko dla pełnoletnich, z wymaganiami jak wyżej.",
+      "plusy": "Niezapomniany wschód słońca na szczycie.",
+      "minusy": "Ok. 1 500 zł na osobę; tracą 4 punkty programu; osobny opiekun i polisa.",
+      "tlo": [
+        "Fudżi (3 776 m) to najwyższa góra i symbol Japonii. Wchodzi się nocą, żeby o świcie być na szczycie. Szlak jest długi, stromy i zimny; na górze bywa poniżej zera, a choroba wysokościowa jest realna.",
+        "Moduł: 17.08 shinkansen z Nagasaki (ok. 6 h), autobus na 5. stację (2 400 m), noc w schronisku, 18.08 wschód słońca na szczycie, zejście i shinkansen do Osaki.",
+        "Wchodzący tracą Yamaguchi, Hiroszimę, Miyajimę i Himeji. Podział grupy jest dopuszczalny tylko dla Fudżi (DECYZJA)."
+      ],
+      "krotko": "tak, dla chętnych"
+    },
+    {
+      "id": "nie_fuji",
+      "decyzja": "Kto nie wchodzi na Fuji (ścieżka B, 4–5.08)",
+      "opcja_id": "B1",
+      "opcja": "Zostają nad jeziorem; rano 5.08 Msza u sióstr na odpust",
+      "zmiany": "",
+      "efekt": "",
+      "wplyw": "Odpoczynek po trzech dniach jazdy, odpust u sióstr. Najtańsze i najprostsze.",
+      "termin": "po biletach i rezerwacji schroniska (wiosna 2027)",
+      "domyslna": true,
+      "rekomendacja": true,
+      "kontekst": "",
+      "opis": "Co robi reszta grupy, gdy chętni wchodzą na Fuji (tylko ścieżka B).",
+      "ograniczenia": "Kierowca może prowadzić ok. 9 h dziennie: 4.08 przejazd Sendai–Yamanakako to ok. 6 h, więc wycieczka do Tokio tym samym autokarem i kierowcą nie mieści się w limicie.",
+      "wplyw_inne": "",
+      "rekomendacja_tekst": "",
+      "plusy": "",
+      "minusy": "",
+      "tlo": ""
+    },
+    {
+      "id": "nie_fuji",
+      "decyzja": "Kto nie wchodzi na Fuji (ścieżka B, 4–5.08)",
+      "opcja_id": "B2",
+      "opcja": "Nocleg w Tokio, 5.08 Msza w katedrze Sekiguchi",
+      "zmiany": "bus_wschod:+4500",
+      "efekt": "tokio_B2",
+      "wplyw": "Dzień w Tokio, ale odpada Msza u sióstr; potrzebny osobny autokar [zgaduję: ok. +4 500 zł].",
+      "termin": "po biletach i rezerwacji schroniska (wiosna 2027)",
+      "domyslna": false,
+      "rekomendacja": false,
+      "kontekst": "",
+      "opis": "Co robi reszta grupy, gdy chętni wchodzą na Fuji (tylko ścieżka B).",
+      "ograniczenia": "Kierowca może prowadzić ok. 9 h dziennie: 4.08 przejazd Sendai–Yamanakako to ok. 6 h, więc wycieczka do Tokio tym samym autokarem i kierowcą nie mieści się w limicie.",
+      "wplyw_inne": "",
+      "rekomendacja_tekst": "",
+      "plusy": "",
+      "minusy": "",
+      "tlo": ""
+    },
+    {
+      "id": "nie_fuji",
+      "decyzja": "Kto nie wchodzi na Fuji (ścieżka B, 4–5.08)",
+      "opcja_id": "B3",
+      "opcja": "Wycieczka do Tokio z drugim składem kierowców, nocleg nad jeziorem",
+      "zmiany": "bus_wschod:+9000",
+      "efekt": "tokio_B3",
+      "wplyw": "Tokio i Msza u sióstr; koszt drugiego składu i ponad 9 h jazdy łącznie [zgaduję: ok. +9 000 zł].",
+      "termin": "po biletach i rezerwacji schroniska (wiosna 2027)",
+      "domyslna": false,
+      "rekomendacja": false,
+      "kontekst": "",
+      "opis": "Co robi reszta grupy, gdy chętni wchodzą na Fuji (tylko ścieżka B).",
+      "ograniczenia": "Kierowca może prowadzić ok. 9 h dziennie: 4.08 przejazd Sendai–Yamanakako to ok. 6 h, więc wycieczka do Tokio tym samym autokarem i kierowcą nie mieści się w limicie.",
+      "wplyw_inne": "",
+      "rekomendacja_tekst": "",
+      "plusy": "",
+      "minusy": "",
+      "tlo": ""
+    },
+    {
+      "id": "sklad",
+      "decyzja": "Bagaż",
+      "opcja_id": "90",
+      "opcja": "Jedna walizka do 65 cm i 20 kg (rekomendacja)",
+      "zmiany": "",
+      "efekt": "",
+      "wplyw": "Bez dopłat. Walizki mieszczą się w lukach przy ok. 80 osobach z dużą walizką; przy 90 tylko z limitem rozmiaru.",
+      "termin": "15.12.2026",
+      "domyslna": true,
+      "rekomendacja": true,
+      "kontekst": "",
+      "opis": "Jaki bagaż może zabrać każdy uczestnik — i co robimy, jeśli walizki nie zmieszczą się w autokarach.",
+      "ograniczenia": "Regulamin bagażu dla rodziców przed pierwszą ratą. Przewoźnik podaje na piśmie pojemność luków. Termin: 15.12.2026.",
+      "wplyw_inne": "Regulamin dla uczestników i koszt autokarów w Japonii.",
+      "rekomendacja_tekst": "Limit jednej walizki 65 cm / 20 kg. Jeśli się nie utrzyma, tańsza jest ciężarówka na bagaż niż trzeci autokar.",
+      "plusy": "Bez dopłat, walizki zawsze z grupą.",
+      "minusy": "Limit trzeba sprawdzić już na lotnisku w Warszawie.",
+      "tlo": [
+        "Liczba autokarów liczy się sama z liczby osób (pole „Ile osób jedzie” wyżej): w Japonii duży autokar ma 49 miejsc, w Korei ok. 44.",
+        "Luki bagażowe dwóch japońskich autokarów mieszczą ok. 80 dużych walizek. Przy 90 osobach to za mało, jeśli każdy weźmie dużą walizkę.",
+        "Dlatego limit: jedna walizka do 65 cm i 20 kg na osobę + plecak podręczny. Taka walizka zajmuje mniej miejsca niż duża."
+      ]
+    },
+    {
+      "id": "sklad",
+      "decyzja": "Bagaż",
+      "opcja_id": "trzeci",
+      "opcja": "Duże walizki — trzeci autokar w Japonii",
+      "zmiany": "",
+      "efekt": "trzeci",
+      "wplyw": "W Japonii co najmniej 3 duże autokary (koszt autokarów w Japonii ×1,5 względem pary). Korea liczy się osobno z liczby osób.",
+      "termin": "15.12.2026",
+      "domyslna": false,
+      "rekomendacja": false,
+      "kontekst": "",
+      "opis": "Jaki bagaż może zabrać każdy uczestnik — i co robimy, jeśli walizki nie zmieszczą się w autokarach.",
+      "ograniczenia": "Regulamin bagażu dla rodziców przed pierwszą ratą. Przewoźnik podaje na piśmie pojemność luków. Termin: 15.12.2026.",
+      "wplyw_inne": "Regulamin dla uczestników i koszt autokarów w Japonii.",
+      "rekomendacja_tekst": "Limit jednej walizki 65 cm / 20 kg. Jeśli się nie utrzyma, tańsza jest ciężarówka na bagaż niż trzeci autokar.",
+      "plusy": "Luźniej w autokarach.",
+      "minusy": "Najdrożej: koszt autokarów w Japonii ×1,5.",
+      "tlo": [
+        "Liczba autokarów liczy się sama z liczby osób (pole „Ile osób jedzie” wyżej): w Japonii duży autokar ma 49 miejsc, w Korei ok. 44.",
+        "Luki bagażowe dwóch japońskich autokarów mieszczą ok. 80 dużych walizek. Przy 90 osobach to za mało, jeśli każdy weźmie dużą walizkę.",
+        "Dlatego limit: jedna walizka do 65 cm i 20 kg na osobę + plecak podręczny. Taka walizka zajmuje mniej miejsca niż duża."
+      ]
+    },
+    {
+      "id": "sklad",
+      "decyzja": "Bagaż",
+      "opcja_id": "bagazowka",
+      "opcja": "Duże walizki — w Japonii jedzie za nami ciężarówka z bagażem",
+      "zmiany": "bagaz:=30000",
+      "efekt": "bagazowka",
+      "wplyw": "Dodaje ok. 30 000 zł na grupę [zgaduję] zamiast ok. 75 000 zł za trzeci autokar w Japonii.",
+      "termin": "15.12.2026",
+      "domyslna": false,
+      "rekomendacja": false,
+      "kontekst": "",
+      "opis": "Jaki bagaż może zabrać każdy uczestnik — i co robimy, jeśli walizki nie zmieszczą się w autokarach.",
+      "ograniczenia": "Regulamin bagażu dla rodziców przed pierwszą ratą. Przewoźnik podaje na piśmie pojemność luków. Termin: 15.12.2026.",
+      "wplyw_inne": "Regulamin dla uczestników i koszt autokarów w Japonii.",
+      "rekomendacja_tekst": "Limit jednej walizki 65 cm / 20 kg. Jeśli się nie utrzyma, tańsza jest ciężarówka na bagaż niż trzeci autokar.",
+      "plusy": "Ok. 2,5 raza taniej niż trzeci autokar [zgaduję].",
+      "minusy": "Walizki jadą osobno; w każdym hotelu rozładunek i pilnowanie.",
+      "tlo": [
+        "Liczba autokarów liczy się sama z liczby osób (pole „Ile osób jedzie” wyżej): w Japonii duży autokar ma 49 miejsc, w Korei ok. 44.",
+        "Luki bagażowe dwóch japońskich autokarów mieszczą ok. 80 dużych walizek. Przy 90 osobach to za mało, jeśli każdy weźmie dużą walizkę.",
+        "Dlatego limit: jedna walizka do 65 cm i 20 kg na osobę + plecak podręczny. Taka walizka zajmuje mniej miejsca niż duża."
+      ]
+    },
+    {
+      "id": "biuro",
+      "decyzja": "Biuro podróży w Japonii",
+      "opcja_id": "tak",
+      "opcja": "Licencjonowane biuro, marża w cenie ofert (rekomendacja)",
+      "zmiany": "",
+      "efekt": "",
+      "wplyw": "Plan bazowy organizacji rezerwacji w Japonii.",
+      "termin": "15.12.2026",
+      "domyslna": true,
+      "rekomendacja": true,
+      "kontekst": "",
+      "opis": "Czy autokary, hotele i zgłoszenia w kościołach w Japonii załatwiamy przez jedno japońskie biuro podróży, czy sami.",
+      "ograniczenia": "Oferty biur do porównania; termin decyzji 15.12.2026, autokary do 31.12.2026.",
+      "wplyw_inne": "Sposób rezerwacji wszystkiego w Japonii i ewentualna marża w cenie. Trasa się nie zmienia.",
+      "rekomendacja_tekst": "Jedno licencjonowane biuro, z marżą wliczoną w oferty albo wynegocjowaną do zera.",
+      "plusy": "Jedna umowa i jedna odpowiedzialna firma.",
+      "minusy": "Trzeba porównać oferty, żeby nie przepłacić.",
+      "tlo": [
+        "W Japonii autokary wynajmuje się zwykle przez biura; przewoźnicy rzadko obsługują zagraniczne grupy po angielsku. Biuro z japońską licencją bierze odpowiedzialność za trasę, kierowców i hotele.",
+        "Biuro zarabia na marży. Często jest już w cenach ofert, czasem doliczają ją osobno (ok. 8% = ok. 400 zł na osobę).",
+        "Bez biura wszystko po japońsku: zamówienia autokarów, hoteli w Obonie, zgłoszenia Mszy w parafiach — potrzebny tłumacz i dużo pracy."
+      ]
+    },
+    {
+      "id": "biuro",
+      "decyzja": "Biuro podróży w Japonii",
+      "opcja_id": "marza",
+      "opcja": "Licencjonowane biuro z osobną marżą ok. 8%",
+      "zmiany": "biuro:=400",
+      "efekt": "",
+      "wplyw": "W modelu pojawia się pozycja biura = 400 zł na osobę.",
+      "termin": "15.12.2026",
+      "domyslna": false,
+      "rekomendacja": false,
+      "kontekst": "",
+      "opis": "Czy autokary, hotele i zgłoszenia w kościołach w Japonii załatwiamy przez jedno japońskie biuro podróży, czy sami.",
+      "ograniczenia": "Oferty biur do porównania; termin decyzji 15.12.2026, autokary do 31.12.2026.",
+      "wplyw_inne": "Sposób rezerwacji wszystkiego w Japonii i ewentualna marża w cenie. Trasa się nie zmienia.",
+      "rekomendacja_tekst": "Jedno licencjonowane biuro, z marżą wliczoną w oferty albo wynegocjowaną do zera.",
+      "plusy": "Koszt marży jest jawny.",
+      "minusy": "Ok. +400 zł na osobę.",
+      "tlo": [
+        "W Japonii autokary wynajmuje się zwykle przez biura; przewoźnicy rzadko obsługują zagraniczne grupy po angielsku. Biuro z japońską licencją bierze odpowiedzialność za trasę, kierowców i hotele.",
+        "Biuro zarabia na marży. Często jest już w cenach ofert, czasem doliczają ją osobno (ok. 8% = ok. 400 zł na osobę).",
+        "Bez biura wszystko po japońsku: zamówienia autokarów, hoteli w Obonie, zgłoszenia Mszy w parafiach — potrzebny tłumacz i dużo pracy."
+      ]
+    },
+    {
+      "id": "biuro",
+      "decyzja": "Biuro podróży w Japonii",
+      "opcja_id": "nie",
+      "opcja": "Bez biura — rezerwujemy sami",
+      "zmiany": "",
+      "efekt": "bez_biura",
+      "wplyw": "Nie dodaje pozycji w kosztorysie, ale zmienia sposób pracy Artura i reszty ekipy.",
+      "termin": "15.12.2026",
+      "domyslna": false,
+      "rekomendacja": false,
+      "kontekst": "",
+      "opis": "Czy autokary, hotele i zgłoszenia w kościołach w Japonii załatwiamy przez jedno japońskie biuro podróży, czy sami.",
+      "ograniczenia": "Oferty biur do porównania; termin decyzji 15.12.2026, autokary do 31.12.2026.",
+      "wplyw_inne": "Sposób rezerwacji wszystkiego w Japonii i ewentualna marża w cenie. Trasa się nie zmienia.",
+      "rekomendacja_tekst": "Jedno licencjonowane biuro, z marżą wliczoną w oferty albo wynegocjowaną do zera.",
+      "plusy": "Może być taniej.",
+      "minusy": "Dużo pracy po japońsku, większe ryzyko w Obonie.",
+      "tlo": [
+        "W Japonii autokary wynajmuje się zwykle przez biura; przewoźnicy rzadko obsługują zagraniczne grupy po angielsku. Biuro z japońską licencją bierze odpowiedzialność za trasę, kierowców i hotele.",
+        "Biuro zarabia na marży. Często jest już w cenach ofert, czasem doliczają ją osobno (ok. 8% = ok. 400 zł na osobę).",
+        "Bez biura wszystko po japońsku: zamówienia autokarów, hoteli w Obonie, zgłoszenia Mszy w parafiach — potrzebny tłumacz i dużo pracy."
+      ]
+    },
+    {
+      "id": "polisa",
+      "decyzja": "Ubezpieczenie",
+      "opcja_id": "e1",
+      "opcja": "Generali Elastyczny 1 (obecna oferta)",
+      "zmiany": "",
+      "efekt": "",
+      "wplyw": "Stawka bazowa ubezpieczenia w modelu.",
+      "termin": "przed wpłatą",
+      "domyslna": true,
+      "rekomendacja": true,
+      "kontekst": "",
+      "opis": "Jaki zakres ubezpieczenia kupujemy dla całej grupy.",
+      "ograniczenia": "Przed pierwszą wpłatą. Klauzulę terroru trzeba sprawdzić niezależnie od wariantu.",
+      "wplyw_inne": "Cena na osobę (od ok. 171 do 816 zł) i to, kto ponosi koszt biletów po rezygnacji.",
+      "rekomendacja_tekst": "Elastyczny 1 w budżecie, ale domknąć klauzulę terroru. Ubezpieczenie od rezygnacji rozważyć przynajmniej dla osób z biletami imiennymi.",
+      "plusy": "Najtaniej.",
+      "minusy": "Bez terroryzmu i bez rezygnacji.",
+      "tlo": [
+        "Oferta Generali „Elastyczny 1” kosztuje ok. 171 zł na osobę (15 353 zł za grupę, oferta z 18.09.2026).",
+        "Ma dwie luki: nie obejmuje zdarzeń związanych z terroryzmem (ważne przy wielkich zgromadzeniach jak ŚDM) i nie ma ubezpieczenia od rezygnacji.",
+        "Rezygnacja ma znaczenie, bo 21 biletów lotniczych jest imiennych i nie można ich przepisać na kogoś innego — przy rezygnacji przepadają (4 900 zł każdy)."
+      ]
+    },
+    {
+      "id": "polisa",
+      "decyzja": "Ubezpieczenie",
+      "opcja_id": "e2",
+      "opcja": "Generali Elastyczny 2 — szerszy zakres",
+      "zmiany": "ubezpieczenie:=216",
+      "efekt": "",
+      "wplyw": "Podnosi pozycję ubezpieczenia do 216 zł na osobę.",
+      "termin": "przed wpłatą",
+      "domyslna": false,
+      "rekomendacja": false,
+      "kontekst": "",
+      "opis": "Jaki zakres ubezpieczenia kupujemy dla całej grupy.",
+      "ograniczenia": "Przed pierwszą wpłatą. Klauzulę terroru trzeba sprawdzić niezależnie od wariantu.",
+      "wplyw_inne": "Cena na osobę (od ok. 171 do 816 zł) i to, kto ponosi koszt biletów po rezygnacji.",
+      "rekomendacja_tekst": "Elastyczny 1 w budżecie, ale domknąć klauzulę terroru. Ubezpieczenie od rezygnacji rozważyć przynajmniej dla osób z biletami imiennymi.",
+      "plusy": "Więcej ochrony za ok. +45 zł.",
+      "minusy": "Nadal trzeba sprawdzić terroryzm i rezygnację.",
+      "tlo": [
+        "Oferta Generali „Elastyczny 1” kosztuje ok. 171 zł na osobę (15 353 zł za grupę, oferta z 18.09.2026).",
+        "Ma dwie luki: nie obejmuje zdarzeń związanych z terroryzmem (ważne przy wielkich zgromadzeniach jak ŚDM) i nie ma ubezpieczenia od rezygnacji.",
+        "Rezygnacja ma znaczenie, bo 21 biletów lotniczych jest imiennych i nie można ich przepisać na kogoś innego — przy rezygnacji przepadają (4 900 zł każdy)."
+      ]
+    },
+    {
+      "id": "polisa",
+      "decyzja": "Ubezpieczenie",
+      "opcja_id": "e2r",
+      "opcja": "Elastyczny 2 + koszty rezygnacji",
+      "zmiany": "ubezpieczenie:=816",
+      "efekt": "",
+      "wplyw": "Najwyższa pozycja ubezpieczenia w kosztorysie. Nie zwalnia z zadania o klauzuli terroru i ochronie 4–5.08.",
+      "termin": "przed wpłatą",
+      "domyslna": false,
+      "rekomendacja": false,
+      "kontekst": "",
+      "opis": "Jaki zakres ubezpieczenia kupujemy dla całej grupy.",
+      "ograniczenia": "Przed pierwszą wpłatą. Klauzulę terroru trzeba sprawdzić niezależnie od wariantu.",
+      "wplyw_inne": "Cena na osobę (od ok. 171 do 816 zł) i to, kto ponosi koszt biletów po rezygnacji.",
+      "rekomendacja_tekst": "Elastyczny 1 w budżecie, ale domknąć klauzulę terroru. Ubezpieczenie od rezygnacji rozważyć przynajmniej dla osób z biletami imiennymi.",
+      "plusy": "Chroni przed stratą biletów przy rezygnacji.",
+      "minusy": "Ok. +645 zł na osobę [szacunek do potwierdzenia u ubezpieczyciela].",
+      "tlo": [
+        "Oferta Generali „Elastyczny 1” kosztuje ok. 171 zł na osobę (15 353 zł za grupę, oferta z 18.09.2026).",
+        "Ma dwie luki: nie obejmuje zdarzeń związanych z terroryzmem (ważne przy wielkich zgromadzeniach jak ŚDM) i nie ma ubezpieczenia od rezygnacji.",
+        "Rezygnacja ma znaczenie, bo 21 biletów lotniczych jest imiennych i nie można ich przepisać na kogoś innego — przy rezygnacji przepadają (4 900 zł każdy)."
+      ]
+    },
+    {
+      "id": "rezerwa",
+      "decyzja": "Rezerwa na kurs walut i niespodzianki",
+      "opcja_id": "6",
+      "opcja": "6% (jak w kosztorysie Artura, rekomendacja)",
+      "zmiany": "",
+      "efekt": "",
+      "wplyw": "Plan bazowy: rezerwa 6% doliczana na końcu.",
+      "termin": "31.01.2027",
+      "domyslna": true,
+      "rekomendacja": true,
+      "kontekst": "",
+      "opis": "Ile procent doliczamy do ceny jako zapas na zmianę kursu jena i nieprzewidziane wydatki.",
+      "ograniczenia": "Razem z ceną dla rodziców do 31.01.2027.",
+      "wplyw_inne": "Cena dla rodziców i ryzyko późniejszej dopłaty.",
+      "rekomendacja_tekst": "6%, jak w kosztorysie Artura.",
+      "plusy": "Rozsądny zapas.",
+      "minusy": "—",
+      "tlo": [
+        "Większość kosztów w Japonii płacimy w jenach, w Korei w wonach, pakiet ŚDM w dolarach. Jeśli złoty osłabnie o 5%, te koszty rosną o kilkaset złotych na osobę.",
+        "Rezerwa liczy się tylko od kosztów jeszcze nieopłaconych i walutowych — nie od kupionych biletów lotniczych.",
+        "Niewykorzystaną rezerwę można zwrócić albo przeznaczyć na wspólny cel."
+      ]
+    },
+    {
+      "id": "rezerwa",
+      "decyzja": "Rezerwa na kurs walut i niespodzianki",
+      "opcja_id": "3",
+      "opcja": "3% (odważnie)",
+      "zmiany": "rezerwa:=3",
+      "efekt": "",
+      "wplyw": "Rezerwa w modelu = 3%.",
+      "termin": "31.01.2027",
+      "domyslna": false,
+      "rekomendacja": false,
+      "kontekst": "",
+      "opis": "Ile procent doliczamy do ceny jako zapas na zmianę kursu jena i nieprzewidziane wydatki.",
+      "ograniczenia": "Razem z ceną dla rodziców do 31.01.2027.",
+      "wplyw_inne": "Cena dla rodziców i ryzyko późniejszej dopłaty.",
+      "rekomendacja_tekst": "6%, jak w kosztorysie Artura.",
+      "plusy": "Niższa cena.",
+      "minusy": "Ryzyko dopłaty, jeśli złoty osłabnie.",
+      "tlo": [
+        "Większość kosztów w Japonii płacimy w jenach, w Korei w wonach, pakiet ŚDM w dolarach. Jeśli złoty osłabnie o 5%, te koszty rosną o kilkaset złotych na osobę.",
+        "Rezerwa liczy się tylko od kosztów jeszcze nieopłaconych i walutowych — nie od kupionych biletów lotniczych.",
+        "Niewykorzystaną rezerwę można zwrócić albo przeznaczyć na wspólny cel."
+      ]
+    },
+    {
+      "id": "rezerwa",
+      "decyzja": "Rezerwa na kurs walut i niespodzianki",
+      "opcja_id": "10",
+      "opcja": "10% (ostrożnie)",
+      "zmiany": "rezerwa:=10",
+      "efekt": "",
+      "wplyw": "Rezerwa w modelu = 10%.",
+      "termin": "31.01.2027",
+      "domyslna": false,
+      "rekomendacja": false,
+      "kontekst": "",
+      "opis": "Ile procent doliczamy do ceny jako zapas na zmianę kursu jena i nieprzewidziane wydatki.",
+      "ograniczenia": "Razem z ceną dla rodziców do 31.01.2027.",
+      "wplyw_inne": "Cena dla rodziców i ryzyko późniejszej dopłaty.",
+      "rekomendacja_tekst": "6%, jak w kosztorysie Artura.",
+      "plusy": "Duży zapas.",
+      "minusy": "Wyższa cena dla rodziców.",
+      "tlo": [
+        "Większość kosztów w Japonii płacimy w jenach, w Korei w wonach, pakiet ŚDM w dolarach. Jeśli złoty osłabnie o 5%, te koszty rosną o kilkaset złotych na osobę.",
+        "Rezerwa liczy się tylko od kosztów jeszcze nieopłaconych i walutowych — nie od kupionych biletów lotniczych.",
+        "Niewykorzystaną rezerwę można zwrócić albo przeznaczyć na wspólny cel."
+      ]
+    },
+    {
+      "id": "hotele_zachod",
+      "decyzja": "Hotele w Hiroszimie i Osace",
+      "opcja_id": "hostel",
+      "opcja": "Shin-Osaka Youth Hostel w Osace (126 miejsc) i hotel biznesowy w Hiroszimie",
+      "zmiany": "nocleg_osaka:=185; nocleg_hiroszima:=280",
+      "efekt": "",
+      "wplyw": "Osaka ok. 185 zł zamiast 760 zł za 2 noce, Hiroszima ok. 280 zł zamiast 450 zł [szacunek]. Hostel 5 min od stacji Shin-Osaka — dobry dojazd do Kioto i na lotnisko.",
+      "termin": "31.01.2027",
+      "domyslna": true,
+      "rekomendacja": true,
+      "kontekst": "",
+      "opis": "Czy w Hiroszimie (1 noc) i Osace (2 noce) mieszkamy w centrum, czy taniej na obrzeżach.",
+      "ograniczenia": "Blok ok. 45 pokoi; termin zapytań 31.01.2027.",
+      "wplyw_inne": "Ok. −480 zł na osobę [zgaduję]; dojazd 20–30 min dłuższy.",
+      "rekomendacja_tekst": "Zapytać równolegle o obie opcje.",
+      "plusy": "Blisko programu.",
+      "minusy": "Drożej.",
+      "tlo": [
+        "To tańsza opcja, która nie usuwa żadnego punktu programu.",
+        "Po Obonie hotele w centrach są drogie. Na obrzeżach Osaki (Sakai, Higashi-Osaka) i w hotelach biznesowych jest taniej, a autokar i tak dowozi grupę."
+      ],
+      "krotko": "hostel YH (tanio)"
+    },
+    {
+      "id": "hotele_zachod",
+      "decyzja": "Hotele w Hiroszimie i Osace",
+      "opcja_id": "standard",
+      "opcja": "Hotele w centrum",
+      "zmiany": "",
+      "efekt": "",
+      "wplyw": "Bez zmian względem bazy.",
+      "termin": "31.01.2027",
+      "domyslna": false,
+      "rekomendacja": false,
+      "kontekst": "",
+      "opis": "Czy w Hiroszimie (1 noc) i Osace (2 noce) mieszkamy w centrum, czy taniej na obrzeżach.",
+      "ograniczenia": "Dom jezuitów Nagatsuka w Hiroszimie jest zamknięty od 03.2025. Ośrodek Kodomo-mura (650–1 330 ¥) jest ok. 1 h od centrum, a 17.08 to już ok. 435 km jazdy — dlatego hotel biznesowy.",
+      "wplyw_inne": "Ok. −480 zł na osobę [zgaduję]; dojazd 20–30 min dłuższy.",
+      "rekomendacja_tekst": "Zapytać równolegle o obie opcje.",
+      "plusy": "Blisko programu.",
+      "minusy": "Drożej.",
+      "tlo": [
+        "To tańsza opcja, która nie usuwa żadnego punktu programu.",
+        "Po Obonie hotele w centrach są drogie. Na obrzeżach Osaki (Sakai, Higashi-Osaka) i w hotelach biznesowych jest taniej, a autokar i tak dowozi grupę."
+      ],
+      "krotko": "hotel standard"
+    },
+    {
+      "id": "hotele_zachod",
+      "decyzja": "Hotele w Hiroszimie i Osace",
+      "opcja_id": "tanie",
+      "opcja": "Hotele biznesowe i schroniska na obrzeżach",
+      "zmiany": "nocleg_osaka:=450; nocleg_hiroszima:=280",
+      "efekt": "",
+      "wplyw": "Ok. −480 zł/os. [zgaduję].",
+      "termin": "31.01.2027",
+      "domyslna": false,
+      "rekomendacja": false,
+      "kontekst": "",
+      "opis": "Czy w Hiroszimie (1 noc) i Osace (2 noce) mieszkamy w centrum, czy taniej na obrzeżach.",
+      "ograniczenia": "Dom jezuitów Nagatsuka w Hiroszimie jest zamknięty od 03.2025. Ośrodek Kodomo-mura (650–1 330 ¥) jest ok. 1 h od centrum, a 17.08 to już ok. 435 km jazdy — dlatego hotel biznesowy.",
+      "wplyw_inne": "Ok. −480 zł na osobę [zgaduję]; dojazd 20–30 min dłuższy.",
+      "rekomendacja_tekst": "Zapytać równolegle o obie opcje.",
+      "plusy": "Ok. −480 zł na osobę.",
+      "minusy": "Dojazd 20–30 min.",
+      "tlo": [
+        "To tańsza opcja, która nie usuwa żadnego punktu programu.",
+        "Po Obonie hotele w centrach są drogie. Na obrzeżach Osaki (Sakai, Higashi-Osaka) i w hotelach biznesowych jest taniej, a autokar i tak dowozi grupę."
+      ],
+      "krotko": "tani hotel"
+    },
+    {
+      "id": "posilki",
+      "decyzja": "Posiłki w Japonii",
+      "opcja_id": "standard",
+      "opcja": "Stawka Artura: ok. 4 500 ¥ dziennie",
+      "zmiany": "",
+      "efekt": "",
+      "wplyw": "Bez zmian.",
+      "termin": "31.01.2027",
+      "domyslna": true,
+      "rekomendacja": true,
+      "kontekst": "",
+      "opis": "Ile przyjmujemy na jedzenie dziennie w Japonii i jak je organizujemy.",
+      "ograniczenia": "Czy ceny hoteli obejmują śniadania (sprawdzić w ofertach).",
+      "wplyw_inne": "Ok. −350 zł na osobę [szacunek].",
+      "rekomendacja_tekst": "Hotele ze śniadaniem + bento na obiad, gdy to możliwe.",
+      "plusy": "Zapas na restauracje.",
+      "minusy": "Drożej.",
+      "tlo": [
+        "To tańsza opcja, która nie usuwa żadnego punktu programu.",
+        "W Japonii popularne i tanie są bento — gotowe zestawy obiadowe w pudełkach, które można zamówić dzień wcześniej i zjeść w autokarze. To oszczędza też czas w dni z długą jazdą (3.08, 4.08, 18.08).",
+        "Śniadania najprościej mieć w cenie hotelu."
+      ]
+    },
+    {
+      "id": "posilki",
+      "decyzja": "Posiłki w Japonii",
+      "opcja_id": "bento",
+      "opcja": "Śniadanie w hotelu, bento na obiad, kolacja grupowa (ok. 3 300 ¥)",
+      "zmiany": "jedzenie_jp:=1000",
+      "efekt": "",
+      "wplyw": "Ok. −350 zł/os. [szacunek].",
+      "termin": "31.01.2027",
+      "domyslna": false,
+      "rekomendacja": false,
+      "kontekst": "",
+      "opis": "Ile przyjmujemy na jedzenie dziennie w Japonii i jak je organizujemy.",
+      "ograniczenia": "Czy ceny hoteli obejmują śniadania (sprawdzić w ofertach).",
+      "wplyw_inne": "Ok. −350 zł na osobę [szacunek].",
+      "rekomendacja_tekst": "Hotele ze śniadaniem + bento na obiad, gdy to możliwe.",
+      "plusy": "Ok. −350 zł; szybciej w drodze.",
+      "minusy": "Mniej restauracji.",
+      "tlo": [
+        "To tańsza opcja, która nie usuwa żadnego punktu programu.",
+        "W Japonii popularne i tanie są bento — gotowe zestawy obiadowe w pudełkach, które można zamówić dzień wcześniej i zjeść w autokarze. To oszczędza też czas w dni z długą jazdą (3.08, 4.08, 18.08).",
+        "Śniadania najprościej mieć w cenie hotelu."
+      ]
+    },
+    {
+      "id": "kadra_lok",
+      "decyzja": "Przewodnicy w Japonii",
+      "opcja_id": "dwoje",
+      "opcja": "Dwóch przewodników przez całą Japonię — po jednym na autokar (minimum wg Jakuba)",
+      "zmiany": "kadra:=37280",
+      "efekt": "",
+      "wplyw": "Honoraria 2 × 13 dni × ok. 40 000 ¥ plus ich noclegi i wyżywienie ok. 12 000 ¥ dziennie; Korea bez zmian [szacunek].",
+      "termin": "31.01.2027",
+      "domyslna": true,
+      "rekomendacja": true,
+      "kontekst": "",
+      "opis": "Czy przez całą Japonię i Koreę mamy zawodowego pilota-przewodnika, czy w części dni pomagają wolontariusze z Kościoła.",
+      "ograniczenia": "Znalezienie wiarygodnych wolontariuszy mówiących po angielsku.",
+      "wplyw_inne": "Ok. −100 zł na osobę [zgaduję].",
+      "rekomendacja_tekst": "Jeden pilot na całość + lokalni wolontariusze w Nagasaki.",
+      "plusy": "Jedna odpowiedzialna osoba.",
+      "minusy": "Drożej.",
+      "tlo": [
+        "To tańsza opcja, która nie usuwa żadnego punktu programu.",
+        "W Nagasaki działa wiele parafii i wspólnot, które znają miejsca męczenników lepiej niż przewodnik turystyczny."
+      ],
+      "wybrana": false,
+      "krotko": "2 przewodników"
+    },
+    {
+      "id": "kadra_lok",
+      "decyzja": "Przewodnicy w Japonii",
+      "opcja_id": "pelny",
+      "opcja": "Jeden pilot-przewodnik na całość",
+      "zmiany": "kadra:=16480",
+      "efekt": "",
+      "wplyw": "Jeden przewodnik na dwa autokary — w drugim autokarze nikt nie mówi po japońsku.",
+      "termin": "31.01.2027",
+      "domyslna": false,
+      "rekomendacja": false,
+      "kontekst": "",
+      "opis": "Czy przez całą Japonię i Koreę mamy zawodowego pilota-przewodnika, czy w części dni pomagają wolontariusze z Kościoła.",
+      "ograniczenia": "Znalezienie wiarygodnych wolontariuszy mówiących po angielsku.",
+      "wplyw_inne": "Ok. −100 zł na osobę [zgaduję].",
+      "rekomendacja_tekst": "Jeden pilot na całość + lokalni wolontariusze w Nagasaki.",
+      "plusy": "Jedna odpowiedzialna osoba.",
+      "minusy": "Drożej.",
+      "tlo": [
+        "To tańsza opcja, która nie usuwa żadnego punktu programu.",
+        "W Nagasaki działa wiele parafii i wspólnot, które znają miejsca męczenników lepiej niż przewodnik turystyczny."
+      ],
+      "krotko": "1 + pilot"
+    },
+    {
+      "id": "kadra_lok",
+      "decyzja": "Przewodnicy w Japonii",
+      "opcja_id": "wolontariusze",
+      "opcja": "Pilot + wolontariusze z Kościoła w Nagasaki",
+      "zmiany": "kadra:=6300",
+      "efekt": "",
+      "wplyw": "Ok. −100 zł/os. [zgaduję].",
+      "termin": "31.01.2027",
+      "domyslna": false,
+      "rekomendacja": false,
+      "kontekst": "",
+      "opis": "Czy przez całą Japonię i Koreę mamy zawodowego pilota-przewodnika, czy w części dni pomagają wolontariusze z Kościoła.",
+      "ograniczenia": "Znalezienie wiarygodnych wolontariuszy mówiących po angielsku.",
+      "wplyw_inne": "Ok. −100 zł na osobę [zgaduję].",
+      "rekomendacja_tekst": "Jeden pilot na całość + lokalni wolontariusze w Nagasaki.",
+      "plusy": "Ok. −100 zł; bliżej lokalnego Kościoła.",
+      "minusy": "Zależy od ludzi.",
+      "tlo": [
+        "To tańsza opcja, która nie usuwa żadnego punktu programu.",
+        "W Nagasaki działa wiele parafii i wspólnot, które znają miejsca męczenników lepiej niż przewodnik turystyczny."
+      ],
+      "krotko": "wolontariusze"
+    },
+    {
+      "id": "esim",
+      "decyzja": "Internet w telefonie (eSIM)",
+      "opcja_id": "standard",
+      "opcja": "eSIM ok. 120 zł na osobę (kosztorys Artura)",
+      "zmiany": "",
+      "efekt": "",
+      "wplyw": "Bez zmian.",
+      "termin": "31.03.2027",
+      "domyslna": true,
+      "rekomendacja": true,
+      "kontekst": "",
+      "opis": "Jaki pakiet internetu w telefonie kupujemy uczestnikom.",
+      "ograniczenia": "Zasięg i limit danych.",
+      "wplyw_inne": "Ok. −70 zł na osobę [zgaduję].",
+      "rekomendacja_tekst": "Jeden pakiet regionalny.",
+      "plusy": "Sprawdzony.",
+      "minusy": "Drożej.",
+      "tlo": [
+        "To tańsza opcja, która nie usuwa żadnego punktu programu.",
+        "eSIM to karta SIM w formie aplikacji. Są pakiety obejmujące jednocześnie Japonię i Koreę."
+      ]
+    },
+    {
+      "id": "esim",
+      "decyzja": "Internet w telefonie (eSIM)",
+      "opcja_id": "tani",
+      "opcja": "Jeden pakiet Japonia + Korea, ok. 50 zł",
+      "zmiany": "eta_esim:=79",
+      "efekt": "",
+      "wplyw": "Ok. −70 zł/os. [zgaduję].",
+      "termin": "31.03.2027",
+      "domyslna": false,
+      "rekomendacja": false,
+      "kontekst": "",
+      "opis": "Jaki pakiet internetu w telefonie kupujemy uczestnikom.",
+      "ograniczenia": "Zasięg i limit danych.",
+      "wplyw_inne": "Ok. −70 zł na osobę [zgaduję].",
+      "rekomendacja_tekst": "Jeden pakiet regionalny.",
+      "plusy": "Taniej.",
+      "minusy": "Sprawdzić limit danych.",
+      "tlo": [
+        "To tańsza opcja, która nie usuwa żadnego punktu programu.",
+        "eSIM to karta SIM w formie aplikacji. Są pakiety obejmujące jednocześnie Japonię i Koreę."
+      ]
+    },
+    {
+      "id": "przewoznik",
+      "decyzja": "Firma autokarowa na zachodzie Japonii",
+      "opcja_id": "jeden",
+      "opcja": "Jedna firma na całość",
+      "zmiany": "",
+      "efekt": "",
+      "wplyw": "Bez zmian.",
+      "termin": "31.12.2026",
+      "domyslna": true,
+      "rekomendacja": true,
+      "kontekst": "",
+      "opis": "Czy przez całe 12–20.08 jeździmy z jedną firmą autokarową, czy zmieniamy firmę w Hiroszimie.",
+      "ograniczenia": "Biuro wycenia osobno puste przejazdy.",
+      "wplyw_inne": "Ok. −120 zł na osobę [zgaduję]; przeładunek walizek w Hiroszimie.",
+      "rekomendacja_tekst": "Poprosić biuro o obie wyceny.",
+      "plusy": "Prosto.",
+      "minusy": "Płacimy za pusty powrót.",
+      "tlo": [
+        "To tańsza opcja, która nie usuwa żadnego punktu programu.",
+        "Firma z Kiusiu (Nagasaki) po dowiezieniu nas do Osaki musi wrócić pustymi autokarami ok. 600 km — i za to płacimy. Firma z okolic Osaki przejęłaby nas w Hiroszimie."
+      ]
+    },
+    {
+      "id": "przewoznik",
+      "decyzja": "Firma autokarowa na zachodzie Japonii",
+      "opcja_id": "zmiana",
+      "opcja": "Zmiana firmy w Hiroszimie",
+      "zmiany": "bus_zachod:*0.9",
+      "efekt": "",
+      "wplyw": "Ok. −120 zł/os. [zgaduję].",
+      "termin": "31.12.2026",
+      "domyslna": false,
+      "rekomendacja": false,
+      "kontekst": "",
+      "opis": "Czy przez całe 12–20.08 jeździmy z jedną firmą autokarową, czy zmieniamy firmę w Hiroszimie.",
+      "ograniczenia": "Biuro wycenia osobno puste przejazdy.",
+      "wplyw_inne": "Ok. −120 zł na osobę [zgaduję]; przeładunek walizek w Hiroszimie.",
+      "rekomendacja_tekst": "Poprosić biuro o obie wyceny.",
+      "plusy": "Taniej.",
+      "minusy": "Przeładunek walizek.",
+      "tlo": [
+        "To tańsza opcja, która nie usuwa żadnego punktu programu.",
+        "Firma z Kiusiu (Nagasaki) po dowiezieniu nas do Osaki musi wrócić pustymi autokarami ok. 600 km — i za to płacimy. Firma z okolic Osaki przejęłaby nas w Hiroszimie."
+      ]
+    },
+    {
+      "id": "nagasaki_miasto",
+      "decyzja": "Nagasaki 14–15 sierpnia: autokar czy tramwaj",
+      "opcja_id": "autokar",
+      "opcja": "Autokary także w dni miejskie",
+      "zmiany": "",
+      "efekt": "",
+      "wplyw": "Bez zmian, zgodne z DECYZJĄ „autokary zamiast pociągów”.",
+      "termin": "31.12.2026",
+      "domyslna": true,
+      "rekomendacja": true,
+      "kontekst": "",
+      "opis": "Czy w dwa dni programu w samym Nagasaki jeździmy tramwajem miejskim zamiast autokarem.",
+      "ograniczenia": "Interpretacja DECYZJI o autokarach.",
+      "wplyw_inne": "Ok. −240 zł na osobę [szacunek].",
+      "rekomendacja_tekst": "Do decyzji Jakuba.",
+      "plusy": "Zgodne z DECYZJĄ.",
+      "minusy": "Drożej.",
+      "tlo": [
+        "To tańsza opcja, która nie usuwa żadnego punktu programu.",
+        "Hongochi, Nishizaka i Urakami leżą w zasięgu sieci tramwajowej Nagasaki.",
+        "Dotyka DECYZJI „autokary zamiast pociągów” — ma sens tylko, jeśli ta DECYZJA dotyczyła przejazdów między miastami."
+      ]
+    },
+    {
+      "id": "nagasaki_miasto",
+      "decyzja": "Nagasaki 14–15 sierpnia: autokar czy tramwaj",
+      "opcja_id": "tramwaj",
+      "opcja": "Tramwaj 14–15.08",
+      "zmiany": "bus_zachod:-24500; komunikacja:+30",
+      "efekt": "",
+      "wplyw": "Ok. −240 zł/os. [szacunek: 110 250 zł / 9 dni].",
+      "termin": "31.12.2026",
+      "domyslna": false,
+      "rekomendacja": false,
+      "kontekst": "",
+      "opis": "Czy w dwa dni programu w samym Nagasaki jeździmy tramwajem miejskim zamiast autokarem.",
+      "ograniczenia": "Interpretacja DECYZJI o autokarach.",
+      "wplyw_inne": "Ok. −240 zł na osobę [szacunek].",
+      "rekomendacja_tekst": "Do decyzji Jakuba.",
+      "plusy": "Ok. −240 zł.",
+      "minusy": "Dotyka DECYZJI.",
+      "tlo": [
+        "To tańsza opcja, która nie usuwa żadnego punktu programu.",
+        "Hongochi, Nishizaka i Urakami leżą w zasięgu sieci tramwajowej Nagasaki.",
+        "Dotyka DECYZJI „autokary zamiast pociągów” — ma sens tylko, jeśli ta DECYZJA dotyczyła przejazdów między miastami."
+      ]
+    }
+  ]
+}
