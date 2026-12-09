@@ -50,7 +50,8 @@
   <div class="pg-bar">
     <a class="pg-bar-brand" href="#top" aria-label="Na górę strony"><img src="img/tarcza-192.png" alt="" width="34" height="34"><span>ŚDM 2027</span></a>
     <div class="pg-bar-right">
-      <a class="pg-bar-portal" href="portal.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0"/></svg>Mój portal</a>
+      <a class="pg-bar-portal" href="portal.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0"/></svg>Mój portal<span class="pg-bar-dot" id="pg-portal-dot" hidden></span></a>
+      <script>try{var b=+localStorage.getItem("sdm2027-portal-b"),t=localStorage.getItem("sdm2027-portal-t");if(t&&b>0){var d=document.getElementById("pg-portal-dot");d.textContent=b;d.hidden=false;d.setAttribute("aria-label","brakuje "+b)}}catch(e){}</script>
       <button type="button" class="pg-bar-burger" id="pg-burger" aria-expanded="false" aria-controls="pg-menu"><span class="pg-burger-ico" aria-hidden="true"><i></i><i></i><i></i></span><span class="pg-burger-txt">Menu</span></button>
     </div>
     <nav class="pg-menu" id="pg-menu" aria-label="Sekcje" hidden>
