@@ -105,3 +105,9 @@ Zakładka **Parafie**: nazwa, warianty pisowni, status. W portalu uczestnik wybi
 ## Sortowanie: tylko całe wiersze
 
 Nie sortuj zaznaczonego kawałka kolumn (Dane → Sortuj zakres), bo kody portalu i paszporty zostaną przy cudzych nazwiskach. Sortuj z menu „Sortuj bezpiecznie: po nazwisku / po id” albo przez widok filtra (Dane → Widoki filtra), który niczego nie przestawia innym.
+
+## Karta wyjazdowa i lista jadących
+
+- **Karta:** w „Mojej pielgrzymce” na górze jest podgląd karty (zdjęcie, paszport, telefon, kontakt alarmowy, zdrowie, parafia, grupa) z brakami na czerwono. PDF ma zdjęcie, te dane, kontakty kadry i numery assistance z polis oraz na drugiej stronie kopię paszportu (jeśli skan jest zdjęciem; skan w PDF nie wkleja się do karty).
+- **Jadący (tylko rola „organizator”):** zakładka w portalu z podsumowaniem i tabelą: braki, paszport do wymiany, wpłaty, polisa, czy link poszedł i czy ktoś się logował, kontakt. Filtry i wyszukiwarka. Nic tu nikogo nie blokuje.
+- **Dane wrażliwe w tej tabeli** (paszport, data urodzenia, zdrowie, kontakt alarmowy, rodzic, pliki) widzą tylko id z CONFIG.SENSITIVE_IDS: P-095 Jakub, P-096 ks. Wojtek, P-099 Robert, P-102 Artur. Zmiana tej listy to zmiana w skrypcie i nowe wdrożenie, celowo.

@@ -23,6 +23,8 @@ const CONFIG = {
   SHEET_DOKUMENTY: "Dokumenty",
   SHEET_PARAFIE: "Parafie",          // lista do wyboru w portalu; nowe wpisy dopisują się same ze statusem „nowa”
   ROLES: ["organizator", "katechista", "ksiądz", "kleryk", "siostra zakonna", "opiekun grupy", "lekarz", "pielęgniarka / pielęgniarz", "ratownik medyczny", "tłumacz", "kantor / schola"],
+  // Pełny wgląd w dane wrażliwe (paszport, zdrowie, data urodzenia, kontakt alarmowy, pliki) mają tylko te id:
+  SENSITIVE_IDS: ["P-095", "P-096", "P-099", "P-102"], // Jakub Ślusarczyk, ks. Wojciech Prostko, Robert Sakiewicz, Artur Jastrzębski
   ORG_URL: "https://flavaflave.github.io/sdm2027/org-j14atsfq5n.html", // pokazywany w portalu tylko osobom z rolą „organizator”      // polisy, bilety itp.: widoczne po zalogowaniu
   SHEET_PODSUM: "Podsumowanie",
   FOLDER_NAME: "ŚDM 2027 · portal · pliki (PRYWATNE)",
@@ -527,6 +529,8 @@ function doPost(e) {
       case "consentPdf": return json_(apiConsentPdf_(q));
       case "karta": return json_(apiKarta_(q));
       case "dok": return json_(apiDok_(q));
+      case "foto": return json_(apiFoto_(q));
+      case "orgList": return json_(apiOrgList_(q));
       default: return json_({ ok: false, error: "nieznane polecenie" });
     }
   } catch (err) {
@@ -732,26 +736,66 @@ function apiRegister_(q) {
 
 /* ───────────── karta wyjazdowa PDF ───────────── */
 
+function fileIdOf_(url) { const m = String(url || "").match(/\/d\/([-\w]+)|[?&]id=([-\w]+)/); return m ? (m[1] || m[2]) : ""; }
+
 function kartaPdf_(r, col, row) {
   const rec = record_(r, col);
   const pid = asText_(get_(r, col, TECH.id)) || ("wiersz-" + row);
-  const doc = DocumentApp.create(`Karta wyjazdowa ${pid} ${rec.imie} ${rec.nazwisko}`);
-  const body = doc.getBody();
-  body.appendParagraph("Karta wyjazdowa · Pielgrzymka ŚDM 2027 · Japonia i Korea").setHeading(DocumentApp.ParagraphHeading.HEADING1);
-  body.appendParagraph(`${[rec.imie, rec.drugie_imie, rec.nazwisko].filter(Boolean).join(" ")} (${pid})`).setHeading(DocumentApp.ParagraphHeading.HEADING2);
-  const photoUrl = String(get_(r, col, "zdjęcie (plik)") || "");
-  const m = photoUrl.match(/\/d\/([-\w]+)/);
-  if (m) { try { const img = body.appendImage(DriveApp.getFileById(m[1]).getBlob()); const w = 140; img.setHeight(Math.round(img.getHeight() * w / img.getWidth())).setWidth(w); } catch (_) {} }
   const minor = minorOf_(rec);
-  const rowsT = FIELDS.filter((f) => f.type !== "file" && f.group !== "zgody" && (f.req !== "minor" || minor === true) && f.key !== "status").map((f) => [f.label.replace(/ \(.*\)$/, ""), String(rec[f.key] || "")]);
+  const full = [rec.imie, rec.drugie_imie, rec.nazwisko].filter(Boolean).join(" ");
+  const doc = DocumentApp.create(`Karta wyjazdowa ${pid} ${full}`);
+  const body = doc.getBody();
+  body.setMarginTop(36).setMarginBottom(36).setMarginLeft(42).setMarginRight(42);
+  body.appendParagraph("KARTA WYJAZDOWA · PIELGRZYMKA ŚDM 2027 · JAPONIA I KOREA · 1–21.08.2027").setFontSize(9).setBold(true).setForegroundColor("#a3303a");
+  body.appendParagraph(full || "(brak imienia)").setHeading(DocumentApp.ParagraphHeading.HEADING1);
+  // zdjęcie + najważniejsze dane obok siebie
+  const t = body.appendTable([["", ""]]);
+  t.setBorderWidth(0);
+  const left = t.getCell(0, 0), right = t.getCell(0, 1);
+  left.setWidth(150);
+  const ph = fileIdOf_(get_(r, col, "zdjęcie (plik)"));
+  if (ph) { try { const img = left.appendImage(DriveApp.getFileById(ph).getBlob()); const w = 135; img.setHeight(Math.round(img.getHeight() * w / img.getWidth())).setWidth(w); } catch (_) { left.appendParagraph("(zdjęcie niedostępne)"); } }
+  else left.appendParagraph("(brak zdjęcia)");
   const g = asText_(get_(r, col, TECH.grupa)), og = asText_(get_(r, col, TECH.opiekunGrupy));
-  if (g || og) rowsT.push(["Grupa i opiekun", [g, og].filter(Boolean).join(", ")]);
-  rowsT.push(["Niepełnoletni w dniu wylotu", ({ true: "TAK", false: "NIE" })[minor] || "?"]);
-  body.appendTable(rowsT);
-  body.appendParagraph("W razie wypadku pokaż tę kartę opiekunowi grupy. Numery alarmowe w Japonii: 110 policja, 119 pogotowie i straż. W Korei: 112 policja, 119 pogotowie i straż.");
+  const pn = passportNote_(rec);
+  const kv = [
+    ["Id", pid],
+    ["Data urodzenia", rec.data_ur || "—"],
+    ["Paszport", `${rec.paszport_nr || "—"}, ważny do ${rec.paszport_do || "—"}${pn ? " (DO WYMIANY)" : ""}`],
+    ["Telefon", rec.telefon || "—"],
+    ["Kontakt alarmowy w Polsce", rec.kontakt_alarmowy || "—"],
+    ["Zdrowie, alergie, dieta, leki", rec.dieta || "—"],
+    ["Parafia / wspólnota", [rec.wspolnota, rec.wspolnota_nr].filter(Boolean).join(", ") || "—"],
+    ["Grupa / opiekun", [g, og].filter(Boolean).join(", ") || "przydział później"],
+  ];
+  if (minor === true) kv.push(["Rodzic / opiekun prawny", [rec.opiekun_imie, rec.opiekun_nazwisko, rec.opiekun_telefon].filter(Boolean).join(" ") || "—"]);
+  const kt = right.appendTable(kv);
+  kt.setBorderColor("#d8cfbf");
+  for (let i = 0; i < kt.getNumRows(); i++) { kt.getCell(i, 0).setWidth(130).editAsText().setBold(true).setFontSize(9); kt.getCell(i, 1).editAsText().setFontSize(10); }
+  // kontakty
+  body.appendParagraph("Kontakty w drodze").setHeading(DocumentApp.ParagraphHeading.HEADING3);
+  const p0 = findByToken_(String(get_(r, col, TECH.token) || ""));
+  const priv = p0 ? privateFor_(p0) : { kontakty: [], dokumenty: [] };
+  const lines = (priv.kontakty || []).map((k) => `${k.kto}${k.rola ? " (" + k.rola + ")" : ""}: ${[k.tel, k.email].filter(Boolean).join(", ")}`);
+  (priv.dokumenty || []).filter((d) => d.tel).forEach((d) => lines.push(`${d.nazwa}${d.numer ? " nr " + d.numer : ""}: ${d.tel}`));
+  if (!lines.length) lines.push("Telefony kadry pojawią się tu przed wyjazdem (portal: Moja pielgrzymka → Kontakty).");
+  lines.forEach((l) => body.appendListItem(l).setFontSize(10));
+  body.appendParagraph("Numery alarmowe. Japonia: 110 policja, 119 pogotowie i straż. Korea: 112 policja, 119 pogotowie i straż.").setFontSize(10).setBold(true);
+  // skan paszportu na drugiej stronie
+  const sc = fileIdOf_(get_(r, col, "skan paszportu (plik)"));
+  if (sc) {
+    try {
+      const f = DriveApp.getFileById(sc);
+      if (/^image\//.test(f.getMimeType())) {
+        body.appendPageBreak();
+        body.appendParagraph("Kopia paszportu (strona ze zdjęciem)").setHeading(DocumentApp.ParagraphHeading.HEADING3);
+        const im = body.appendImage(f.getBlob()); const w = 480; im.setHeight(Math.round(im.getHeight() * w / im.getWidth())).setWidth(w);
+      } else body.appendParagraph("Skan paszportu jest w PDF, pobierzesz go w portalu.").setFontSize(9);
+    } catch (_) {}
+  }
   doc.saveAndClose();
   const file = DriveApp.getFileById(doc.getId());
-  const pdf = file.getAs("application/pdf").setName(`Karta wyjazdowa ${pid} ${rec.imie} ${rec.nazwisko}.pdf`);
+  const pdf = file.getAs("application/pdf").setName(`Karta wyjazdowa ${pid} ${full}.pdf`);
   file.setTrashed(true);
   return pdf;
 }
@@ -1042,3 +1086,73 @@ function menuSortName() { sortAll_("nazwisko"); SpreadsheetApp.getUi().alert("Po
 function menuSortId() { sortAll_(TECH.id); SpreadsheetApp.getUi().alert("Posortowane po id (całe wiersze)."); }
 
 /* Ostrzeżenie przy sortowaniu kawałka: zostawiamy w arkuszu notatkę w nagłówku id. */
+
+
+function apiFoto_(q) {
+  const p = findByToken_(q.t);
+  if (!p) return { ok: false, error: "nieznany link" };
+  const id = fileIdOf_(get_(p.r, p.col, "zdjęcie (plik)"));
+  if (!id) return { ok: true, data: "" };
+  const b = DriveApp.getFileById(id).getBlob();
+  return { ok: true, mime: b.getContentType(), data: Utilities.base64Encode(b.getBytes()) };
+}
+
+/* ───────────── lista jadących dla organizatorów ─────────────
+ * Tylko dla osób z rolą „organizator”. Dane wrażliwe (paszport, data urodzenia,
+ * zdrowie, kontakt alarmowy, dane rodzica) tylko dla CONFIG.SENSITIVE_IDS.
+ * Nic tu nie blokuje uczestników: to podgląd, czego brakuje.
+ */
+function apiOrgList_(q) {
+  const p = findByToken_(q.t);
+  if (!p) return { ok: false, error: "nieznany link" };
+  const me = asText_(get_(p.r, p.col, TECH.id));
+  if (!/organizator/.test(String(get_(p.r, p.col, TECH.rola)))) return { ok: false, error: "tylko dla organizatorów" };
+  const full = CONFIG.SENSITIVE_IDS.includes(me);
+  const d = rows_();
+  const ss = SpreadsheetApp.getActive();
+  // wpłaty per id
+  const paid = {};
+  const ws = ss.getSheetByName(CONFIG.SHEET_WPLATY);
+  if (ws && ws.getLastRow() > 1) ws.getRange(2, 1, ws.getLastRow() - 1, 4).getValues().forEach((r) => {
+    const id = String(r[2]).trim().toUpperCase(); const kw = Number(String(r[3]).replace(/\s/g, "").replace(",", "."));
+    if (/^P-\d+$/.test(id) && isFinite(kw)) paid[id] = (paid[id] || 0) + kw;
+  });
+  let cena = null;
+  const ps = ss.getSheetByName(CONFIG.SHEET_PODSUM);
+  if (ps) { const v = ps.getRange(1, 1, Math.min(ps.getLastRow(), 60), 2).getValues().find((r) => /^cena na osobę/i.test(String(r[0]))); if (v) { const n = Number(String(v[1]).replace(/[\s,]/g, "")); if (n > 0) cena = n; } }
+  // polisy: grupowa + imienne
+  const docs = (() => { const ds = ss.getSheetByName(CONFIG.SHEET_DOKUMENTY); if (!ds || ds.getLastRow() < 2) return []; return ds.getRange(2, 1, ds.getLastRow() - 1, DOC_COLS.length).getValues().filter((r) => /^tak/i.test(String(r[9])) && /polis/i.test(String(r[1]))); })();
+  const groupPolicy = docs.some((r) => String(r[0]).trim().toUpperCase() === "WSZYSCY");
+  const personalPolicy = new Set(docs.map((r) => String(r[0]).trim().toUpperCase()).filter((x) => /^P-\d+$/.test(x)));
+  const list = d.values.map((r) => {
+    const rec = record_(r, d.col);
+    const id = asText_(get_(r, d.col, TECH.id));
+    const minor = minorOf_(rec);
+    const b = braki_(rec);
+    const pn = passportNote_(rec);
+    const sent = get_(r, d.col, TECH.sent), last = get_(r, d.col, TECH.last);
+    const fmt = (v) => (isDate_(v) ? Utilities.formatDate(v, "Europe/Warsaw", "yyyy-MM-dd") : asText_(v));
+    const o = {
+      id, imie: rec.imie, nazwisko: rec.nazwisko, parafia: rec.wspolnota, nr: rec.wspolnota_nr,
+      telefon: rec.telefon, email: rec.email, rola: asText_(get_(r, d.col, TECH.rola)),
+      naLiscie: !/^nie/i.test(String(get_(r, d.col, TECH.naLiscie)).trim()),
+      naLiscieOpis: asText_(get_(r, d.col, TECH.naLiscie)),
+      wiek: minor == null ? asText_(get_(r, d.col, TECH.wiek)) || "?" : "", niepelnoletni: minor,
+      braki: b.map((x) => x.replace(/ \(.*\)$/, "")), paszportWymiana: !!pn,
+      zgody: CONFIG && ["rodo", "zgoda_zdrowie", "zgoda_przekazanie"].filter((k) => rec[k] === true).length,
+      linkWyslany: fmt(sent), ostatnieWejscie: fmt(last),
+      wplacono: paid[id.toUpperCase()] || 0, cena,
+      polisa: personalPolicy.has(id.toUpperCase()) ? "imienna" : groupPolicy ? "grupowa" : "",
+      grupa: asText_(get_(r, d.col, TECH.grupa)), opiekunGrupy: asText_(get_(r, d.col, TECH.opiekunGrupy)),
+      kwalifikacje: rec.kwalifikacje || "",
+    };
+    if (full) Object.assign(o, {
+      dataUr: rec.data_ur, paszportNr: rec.paszport_nr, paszportDo: rec.paszport_do,
+      kontaktAlarmowy: rec.kontakt_alarmowy, zdrowie: rec.dieta,
+      rodzic: [rec.opiekun_imie, rec.opiekun_nazwisko, rec.opiekun_telefon, rec.opiekun_email].filter(Boolean).join(", "),
+      pliki: ["zdjęcie (plik)", "skan paszportu (plik)", "zgoda rodzica (plik)"].filter((h) => get_(r, d.col, h)).map((h) => h.replace(" (plik)", "")).join(", "),
+    });
+    return o;
+  });
+  return { ok: true, full, list, kiedy: Utilities.formatDate(new Date(), "Europe/Warsaw", "yyyy-MM-dd HH:mm") };
+}

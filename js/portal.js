@@ -196,6 +196,98 @@ function docsHtml(list) {
     </section>`;
 }
 
+function cardHtml() {
+  const d = STATE.data || {}, g = (STATE.moje || {}).grupa || {};
+  const dash = (v) => v ? escapeHtml(v) : `<span class="pt-miss">brak</span>`;
+  const full = [d.imie, d.drugie_imie, d.nazwisko].filter(Boolean).join(" ");
+  const bad = STATE.paszport && STATE.paszport.level === "blad";
+  const rows = [
+    ["Data urodzenia", dash(d.data_ur)],
+    ["Paszport", `${dash(d.paszport_nr)}<br><span class="${bad ? "pt-red" : ""}">ważny do ${dash(d.paszport_do)}${bad ? " · do wymiany" : ""}</span>`],
+    ["Telefon", dash(d.telefon)],
+    ["Kontakt alarmowy", dash(d.kontakt_alarmowy)],
+    ["Zdrowie, dieta, leki", dash(d.dieta)],
+    ["Parafia", dash([d.wspolnota, d.wspolnota_nr].filter(Boolean).join(", "))],
+    ["Grupa", g.nazwa || g.opiekun ? escapeHtml([g.nazwa, g.opiekun && g.opiekun.kto].filter(Boolean).join(", ")) : `<span class="muted">przydział później</span>`],
+  ];
+  if (STATE.minor) rows.push(["Rodzic", dash([d.opiekun_imie, d.opiekun_nazwisko, d.opiekun_telefon].filter(Boolean).join(" "))]);
+  return `<section class="pt-card pt-karta">
+      <div class="pt-gh"><h2>Moja karta wyjazdowa</h2><span class="pt-badge ${STATE.braki.length ? "" : "ok"}">${STATE.braki.length ? `brakuje ${STATE.braki.length}` : "komplet"}</span></div>
+      <div class="pt-karta-in">
+        <div class="pt-foto" data-foto>${d.f_zdjecie ? `<span class="muted small">wczytuję zdjęcie…</span>` : `<span class="pt-miss">brak zdjęcia</span>`}</div>
+        <div><p class="pt-karta-name">${escapeHtml(full)}</p><p class="muted small">${escapeHtml(STATE.id || "")}</p>
+          <dl class="pt-dl2">${rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>
+          <p class="small">Kopia paszportu: ${d.f_paszport ? "wgrana, jest w PDF" : `<span class="pt-miss">nie wgrana</span>`}</p>
+        </div>
+      </div>
+      <p><button class="pg-btn" type="button" data-karta>Pobierz kartę (PDF z kopią paszportu)</button> ${STATE.braki.length ? `<button type="button" class="pt-linkbtn" data-tab="form">Uzupełnij braki</button>` : ""}</p>
+      <p class="muted small">Wydrukuj ją albo zapisz w telefonie. W drodze pokaż ją opiekunowi grupy, a w razie wypadku lekarzowi.</p>
+    </section>`;
+}
+
+async function loadFoto() {
+  const el = app.querySelector("[data-foto]");
+  if (!el || !STATE.data.f_zdjecie) return;
+  if (STATE._foto) { el.innerHTML = `<img src="${STATE._foto}" alt="Twoje zdjęcie">`; return; }
+  try {
+    const r = await call("foto", { t: STATE.t });
+    if (r.ok && r.data) { STATE._foto = `data:${r.mime};base64,${r.data}`; el.innerHTML = `<img src="${STATE._foto}" alt="Twoje zdjęcie">`; }
+  } catch (_) { el.innerHTML = `<span class="muted small">nie udało się wczytać zdjęcia</span>`; }
+}
+
+/* ── lista jadących (tylko organizatorzy) ── */
+function brShort(list) {
+  const m = list.map(shortB).map((x) => x.replace(/^Rodzic lub opiekun prawny: /, "rodzic: ").replace(/ \(.*$/, "").replace(/^Zdrowie, alergie, dieta, stałe leki.*/, "zdrowie").replace(/^Zdjęcie lub skan strony paszportu.*/, "skan paszportu").replace(/^Zdjęcie twarzy.*/, "zdjęcie").replace(/^Imię i nazwisko.*/, "imię jak w paszporcie"));
+  return m.slice(0, 4).join(", ") + (m.length > 4 ? ` i ${m.length - 4} więcej` : "");
+}
+function orgHtml() {
+  const o = STATE._org;
+  if (!o) return `<section class="pt-card"><p class="muted">Wczytuję listę jadących…</p></section>`;
+  if (!o.ok) return `<section class="pt-card"><p>${escapeHtml(o.error || "Nie udało się wczytać listy.")}</p></section>`;
+  const f = STATE._orgF || { q: "", tryb: "lista" };
+  const L = o.list;
+  const onList = L.filter((x) => x.naLiscie);
+  const cnt = (fn) => onList.filter(fn).length;
+  const zl2 = (n) => (n || 0).toLocaleString("pl-PL", { maximumFractionDigits: 0 });
+  const q = f.q.trim().toLowerCase();
+  const pick = L.filter((x) => (f.tryb === "poza" ? !x.naLiscie : x.naLiscie))
+    .filter((x) => f.tryb !== "braki" || x.braki.length).filter((x) => f.tryb !== "komplet" || !x.braki.length)
+    .filter((x) => f.tryb !== "paszport" || x.paszportWymiana).filter((x) => f.tryb !== "nielogowani" || !x.ostatnieWejscie)
+    .filter((x) => !q || `${x.imie} ${x.nazwisko} ${x.parafia} ${x.id} ${x.rola}`.toLowerCase().includes(q))
+    .sort((a, b) => (a.nazwisko || "").localeCompare(b.nazwisko || "", "pl"));
+  const chip = (v, t) => `<button type="button" class="pt-chip${f.tryb === v ? " on" : ""}" data-of="${v}">${t}</button>`;
+  const row = (x) => `<tr>
+      <td><b>${escapeHtml(x.nazwisko || "")}</b> ${escapeHtml(x.imie || "")}<br><span class="muted small">${escapeHtml(x.id)}${x.rola ? " · " + escapeHtml(x.rola) : ""}</span></td>
+      <td>${escapeHtml(x.parafia || "")}${x.nr ? `<br><span class="muted small">wsp. ${escapeHtml(x.nr)}</span>` : ""}</td>
+      <td>${x.niepelnoletni === true ? `<span class="pt-tag">niepełnoletni</span>` : x.niepelnoletni === false ? "dorosły" : `<span class="muted">wiek ${escapeHtml(x.wiek)}</span>`}</td>
+      <td>${x.braki.length ? `<span class="pt-dot">${x.braki.length}</span> <span class="small" title="${escapeHtml(x.braki.map(shortB).join(", "))}">${escapeHtml(brShort(x.braki))}</span>` : `<span class="pt-dot ok">✓</span>`}${x.paszportWymiana ? `<br><span class="pt-red small">paszport do wymiany</span>` : ""}</td>
+      <td>${zl2(x.wplacono)} zł${x.cena ? `<br><span class="muted small">z ${zl2(x.cena)}</span>` : ""}</td>
+      <td>${x.polisa ? escapeHtml(x.polisa) : `<span class="muted">brak</span>`}</td>
+      <td class="small">${x.linkWyslany ? "link: " + escapeHtml(x.linkWyslany) : `<span class="muted">link nie wysłany</span>`}<br>${x.ostatnieWejscie ? "był: " + escapeHtml(x.ostatnieWejscie) : `<span class="muted">nie logował się</span>`}</td>
+      <td class="small">${x.telefon ? `<a href="tel:${escapeHtml(x.telefon.replace(/\s/g, ""))}">${escapeHtml(x.telefon)}</a>` : ""}${x.email ? `<br>${escapeHtml(x.email)}` : ""}</td>
+      ${o.full ? `<td class="small pt-sens">${[x.dataUr && "ur. " + x.dataUr, x.paszportNr && "pasz. " + x.paszportNr + (x.paszportDo ? " do " + x.paszportDo : ""), x.kontaktAlarmowy && "alarm: " + x.kontaktAlarmowy, x.zdrowie && "zdrowie: " + x.zdrowie, x.rodzic && "rodzic: " + x.rodzic, x.pliki && "pliki: " + x.pliki].filter(Boolean).map(escapeHtml).join("<br>")}</td>` : ""}
+    </tr>`;
+  return `<section class="pt-card">
+      <div class="pt-gh"><h2>Jadący</h2><span class="muted small">stan z ${escapeHtml(o.kiedy)}</span></div>
+      <p class="muted small">Podgląd dla organizatorów. Niczego nie blokuje, pokazuje tylko, czego brakuje. ${o.full ? "Widzisz też dane wrażliwe (kolumna po prawej)." : "Dane wrażliwe (paszport, zdrowie, kontakt alarmowy) widzą tylko Artur, Robert, ks. Wojtek i Jakub."}</p>
+      <div class="pt-sum">
+        <div><b>${onList.length}</b><span>na liście</span></div>
+        <div><b>${cnt((x) => !x.braki.length)}</b><span>komplet</span></div>
+        <div><b>${cnt((x) => x.braki.length)}</b><span>z brakami</span></div>
+        <div><b>${cnt((x) => x.paszportWymiana)}</b><span>paszport do wymiany</span></div>
+        <div><b>${cnt((x) => x.niepelnoletni === true)}</b><span>niepełnoletnich</span></div>
+        <div><b>${cnt((x) => x.ostatnieWejscie)}</b><span>logowało się</span></div>
+        <div><b>${zl2(onList.reduce((a, x) => a + (x.wplacono || 0), 0))}</b><span>zł wpłat</span></div>
+      </div>
+      <div class="pt-filt">
+        <input type="search" placeholder="Szukaj: nazwisko, parafia, id" value="${escapeHtml(f.q)}" data-oq>
+        <div>${chip("lista", "Wszyscy na liście")}${chip("braki", "Z brakami")}${chip("komplet", "Komplet")}${chip("paszport", "Paszport do wymiany")}${chip("nielogowani", "Nie logowali się")}${chip("poza", "Poza listą Artura")}</div>
+      </div>
+      <p class="muted small">Pokazuję ${pick.length}.</p>
+      <div class="pt-tablewrap"><table class="pt-table"><thead><tr><th>Osoba</th><th>Parafia</th><th>Wiek</th><th>Braki</th><th>Wpłaty</th><th>Polisa</th><th>Portal</th><th>Kontakt</th>${o.full ? "<th>Dane wrażliwe</th>" : ""}</tr></thead><tbody>${pick.map(row).join("")}</tbody></table></div>
+    </section>`;
+}
+
 function homeHtml() {
   const m = STATE.moje || { kontakty: [], grupa: {}, wplaty: { lista: [] } };
   const g = m.grupa || {}, w = m.wplaty || { lista: [] };
@@ -205,12 +297,12 @@ function homeHtml() {
   const kontakty = (m.kontakty || []).map((k) => `<li><b>${escapeHtml(k.kto)}</b>${k.rola ? `, ${escapeHtml(k.rola)}` : ""}${k.kiedy ? ` <span class="muted small">(${escapeHtml(k.kiedy)})</span>` : ""}<br>${[tel(k.tel), mail(k.email)].filter(Boolean).join(" · ")}</li>`).join("");
   const op = g.opiekun;
   return `
+    ${cardHtml()}
     <section class="pt-card pt-home">
       <div class="pt-gh"><h2>Moja pielgrzymka</h2><span class="pt-badge ok">${days > 0 ? `za ${days} dni` : "w drodze"}</span></div>
       <p class="muted">1–21 sierpnia 2027 · Japonia i Korea · ŚDM Seul. Plan dnia po dniu jest na <a href="index.html#plan">stronie dla jadących</a>.</p>
       ${m.rola ? `<p class="pt-rola">Twoja rola: <b>${escapeHtml(m.rola)}</b>${m.orgUrl ? ` · <a href="${escapeHtml(m.orgUrl)}">Strona organizatorów ↗</a>` : ""}</p>` : ""}
       <div class="pt-tiles">
-        <div class="pt-tile"><h3>Karta wyjazdowa</h3><p class="muted small">Twoje dane, zdjęcie i numery alarmowe w jednym PDF. Wydrukuj albo trzymaj w telefonie.</p><button class="pg-btn" type="button" data-karta>Pobierz kartę (PDF)</button>${STATE.braki.length ? `<p class="muted small">Karta pokaże puste pola tam, gdzie czegoś brakuje.</p>` : ""}</div>
         <div class="pt-tile"><h3>Moja grupa</h3>${g.nazwa || op ? `<p><b>${escapeHtml(g.nazwa || "")}</b></p>${op ? `<p>Opiekun: <b>${escapeHtml(op.kto)}</b><br>${[tel(op.tel), mail(op.email)].filter(Boolean).join(" · ")}</p>` : ""}${g.pokoj ? `<p class="muted small">${escapeHtml(g.pokoj)}</p>` : ""}` : `<p class="muted">Przydział do grup ogłosimy później. Zobaczysz go tutaj.</p>`}</div>
         <div class="pt-tile"><h3>Moje wpłaty</h3>${w.lista.length || w.cena ? `<p>Wpłacone: <b>${zl(w.wplacono)}</b>${w.cena ? ` z ${zl(w.cena)}` : ""}</p>${w.cena ? `<div class="pt-progress"><div style="width:${Math.min(100, Math.round((w.wplacono / w.cena) * 100))}%"></div></div><p>${w.zostalo > 0 ? `Zostało: <b>${zl(w.zostalo)}</b>` : `<b>Opłacone w całości.</b>`}</p>` : ""}${w.lista.length ? `<ul class="pt-wpl">${w.lista.map((x) => `<li>${escapeHtml(x.data)}: ${zl(x.kwota)}${x.rata ? ` <span class="muted small">(${escapeHtml(x.rata)})</span>` : ""}</li>`).join("")}</ul>` : `<p class="muted small">Nie widzimy jeszcze żadnej wpłaty. Wpłaty księgujemy ręcznie, więc mogą pojawić się z opóźnieniem.</p>`}` : `<p class="muted">Tu zobaczysz swoje wpłaty, gdy zaczniemy je księgować.</p>`}</div>
       </div>
@@ -262,11 +354,13 @@ function render() {
       <h1>Cześć${data.imie ? ", " + escapeHtml(data.imie) : ""}!</h1>
       <nav class="pt-tabs" role="tablist">
         <button type="button" role="tab" data-tab="home" aria-selected="${STATE.tab === "home"}">Moja pielgrzymka</button>
+        ${STATE.moje && STATE.moje.organizator ? `<button type="button" role="tab" data-tab="org" aria-selected="${STATE.tab === "org"}">Jadący</button>` : ""}
         <button type="button" role="tab" data-tab="form" aria-selected="${STATE.tab === "form"}">Formalności${braki.length ? ` <span class="pt-dot" aria-label="brakuje ${braki.length}">${braki.length}</span>` : ` <span class="pt-dot ok">✓</span>`}</button>
       </nav>
     </section>
-    ${STATE.tab === "home" ? homeHtml() : form}`;
+    ${STATE.tab === "home" ? homeHtml() : STATE.tab === "org" ? orgHtml() : form}`;
   outBtn.hidden = false;
+  app.classList.toggle("pt-wide", STATE.tab === "org");
   app.querySelectorAll("[data-tab]").forEach((b) => b.addEventListener("click", () => { STATE.tab = b.dataset.tab; render(); window.scrollTo(0, 0); }));
   const kb = app.querySelector("[data-karta]");
   if (kb) kb.addEventListener("click", async () => {
@@ -281,6 +375,13 @@ function render() {
     catch (e) { alert("Nie udało się: " + e.message); }
     b.disabled = false; b.textContent = old;
   }));
+  if (STATE.tab === "home") loadFoto();
+  if (STATE.tab === "org") {
+    if (!STATE._org) call("orgList", { t: STATE.t }).then((r) => { STATE._org = r; render(); }).catch(() => { STATE._org = { ok: false, error: "Brak połączenia." }; render(); });
+    app.querySelectorAll("[data-of]").forEach((b) => b.addEventListener("click", () => { STATE._orgF = { ...(STATE._orgF || { q: "" }), tryb: b.dataset.of }; render(); }));
+    const oq = app.querySelector("[data-oq]");
+    if (oq) oq.addEventListener("input", () => { STATE._orgF = { ...(STATE._orgF || { tryb: "lista" }), q: oq.value }; clearTimeout(STATE._oqT); STATE._oqT = setTimeout(() => { render(); const n = app.querySelector("[data-oq]"); n.focus(); n.setSelectionRange(n.value.length, n.value.length); }, 250); });
+  }
   if (STATE.tab === "form") bind();
 }
 
