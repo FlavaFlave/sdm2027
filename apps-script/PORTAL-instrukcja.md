@@ -97,3 +97,11 @@ Kolumna „na liście Artura (TAK/NIE)”. NIE oznacza: tej osoby nie ma na bie�
 ## Kwalifikacje zgłoszone przez uczestników
 
 W „Bezpieczeństwie i zdrowiu” uczestnik może zaznaczyć (nieobowiązkowo, kilka naraz) np. lekarz, ratownik medyczny, kurs pierwszej pomocy, język japoński lub koreański. Trafia to do kolumny „kwalifikacje (zgłoszone przez uczestnika)”. To tylko zgłoszenie: rolę, np. „ratownik medyczny”, nadaje organizator przez okienko ról, po sprawdzeniu.
+
+## Parafie do wyboru
+
+Zakładka **Parafie**: nazwa, warianty pisowni, status. W portalu uczestnik wybiera parafię z listy albo wybiera „Nie ma na liście, wpiszę”. Wpis porównuje się z nazwami i wariantami (bez wielkich liter, polskich znaków i odmiany, więc „św. Zygmunta” i „ZYGMUNT” trafią w „Św. Zygmunt (Warszawa)”). Jeśli nic nie pasuje, nazwa dopisuje się do zakładki ze statusem „nowa, do sprawdzenia” i od razu jest do wyboru dla następnych. Gdy to ta sama parafia pod inną nazwą: dopisz ją jako wariant przy właściwej pozycji i usuń jej wiersz. Numer wspólnoty jest osobnym polem z listą (1–15, post-cresima, neofici, nie jestem we wspólnocie).
+
+## Sortowanie: tylko całe wiersze
+
+Nie sortuj zaznaczonego kawałka kolumn (Dane → Sortuj zakres), bo kody portalu i paszporty zostaną przy cudzych nazwiskach. Sortuj z menu „Sortuj bezpiecznie: po nazwisku / po id” albo przez widok filtra (Dane → Widoki filtra), który niczego nie przestawia innym.

@@ -127,6 +127,12 @@ function fieldHtml(f, v, minor) {
     const cur = String(v || "").split(/\s*,\s*/);
     return `<fieldset class="wide pt-multi" data-k="${f.key}" data-multi><legend>${escapeHtml(f.label)}</legend>${(f.options || []).map((o) => `<label class="pt-check"><input type="checkbox" value="${escapeHtml(o)}"${cur.includes(o) ? " checked" : ""}> <span>${escapeHtml(o)}</span></label>`).join("")}</fieldset>`;
   }
+  if (f.type === "pick") {
+    const opts = f.options || [];
+    const other = v && !opts.includes(v);
+    return `<label class="pt-pick"><span>${escapeHtml(f.label)}${star}</span><select id="${id}" data-pick="${f.key}"><option value="">wybierz z listy</option>${opts.map((o) => `<option${o === v ? " selected" : ""}>${escapeHtml(o)}</option>`).join("")}<option value="__inna"${other ? " selected" : ""}>Nie ma na liście, wpiszę</option></select>
+      <input type="text" data-k="${f.key}" value="${escapeHtml(v || "")}" placeholder="np. Św. Zygmunt, Warszawa"${other ? "" : " hidden"}></label>`;
+  }
   if (f.type === "select") return `<label><span>${escapeHtml(f.label)}${star}</span><select id="${id}" data-k="${f.key}"><option value="">wybierz</option>${(f.options || []).map((o) => `<option${o === v ? " selected" : ""}>${escapeHtml(o)}</option>`).join("")}</select></label>`;
   const type = f.type === "date" ? "date" : f.key === "email" ? "email" : f.key === "telefon" ? "tel" : "text";
   const wide = /kontakt/.test(f.key) ? " class=\"wide\"" : "";
@@ -293,6 +299,13 @@ function passNote(d) {
 }
 
 function bind() {
+  app.querySelectorAll("[data-pick]").forEach((sel) => {
+    const inp = sel.parentElement.querySelector("input[data-k]");
+    sel.addEventListener("change", () => {
+      if (sel.value === "__inna") { inp.hidden = false; inp.value = ""; inp.focus(); }
+      else { inp.hidden = true; inp.value = sel.value; }
+    });
+  });
   const pd = app.querySelector('[data-k="paszport_do"]'), pnEl = app.querySelector("[data-passnote]");
   if (pd && STATE.paszport && STATE.paszport.level === "blad") pd.closest("label").classList.add("pt-bad");
   if (pd && pnEl) pd.addEventListener("change", () => {

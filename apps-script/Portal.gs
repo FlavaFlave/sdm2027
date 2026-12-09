@@ -21,6 +21,7 @@ const CONFIG = {
   SHEET_KONTAKTY: "Kontakty",        // kadra, przewodnicy, opiekunowie grup: widoczne tylko po zalogowaniu
   SHEET_WPLATY: "Wpłaty",
   SHEET_DOKUMENTY: "Dokumenty",
+  SHEET_PARAFIE: "Parafie",          // lista do wyboru w portalu; nowe wpisy dopisują się same ze statusem „nowa”
   ROLES: ["organizator", "katechista", "ksiądz", "kleryk", "siostra zakonna", "opiekun grupy", "lekarz", "pielęgniarka / pielęgniarz", "ratownik medyczny", "tłumacz", "kantor / schola"],
   ORG_URL: "https://flavaflave.github.io/sdm2027/org-j14atsfq5n.html", // pokazywany w portalu tylko osobom z rolą „organizator”      // polisy, bilety itp.: widoczne po zalogowaniu
   SHEET_PODSUM: "Podsumowanie",
@@ -42,7 +43,8 @@ const FIELDS = [
   { key: "nazwisko", header: "nazwisko", label: "Nazwisko (jak w paszporcie)", edit: true, req: "all", group: "dane" },
   { key: "email", header: "email", label: "E-mail", edit: true, req: "all", group: "dane" },
   { key: "telefon", header: "telefon", label: "Telefon", edit: true, req: "all", group: "dane" },
-  { key: "wspolnota", header: "wspólnota/miasto", label: "Wspólnota / parafia / miasto", edit: true, req: "all", group: "dane" },
+  { key: "wspolnota", header: "wspólnota/miasto", label: "Parafia", edit: true, req: "all", group: "dane", type: "pick" },
+  { key: "wspolnota_nr", header: "numer wspólnoty", label: "Numer wspólnoty (jeśli jesteś we wspólnocie)", edit: true, req: "", group: "dane", type: "select", options: ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "post-cresima", "neofici", "nie jestem we wspólnocie"] },
   { key: "data_ur", header: "data urodzenia", label: "Data urodzenia", edit: true, req: "all", group: "dane", type: "date" },
   { key: "paszport_nr", header: "numer paszportu", label: "Numer paszportu", edit: true, req: "all", group: "paszport" },
   { key: "paszport_do", header: "paszport ważny do", label: "Paszport ważny do", edit: true, req: "all", group: "paszport", type: "date" },
@@ -109,6 +111,8 @@ function onOpen() {
     .addSeparator()
     .addItem("Przelicz braki", "menuBraki")
     .addItem("Role: ustaw dla zaznaczonych…", "menuRoles")
+    .addItem("Sortuj bezpiecznie: po nazwisku", "menuSortName")
+    .addItem("Sortuj bezpiecznie: po id", "menuSortId")
     .addItem("Ujednolić telefony i daty", "menuPhones")
     .addItem("Karta wyjazdowa PDF dla zaznaczonych", "menuKarta")
     .addToUi();
@@ -146,6 +150,8 @@ function ensureColumns_(sh) {
 
 function menuPrepare() {
   ensureColumns_(sheet_());
+  parafieSheet_();
+  sheet_().getRange(1, 1).setNote("NIE sortuj zaznaczonych kolumn (Dane → Sortuj zakres). Rozjedzie to kody portalu i dane. Sortuj z menu Portal ŚDM → „Sortuj bezpiecznie”, albo użyj widoku filtra.");
   rolesValidation_();
   const ssK = SpreadsheetApp.getActive();
   if (!ssK.getSheetByName(CONFIG.SHEET_DOKUMENTY)) {
@@ -535,7 +541,8 @@ function json_(o) {
 }
 
 function publicFields_() {
-  return FIELDS.map((f) => ({ key: f.key, label: f.label, edit: f.edit, req: f.req, group: f.group, type: f.type || "text", options: f.options || null, accept: f.accept || null }));
+  const par = FIELDS.some((f) => f.type === "pick") ? parafieList_().map((p) => p.nazwa).sort((a, b) => a.localeCompare(b, "pl")) : [];
+  return FIELDS.map((f) => ({ key: f.key, label: f.label, edit: f.edit, req: f.req, group: f.group, type: f.type || "text", options: f.type === "pick" ? par : (f.options || null), accept: f.accept || null }));
 }
 
 function apiMe_(q) {
@@ -652,6 +659,7 @@ function apiSave_(q) {
     if (f.key === "telefon" || f.key === "opiekun_telefon") val = normPhone_(val);
     if (f.key === "opiekun_email") val = normEmail_(val);
     if (f.type === "date") val = normDate_(val);
+    if (f.type === "pick") val = canonParafia_(val, true);
     if (f.type === "select" && val && !(f.options || []).includes(val)) return;
     if (f.type === "multi") val = (Array.isArray(v) ? v : String(v || "").split(/\s*,\s*/)).filter((o) => (f.options || []).includes(o)).join(", ");
     const old = f.type === "check" ? (before[k] ? "TAK" : "") : before[k];
@@ -973,3 +981,64 @@ function setRolesFromDialog(rowsSel, roles) {
   rowsSel.forEach((k) => d.sh.getRange(k, d.col[TECH.rola] + 1).setValue(val));
   rolesValidation_(); // odśwież listę opiekunów grup
 }
+
+
+/* ───────────── parafie: lista do wyboru, warianty pisowni ─────────────
+ * Zakładka „Parafie”: nazwa | warianty pisowni (po przecinku) | status.
+ * Wpis spoza listy: jeśli pasuje do wariantu, zapisuje się nazwa z listy;
+ * jeśli nie, dopisuje się jako nowa pozycja ze statusem „nowa, do sprawdzenia”
+ * i od razu jest do wyboru dla następnych osób.
+ */
+function parafieSheet_() {
+  const ss = SpreadsheetApp.getActive();
+  let sh = ss.getSheetByName(CONFIG.SHEET_PARAFIE);
+  if (!sh) {
+    sh = ss.insertSheet(CONFIG.SHEET_PARAFIE);
+    sh.getRange(1, 1, 1, 3).setValues([["nazwa (tak widzi ją uczestnik)", "warianty pisowni (po przecinku)", "status"]]).setFontWeight("bold");
+    sh.setFrozenRows(1);
+  }
+  return sh;
+}
+
+function keyName_(s) {
+  return String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/ł/g, "l")
+    .replace(/\b(sw|św|par|parafia|wsp|wspolnota)\b\.?/g, " ").replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
+}
+
+function parafieList_() {
+  const sh = parafieSheet_();
+  if (sh.getLastRow() < 2) return [];
+  return sh.getRange(2, 1, sh.getLastRow() - 1, 3).getValues().filter((r) => String(r[0]).trim())
+    .map((r) => ({ nazwa: String(r[0]).trim(), warianty: String(r[1] || "").split(",").map((x) => x.trim()).filter(Boolean), status: String(r[2] || "") }));
+}
+
+function canonParafia_(val, addIfNew) {
+  const v = String(val || "").trim();
+  if (!v) return "";
+  const list = parafieList_();
+  const k = keyName_(v);
+  // Dopasowanie po rdzeniach słów, żeby „św. Zygmunta”, „Zygmunt” i „ŚW ZYGMUNT” trafiły w to samo.
+  const toks = (x) => keyName_(x).split(" ").filter((t) => t.length >= 3);
+  const same = (a, b) => a.slice(0, 5) === b.slice(0, 5);
+  const covers = (A, B) => A.every((t) => B.some((u) => same(t, u)));
+  const kin = toks(v);
+  const forms = (p) => [p.nazwa.replace(/\s*\(.*\)$/, ""), p.nazwa, ...p.warianty];
+  const hit = list.find((p) => keyName_(p.nazwa) === k || p.warianty.some((w) => keyName_(w) === k))
+    || (kin.length ? list.find((p) => forms(p).some((f) => { const t = toks(f); return t.length && covers(kin, t) && covers(t, kin); })) : null);
+  if (hit) return hit.nazwa;
+  if (addIfNew) parafieSheet_().appendRow([v, "", "nowa, do sprawdzenia"]);
+  return v;
+}
+
+
+/* Sortowanie całych wierszy. Sortowanie zaznaczonego fragmentu kolumn rozjeżdża dane
+ * (kody portalu trafiają do cudzych nazwisk), więc sortujemy tylko stąd. */
+function sortAll_(colName) {
+  const d = rows_();
+  const n = d.sh.getLastRow() - 1; if (n < 2) return;
+  d.sh.getRange(2, 1, n, d.sh.getLastColumn()).sort([{ column: d.col[colName] + 1, ascending: true }, { column: d.col["imię"] + 1, ascending: true }]);
+}
+function menuSortName() { sortAll_("nazwisko"); SpreadsheetApp.getUi().alert("Posortowane po nazwisku (całe wiersze)."); }
+function menuSortId() { sortAll_(TECH.id); SpreadsheetApp.getUi().alert("Posortowane po id (całe wiersze)."); }
+
+/* Ostrzeżenie przy sortowaniu kawałka: zostawiamy w arkuszu notatkę w nagłówku id. */
