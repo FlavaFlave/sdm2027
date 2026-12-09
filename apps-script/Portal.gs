@@ -22,7 +22,7 @@ const CONFIG = {
   SHEET_WPLATY: "Wpłaty",
   SHEET_DOKUMENTY: "Dokumenty",
   SHEET_PARAFIE: "Parafie",          // lista do wyboru w portalu; nowe wpisy dopisują się same ze statusem „nowa”
-  ROLES: ["organizator", "katechista", "ksiądz", "kleryk", "siostra zakonna", "opiekun grupy", "lekarz", "pielęgniarka / pielęgniarz", "ratownik medyczny", "tłumacz", "kantor / schola"],
+  ROLES: ["organizator", "katechista", "ksiądz", "kleryk", "siostra zakonna", "opiekun grupy", "lekarz grupy", "medyk grupy (pielęgniarka, ratownik)", "tłumacz", "kantor / schola"],
   // Pełny wgląd w dane wrażliwe (paszport, zdrowie, data urodzenia, kontakt alarmowy, pliki) mają tylko te id:
   SENSITIVE_IDS: ["P-095", "P-096", "P-099", "P-102"], // Jakub Ślusarczyk, ks. Wojciech Prostko, Robert Sakiewicz, Artur Jastrzębski
   ORG_URL: "https://flavaflave.github.io/sdm2027/org-j14atsfq5n.html", // pokazywany w portalu tylko osobom z rolą „organizator”      // polisy, bilety itp.: widoczne po zalogowaniu
@@ -56,7 +56,7 @@ const FIELDS = [
   { key: "opiekun_telefon", header: "rodzic: telefon", label: "Rodzic lub opiekun prawny: telefon", edit: true, req: "minor", group: "bezp" },
   { key: "opiekun_email", header: "rodzic: e-mail", label: "Rodzic lub opiekun prawny: e-mail", edit: true, req: "minor", group: "bezp" },
   { key: "dieta", header: "uwagi zdrowotne/dieta", label: "Zdrowie, alergie, dieta, stałe leki (wpisz „brak”, jeśli nic)", edit: true, req: "all", group: "bezp", type: "textarea" },
-  { key: "kwalifikacje", header: "kwalifikacje (zgłoszone przez uczestnika)", label: "Umiejętności, które mogą się przydać w drodze (zaznacz wszystkie pasujące, nieobowiązkowe)", edit: true, req: "", group: "bezp", type: "multi", options: ["lekarz", "pielęgniarka / pielęgniarz", "ratownik medyczny", "aktualny kurs pierwszej pomocy", "ratownik wodny", "psycholog", "język japoński", "język koreański", "swobodny angielski", "śpiew lub gra na instrumencie (liturgia)"] },
+  { key: "kwalifikacje", header: "kwalifikacje (zgłoszone przez uczestnika)", label: "Twoje kwalifikacje i umiejętności (nieobowiązkowe, zaznacz wszystkie pasujące). To nie jest rola na wyjeździe: role, np. opiekuna albo medyka grupy, przydzielają organizatorzy", edit: true, req: "", group: "bezp", type: "multi", options: ["prawo wykonywania zawodu lekarza", "prawo wykonywania zawodu pielęgniarki / pielęgniarza", "uprawnienia ratownika medycznego", "aktualne zaświadczenie z kursu pierwszej pomocy", "uprawnienia ratownika wodnego", "wykształcenie psychologiczne", "znam japoński", "znam koreański", "swobodnie mówię po angielsku", "śpiewam lub gram na instrumencie (liturgia)"] },
   { key: "koszulka", header: "rozmiar koszulki", label: "Rozmiar koszulki / bluzy", edit: true, req: "all", group: "inne", type: "select", options: ["XS", "S", "M", "L", "XL", "XXL", "3XL"] },
   { key: "rodo", header: "zgoda RODO", label: "Przeczytałem/am informację o danych osobowych i zgadzam się na przetwarzanie moich danych w celu organizacji pielgrzymki ŚDM 2027", edit: true, req: "all", group: "zgody", type: "check" },
   { key: "zgoda_zdrowie", header: "zgoda zdrowie", label: "Zgadzam się na przetwarzanie informacji o moim zdrowiu, alergiach, lekach i diecie oraz na przekazanie ich, w niezbędnym zakresie, hotelom, przewoźnikom i służbom medycznym, także w Japonii i Korei", edit: true, req: "all", group: "zgody", type: "check" },

@@ -96,7 +96,7 @@ Kolumna „na liście Artura (TAK/NIE)”. NIE oznacza: tej osoby nie ma na bie�
 
 ## Kwalifikacje zgłoszone przez uczestników
 
-W „Bezpieczeństwie i zdrowiu” uczestnik może zaznaczyć (nieobowiązkowo, kilka naraz) np. lekarz, ratownik medyczny, kurs pierwszej pomocy, język japoński lub koreański. Trafia to do kolumny „kwalifikacje (zgłoszone przez uczestnika)”. To tylko zgłoszenie: rolę, np. „ratownik medyczny”, nadaje organizator przez okienko ról, po sprawdzeniu.
+W „Bezpieczeństwie i zdrowiu” uczestnik może zaznaczyć (nieobowiązkowo, kilka naraz) swoje kwalifikacje, np. prawo wykonywania zawodu lekarza, uprawnienia ratownika medycznego, kurs pierwszej pomocy, znajomość japońskiego. Trafia to do kolumny „kwalifikacje (zgłoszone przez uczestnika)”. Kwalifikacja to nie rola: rolę na wyjeździe, np. „lekarz grupy” albo „medyk grupy”, nadaje organizator przez okienko ról, po sprawdzeniu.
 
 ## Parafie do wyboru
 
