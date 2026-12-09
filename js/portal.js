@@ -25,7 +25,7 @@ function clauseHtml(minor) {
 
 const GROUPS = [
   ["dane", "Twoje dane", "Imiona i nazwisko wpisz dokładnie tak jak w paszporcie, z polskimi znakami. Na ich podstawie kupujemy bilety."],
-  ["paszport", "Paszport", "Przepisz z paszportu. Paszport musi być ważny co najmniej do lutego 2028."],
+  ["paszport", "Paszport", "Przepisz z paszportu. Paszport musi być ważny co najmniej 6 miesięcy od wylotu, czyli do 1 lutego 2028."],
   ["bezp", "Bezpieczeństwo i zdrowie", "Te informacje zobaczą tylko organizatorzy i opiekunowie, żeby móc Ci pomóc."],
   ["inne", "Ubrania pielgrzymki", ""],
   ["pliki", "Pliki", "Zdjęcie możesz zrobić telefonem. Plik zapisze się w prywatnym folderze organizatorów."],
@@ -152,16 +152,71 @@ function parentBox() {
     <p class="pt-info" data-parent-info hidden></p></div>`;
 }
 
-function download(name, b64data) {
+function download(name, b64data, mime) {
   const bin = atob(b64data), arr = new Uint8Array(bin.length);
   for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
-  const url = URL.createObjectURL(new Blob([arr], { type: "application/pdf" }));
+  const url = URL.createObjectURL(new Blob([arr], { type: mime || "application/pdf" }));
   const a = document.createElement("a"); a.href = url; a.download = name; document.body.appendChild(a); a.click();
   setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 1000);
 }
 
+const SHORT = [
+  [/^Przeczytałem/, "Zgoda na dane osobowe"],
+  [/zdrowiu, alergiach/, "Zgoda: zdrowie i dieta"],
+  [/^Zgadzam się na przekazanie/, "Zgoda: przekazanie danych"],
+];
+const shortB = (b) => (SHORT.find(([re]) => re.test(b)) || [0, b])[1].replace(/ \(.*\)$/, "");
+const zl = (n) => n == null ? "?" : n.toLocaleString("pl-PL", { maximumFractionDigits: 0 }) + " zł";
+
+function docsHtml(list) {
+  const fmt = (d) => d ? d.split("-").reverse().join(".") : "";
+  const items = list.map((d) => `<div class="pt-doc">
+      <p class="pt-doc-h">${d.rodzaj ? `<span class="pt-badge ok">${escapeHtml(d.rodzaj)}</span> ` : ""}<b>${escapeHtml(d.nazwa)}</b>${d.osobisty ? ` <span class="muted small">(Twój imienny)</span>` : ""}</p>
+      ${d.opis ? `<p>${escapeHtml(d.opis)}</p>` : ""}
+      <ul class="pt-doc-f">
+        ${d.numer ? `<li>Numer: <b>${escapeHtml(d.numer)}</b></li>` : ""}
+        ${d.tel ? `<li>Telefon alarmowy: <a href="tel:${escapeHtml(d.tel.replace(/\s/g, ""))}"><b>${escapeHtml(d.tel)}</b></a></li>` : ""}
+        ${d.od || d.do ? `<li>Ważne: ${fmt(d.od)}${d.do ? ` do ${fmt(d.do)}` : ""}</li>` : ""}
+      </ul>
+      ${d.plik ? `<button type="button" class="pg-btn" data-dok="${d.n}">Pobierz dokument</button>` : ""}
+    </div>`).join("");
+  return `<section class="pt-card">
+      <div class="pt-gh"><h2>Dokumenty</h2></div>
+      ${items || `<p class="muted">Tu pojawią się polisa ubezpieczeniowa, bilety i inne dokumenty wyjazdu, gdy je dostaniemy.</p>`}
+    </section>`;
+}
+
+function homeHtml() {
+  const m = STATE.moje || { kontakty: [], grupa: {}, wplaty: { lista: [] } };
+  const g = m.grupa || {}, w = m.wplaty || { lista: [] };
+  const days = Math.ceil((new Date("2027-08-01T00:00:00+02:00") - new Date()) / 86400000);
+  const tel = (t) => t ? `<a href="tel:${escapeHtml(t.replace(/\s/g, ""))}">${escapeHtml(t)}</a>` : "";
+  const mail = (e) => e ? `<a href="mailto:${escapeHtml(e)}">${escapeHtml(e)}</a>` : "";
+  const kontakty = (m.kontakty || []).map((k) => `<li><b>${escapeHtml(k.kto)}</b>${k.rola ? `, ${escapeHtml(k.rola)}` : ""}${k.kiedy ? ` <span class="muted small">(${escapeHtml(k.kiedy)})</span>` : ""}<br>${[tel(k.tel), mail(k.email)].filter(Boolean).join(" · ")}</li>`).join("");
+  const op = g.opiekun;
+  return `
+    <section class="pt-card pt-home">
+      <div class="pt-gh"><h2>Moja pielgrzymka</h2><span class="pt-badge ok">${days > 0 ? `za ${days} dni` : "w drodze"}</span></div>
+      <p class="muted">1–21 sierpnia 2027 · Japonia i Korea · ŚDM Seul. Plan dnia po dniu jest na <a href="index.html#plan">stronie dla jadących</a>.</p>
+      ${m.rola ? `<p class="pt-rola">Twoja rola: <b>${escapeHtml(m.rola)}</b>${m.orgUrl ? ` · <a href="${escapeHtml(m.orgUrl)}">Strona organizatorów ↗</a>` : ""}</p>` : ""}
+      <div class="pt-tiles">
+        <div class="pt-tile"><h3>Karta wyjazdowa</h3><p class="muted small">Twoje dane, zdjęcie i numery alarmowe w jednym PDF. Wydrukuj albo trzymaj w telefonie.</p><button class="pg-btn" type="button" data-karta>Pobierz kartę (PDF)</button>${STATE.braki.length ? `<p class="muted small">Karta pokaże puste pola tam, gdzie czegoś brakuje.</p>` : ""}</div>
+        <div class="pt-tile"><h3>Moja grupa</h3>${g.nazwa || op ? `<p><b>${escapeHtml(g.nazwa || "")}</b></p>${op ? `<p>Opiekun: <b>${escapeHtml(op.kto)}</b><br>${[tel(op.tel), mail(op.email)].filter(Boolean).join(" · ")}</p>` : ""}${g.pokoj ? `<p class="muted small">${escapeHtml(g.pokoj)}</p>` : ""}` : `<p class="muted">Przydział do grup ogłosimy później. Zobaczysz go tutaj.</p>`}</div>
+        <div class="pt-tile"><h3>Moje wpłaty</h3>${w.lista.length || w.cena ? `<p>Wpłacone: <b>${zl(w.wplacono)}</b>${w.cena ? ` z ${zl(w.cena)}` : ""}</p>${w.cena ? `<div class="pt-progress"><div style="width:${Math.min(100, Math.round((w.wplacono / w.cena) * 100))}%"></div></div><p>${w.zostalo > 0 ? `Zostało: <b>${zl(w.zostalo)}</b>` : `<b>Opłacone w całości.</b>`}</p>` : ""}${w.lista.length ? `<ul class="pt-wpl">${w.lista.map((x) => `<li>${escapeHtml(x.data)}: ${zl(x.kwota)}${x.rata ? ` <span class="muted small">(${escapeHtml(x.rata)})</span>` : ""}</li>`).join("")}</ul>` : `<p class="muted small">Nie widzimy jeszcze żadnej wpłaty. Wpłaty księgujemy ręcznie, więc mogą pojawić się z opóźnieniem.</p>`}` : `<p class="muted">Tu zobaczysz swoje wpłaty, gdy zaczniemy je księgować.</p>`}</div>
+      </div>
+    </section>
+    ${docsHtml(m.dokumenty || [])}
+    <section class="pt-card">
+      <div class="pt-gh"><h2>Kontakty</h2></div>
+      ${kontakty ? `<ul class="pt-kontakty">${kontakty}</ul>` : `<p class="muted">Telefony do kadry i przewodników pojawią się tutaj przed wyjazdem.</p>`}
+      <p class="muted small">W nagłym wypadku w Japonii: 110 policja, 119 pogotowie i straż. W Korei: 112 policja, 119 pogotowie i straż. Pełna lista na <a href="index.html#awaryjna">stronie dla jadących</a>.</p>
+    </section>`;
+}
+
 function render() {
   const { data, fields, braki, minor } = STATE;
+  if (!STATE.tab) STATE.tab = braki.length ? "form" : "home";
+  try { localStorage.setItem("sdm2027-portal-b", String(braki.length)); } catch (_) {}
   const all = fields.filter((f) => f.req === "all" || (f.req === "minor" && minor === true));
   const done = all.length - braki.length;
   const pct = Math.round((done / Math.max(1, all.length)) * 100);
@@ -176,23 +231,47 @@ function render() {
       <div class="pt-gh"><h2>${escapeHtml(title)}</h2>${missing ? `<span class="pt-badge">brakuje ${missing}</span>` : `<span class="pt-badge ok">gotowe</span>`}</div>
       ${lead ? `<p class="muted">${escapeHtml(lead)}</p>` : ""}
       <div class="pt-grid">${inner}</div>
+      ${g === "paszport" ? `<p class="pt-pass ${STATE.paszport ? STATE.paszport.level : ""}" data-passnote${STATE.paszport ? "" : " hidden"}>${STATE.paszport ? escapeHtml(STATE.paszport.text) : ""}</p>` : ""}
       ${g !== "pliki" && !(g === "zgody" && minor !== false) ? `<p class="pt-save"><button class="pg-btn" type="button" data-save="${g}">Zapisz</button> <span class="pt-saved" data-saved="${g}"></span></p>` : ""}
     </section>`;
   }).join("");
   const ro = fields.filter((f) => !f.edit && data[f.key]);
-  app.innerHTML = `
-    <section class="pt-hello">
-      <p class="kicker">Portal uczestnika</p>
-      <h1>Cześć${data.imie ? ", " + escapeHtml(data.imie) : ""}!</h1>
+  const form = `
+    <section class="pt-hello pt-hello-form">
       <div class="pt-progress"><div style="width:${pct}%"></div></div>
       <p class="pt-progtxt">${braki.length ? `Masz już <b>${done} z ${all.length}</b>. Brakuje jeszcze:` : `<b>Komplet. Dziękujemy!</b> Jeśli coś się zmieni, popraw to tutaj.`}</p>
-      ${braki.length ? `<ul class="pt-braki">${braki.map((b) => `<li>${escapeHtml(b)}</li>`).join("")}</ul>` : ""}
+      ${braki.length ? `<ul class="pt-braki">${braki.map((b) => `<li>${escapeHtml(shortB(b))}</li>`).join("")}</ul>` : ""}
+      ${STATE.paszport && STATE.paszport.level === "blad" ? `<p class="pt-pass blad">${escapeHtml(STATE.paszport.text)}</p>` : ""}
       ${minor ? `<p class="pt-minor">W dniu wylotu będziesz mieć mniej niż 18 lat, więc potrzebujemy też danych rodzica lub opiekuna, jego zgód (przyjdą mailem do rodzica) i podpisanej zgody na wyjazd.</p>` : ""}
       ${ro.length ? `<div class="pt-ros">${ro.map((f) => fieldHtml(f, data[f.key], minor)).join("")}</div>` : ""}
     </section>
     ${groups}`;
+  app.innerHTML = `
+    <section class="pt-hello">
+      <p class="kicker">Portal uczestnika</p>
+      <h1>Cześć${data.imie ? ", " + escapeHtml(data.imie) : ""}!</h1>
+      <nav class="pt-tabs" role="tablist">
+        <button type="button" role="tab" data-tab="home" aria-selected="${STATE.tab === "home"}">Moja pielgrzymka</button>
+        <button type="button" role="tab" data-tab="form" aria-selected="${STATE.tab === "form"}">Formalności${braki.length ? ` <span class="pt-dot" aria-label="brakuje ${braki.length}">${braki.length}</span>` : ` <span class="pt-dot ok">✓</span>`}</button>
+      </nav>
+    </section>
+    ${STATE.tab === "home" ? homeHtml() : form}`;
   outBtn.hidden = false;
-  bind();
+  app.querySelectorAll("[data-tab]").forEach((b) => b.addEventListener("click", () => { STATE.tab = b.dataset.tab; render(); window.scrollTo(0, 0); }));
+  const kb = app.querySelector("[data-karta]");
+  if (kb) kb.addEventListener("click", async () => {
+    const old = kb.textContent; kb.disabled = true; kb.textContent = "Przygotowuję PDF…";
+    try { const r = await call("karta", { t: STATE.t }); if (!r.ok) throw new Error(r.error); download(r.name, r.data); }
+    catch (e) { alert("Nie udało się: " + e.message); }
+    kb.disabled = false; kb.textContent = old;
+  });
+  app.querySelectorAll("[data-dok]").forEach((b) => b.addEventListener("click", async () => {
+    const old = b.textContent; b.disabled = true; b.textContent = "Pobieram…";
+    try { const r = await call("dok", { t: STATE.t, n: Number(b.dataset.dok) }); if (!r.ok) throw new Error(r.error); download(r.name, r.data, r.mime); }
+    catch (e) { alert("Nie udało się: " + e.message); }
+    b.disabled = false; b.textContent = old;
+  }));
+  if (STATE.tab === "form") bind();
 }
 
 function collect(g) {
@@ -201,7 +280,18 @@ function collect(g) {
   return out;
 }
 
+function passNote(d) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(d || "")) return null;
+  if (d < "2028-02-01") return { level: "blad", text: `Paszport jest ważny do ${d}. Musi być ważny co najmniej 6 miesięcy od wylotu, czyli do 1 lutego 2028. Musisz wymienić paszport przed wyjazdem. Gdy dostaniesz nowy, wpisz tu jego numer i datę i wgraj nowy skan.` };
+  return null;
+}
+
 function bind() {
+  const pd = app.querySelector('[data-k="paszport_do"]'), pnEl = app.querySelector("[data-passnote]");
+  if (pd && pnEl) pd.addEventListener("change", () => {
+    const n = passNote(pd.value);
+    pnEl.hidden = !n; pnEl.className = "pt-pass " + (n ? n.level : ""); pnEl.textContent = n ? n.text : "";
+  });
   const du = app.querySelector('[data-k="data_ur"]');
   if (du) du.addEventListener("change", () => {
     const m = minorFrom(du.value);
@@ -213,7 +303,7 @@ function bind() {
     try {
       const r = await call("parentAsk", { t: STATE.t });
       info.textContent = r.ok ? r.info : r.error;
-      if (r.ok) { const me = await call("me", { t: STATE.t }); if (me.ok) { STATE = { t: STATE.t, ...me }; render(); const i2 = app.querySelector("[data-parent-info]"); if (i2) { i2.textContent = r.info; i2.hidden = false; } return; } }
+      if (r.ok) { const me = await call("me", { t: STATE.t }); if (me.ok) { STATE = { t: STATE.t, tab: STATE.tab, ...me }; render(); const i2 = app.querySelector("[data-parent-info]"); if (i2) { i2.textContent = r.info; i2.hidden = false; } return; } }
     } catch (_) { info.textContent = "Nie udało się połączyć. Spróbuj za chwilę."; }
     info.hidden = false; pb.disabled = false;
   });
@@ -233,7 +323,7 @@ function bind() {
     try {
       const r = await call("save", { t: STATE.t, data });
       if (!r.ok) throw new Error(r.error);
-      Object.assign(STATE.data, data); STATE.braki = r.braki; STATE.minor = r.minor; if (r.parent) STATE.parent = r.parent;
+      Object.assign(STATE.data, data); STATE.braki = r.braki; STATE.minor = r.minor; if (r.parent) STATE.parent = r.parent; STATE.paszport = r.paszport || null;
       render();
       const s2 = app.querySelector(`[data-saved="${g}"]`); if (s2) s2.textContent = r.changed ? "Zapisane." : "Bez zmian.";
     } catch (e) { s.textContent = "Nie udało się zapisać: " + e.message; b.disabled = false; }

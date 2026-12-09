@@ -319,3 +319,35 @@
 section[id], header[id] { scroll-margin-top: 62px; }
 body.print-card .pg-bar, body.print-card .pg-tabbar { display: none; }
 body.menu-open .amb-toggle { display: none; }
+.pg-bar-portal { position: relative; }
+.pg-bar-dot { position: absolute; top: -6px; right: -6px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 999px; background: #c62828; color: #fff; font-size: .72rem; font-weight: 900; display: grid; place-items: center; box-shadow: 0 0 0 2px #101929; }
+.pg-bar-dot[hidden] { display: none; }
+
+/* tarcza: objaśnienia symboliki */
+.pg-poster-shield { transition: transform .2s; }
+.pg-poster-shield:hover { transform: scale(1.02); }
+.tz { position: fixed; inset: 0; z-index: 200; background: rgba(16,25,41,.86); display: grid; place-items: center; padding: 14px; overflow-y: auto; }
+.tz[hidden] { display: none; }
+body.tz-open { overflow: hidden; }
+.tz-in { position: relative; background: #f4ecdb; color: #101929; border-radius: 18px; width: min(1000px, 100%); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; padding: 26px; box-shadow: 0 20px 60px rgba(0,0,0,.4); }
+.tz-x { position: absolute; top: 10px; right: 12px; width: 40px; height: 40px; border: 0; border-radius: 50%; background: #101929; color: #fff8ea; font-size: 26px; line-height: 1; cursor: pointer; z-index: 2; }
+.tz-pic { position: relative; align-self: start; }
+.tz-pic img { display: block; width: 100%; height: auto; }
+.tz-dot { position: absolute; transform: translate(-50%, -50%); width: 30px; height: 30px; border-radius: 50%; border: 2px solid #fff8ea; background: #101929; color: #f1d27a; font: 900 13px/1 Lato, system-ui, sans-serif; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,.45); padding: 0; }
+.tz-dot.on { background: #a3303a; color: #fff; transform: translate(-50%, -50%) scale(1.25); }
+.tz-k { margin: 0 0 6px; color: #a3303a; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; font-size: .8rem; }
+.tz-desc h3 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.9rem; line-height: 1.05; margin: 2px 0 8px; }
+.tz-desc p { line-height: 1.5; margin: 0 0 10px; }
+.tz-num { color: #6b6b6b; font-size: .85rem; margin: 0 !important; }
+.tz-list { margin: 14px 0 0; padding-left: 1.4rem; columns: 2; column-gap: 18px; font-size: .9rem; }
+.tz-list button { background: none; border: 0; padding: 2px 0; font: inherit; color: #101929; text-align: left; cursor: pointer; }
+.tz-list button.on { font-weight: 900; color: #a3303a; }
+.tz-foot { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.2rem; margin: 14px 0 0; }
+.tz-foot em { color: #a3303a; }
+@media (max-width: 760px) {
+  .tz { place-items: start center; padding: 8px; }
+  .tz-in { grid-template-columns: 1fr; padding: 14px; gap: 10px; }
+  .tz-pic { width: min(340px, 86%); margin: 0 auto; }
+  .tz-dot { width: 26px; height: 26px; font-size: 12px; }
+  .tz-list { columns: 1; }
+}

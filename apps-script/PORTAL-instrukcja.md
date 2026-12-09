@@ -58,3 +58,38 @@ Zanim wyślesz:
 - **Zgody niepełnoletnich:** dziecko nie może ich zaznaczyć samo. Klika „Wyślij prośbę o zgodę do rodzica”, rodzic dostaje mail z osobnym linkiem (kolumna „kod rodzica”) i tam zaznacza zgody, pobiera zgodę na wyjazd do podpisu i może ją od razu wgrać. Kolumna „zgoda rodzica: rodzaj pliku” mówi, czy to skan, czy PDF z podpisem elektronicznym. Podpis elektroniczny sprawdź ręcznie w usłudze weryfikacji na gov.pl.
 - **Zgody:** trzy osobne kolumny (zgoda RODO, zgoda zdrowie, zgoda przekazanie). Uczestnik zaznacza je w portalu, w arkuszu zapisuje się „TAK” z datą i godziną. Po wklejeniu nowego skryptu uruchom raz „1. Przygotuj kolumny”, żeby dodać dwie nowe kolumny.
 - **Bezpieczeństwo:** nie udostępniaj arkusza ani folderu z plikami szerzej niż 2–3 osobom. Po wyjeździe usuń skany paszportów i zdjęcia.
+
+
+## Część dla zalogowanych („Moja pielgrzymka”)
+
+Po zalogowaniu uczestnik ma dwie zakładki. **Formalności** z czerwoną liczbą braków (otwiera się sama, gdy czegoś brakuje) i **Moja pielgrzymka** (otwiera się, gdy jest komplet). Ta sama liczba pojawia się przy przycisku „Mój portal” na stronie dla jadących.
+
+W „Mojej pielgrzymce” są:
+
+- **Karta wyjazdowa PDF:** uczestnik pobiera ją sam. Organizator nadal może zrobić karty dla zaznaczonych z menu.
+- **Moja grupa:** kolumny „grupa”, „opiekun grupy” i „pokój / uwagi do zakwaterowania” w zakładce Uczestnicy. Puste: uczestnik widzi „Przydział do grup ogłosimy później”. Opiekuna wpisz tak samo jak w zakładce Kontakty, wtedy pokaże się jego telefon.
+- **Moje wpłaty:** wiersze z zakładki Wpłaty, w których kolumna „id uczestnika lub darczyńca” ma id tej osoby (np. P-014). Cena na osobę jest brana z zakładki Podsumowanie, z wiersza „Cena na osobę (zł)”.
+- **Kontakty:** zakładka **Kontakty** (tworzy ją „1. Przygotuj kolumny”). Pokazują się tylko wiersze z „TAK” w ostatniej kolumnie. Telefonów kadry nie wpisujemy już na publiczną stronę. Przed wpisaniem kogoś zapytaj go o zgodę.
+
+## Ważność paszportu
+
+Paszport musi być ważny co najmniej 6 miesięcy od wylotu, czyli do 1.02.2028 (CONFIG.PASSPORT_MIN). Krótsza data: czerwony komunikat „musisz wymienić paszport przed wyjazdem” i brak w kolumnie „braki”.
+
+## Dokumenty (polisy, bilety)
+
+Zakładka **Dokumenty** (tworzy ją „1. Przygotuj kolumny”). Jeden wiersz to jeden dokument:
+
+1. Wgraj plik (np. polisę PDF) do prywatnego folderu na Dysku. Nie udostępniaj go nikomu, portal sam wyda go zalogowanej osobie.
+2. W wierszu: „dla kogo” = WSZYSCY (polisa grupowa) albo id osoby (np. P-014 dla imiennego certyfikatu), rodzaj, nazwa, link do pliku, krótkie podsumowanie prostym językiem (co obejmuje i co zrobić w razie choroby), numer polisy, telefon assistance, daty ważności.
+3. W ostatniej kolumnie wpisz TAK. Dopiero wtedy dokument pokaże się w „Mojej pielgrzymce”.
+
+## Role (organizatorzy, katecheci, opiekunowie, medycy)
+
+Kolumna „rola (wpisuje organizator)” w zakładce Uczestnicy. Wpisuje ją tylko organizator, uczestnik nie może jej zmienić, więc wpis jest zatwierdzeniem. Kilka ról po przecinku, np. „organizator, katechista”. Uczestnik widzi swoją rolę w „Mojej pielgrzymce”.
+
+- **organizator:** w portalu pojawia się link do strony organizatorów. Uwaga: strona organizatorów jest chroniona tylko trudnym do zgadnięcia adresem, nie logowaniem. Nie ma na niej danych osobowych uczestników i niech tak zostanie.
+- **w kontaktach dla uczestników = TAK:** ta osoba pokazuje się z telefonem i mailem w zakładce Kontakty u wszystkich zalogowanych. Wpisz TAK dopiero, gdy ta osoba się zgodzi.
+
+## Lista Artura jest nadrzędna
+
+Kolumna „na liście Artura (TAK/NIE)”. NIE oznacza: tej osoby nie ma na bieżącej liście Artura albo jest na jego rezerwie. Skrypt nie wyśle jej linku, ani „Wyślij wszystkim”, ani „do zaznaczonych”. Rezerwą zajmuje się Artur u siebie i nie wpisujemy jej do naszego arkusza.
