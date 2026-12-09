@@ -294,9 +294,11 @@ function passNote(d) {
 
 function bind() {
   const pd = app.querySelector('[data-k="paszport_do"]'), pnEl = app.querySelector("[data-passnote]");
+  if (pd && STATE.paszport && STATE.paszport.level === "blad") pd.closest("label").classList.add("pt-bad");
   if (pd && pnEl) pd.addEventListener("change", () => {
     const n = passNote(pd.value);
     pnEl.hidden = !n; pnEl.className = "pt-pass " + (n ? n.level : ""); pnEl.textContent = n ? n.text : "";
+    pd.closest("label").classList.toggle("pt-bad", !!n);
   });
   const du = app.querySelector('[data-k="data_ur"]');
   if (du) du.addEventListener("change", () => {

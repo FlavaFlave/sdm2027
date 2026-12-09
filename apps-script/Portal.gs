@@ -913,6 +913,30 @@ function rolesValidation_() {
     r.getValues().forEach((v, i) => { if (/^tak/i.test(String(v[0]))) d.sh.getRange(i + 2, kc + 1).setValue(true); else if (/^nie/i.test(String(v[0]))) d.sh.getRange(i + 2, kc + 1).setValue(false); });
     r.setDataValidation(SpreadsheetApp.newDataValidation().requireCheckbox().build());
   }
+  // Paszport do wymiany: komórka „paszport ważny do” świeci na czerwono, gdy data < 6 miesięcy od wylotu.
+  const pcI = d.col["paszport ważny do"];
+  if (pcI != null) {
+    const L = d.sh.getRange(1, pcI + 1).getA1Notation().replace(/\d+/, "");
+    const y = CONFIG.PASSPORT_MIN.split("-").map(Number);
+    const f = `=AND($${L}2<>"",IFERROR(DATEVALUE($${L}2),$${L}2)<DATE(${y[0]},${y[1]},${y[2]}))`;
+    const rng = d.sh.getRange(2, pcI + 1, n, 1);
+    const rules = d.sh.getConditionalFormatRules().filter((r) => {
+      const c = r.getBooleanCondition && r.getBooleanCondition();
+      return !(c && String(c.getCriteriaValues()[0] || "").indexOf("DATE(") >= 0 && r.getRanges().some((x) => x.getColumn() === pcI + 1));
+    });
+    rules.push(SpreadsheetApp.newConditionalFormatRule().whenFormulaSatisfied(f).setBackground("#f4c7c3").setFontColor("#7a1a1a").setBold(true).setRanges([rng]).build());
+    d.sh.setConditionalFormatRules(rules);
+  }
+  // Opiekun grupy: lista rozwijana z osób, które mają rolę opiekuna, katechisty, organizatora albo księdza.
+  const oc = d.col[TECH.opiekunGrupy];
+  if (oc != null) {
+    const who = d.values.filter((r) => /opiekun grupy|katechista|organizator|ksiądz/.test(String(get_(r, d.col, TECH.rola))))
+      .map((r) => `${String(get_(r, d.col, "imię")).trim()} ${String(get_(r, d.col, "nazwisko")).trim()}`.trim())
+      .filter((v, i, a) => v && a.indexOf(v) === i).sort((a, b) => a.localeCompare(b, "pl"));
+    const rng = d.sh.getRange(2, oc + 1, n, 1);
+    if (who.length) rng.setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(who, true).setAllowInvalid(false).setHelpText("Wybierz z listy. Lista bierze się z osób z rolą opiekuna grupy, katechisty, organizatora lub księdza.").build());
+    else rng.clearDataValidations();
+  }
   const rc = d.col[TECH.rola];
   if (rc != null) {
     // Bez listy rozwijanej (arkusz nie przyjmie kilku wartości naraz), ale z ostrzeżeniem przy wpisie spoza listy.
@@ -947,4 +971,5 @@ function setRolesFromDialog(rowsSel, roles) {
   const d = rows_();
   const val = (roles || []).filter((r) => CONFIG.ROLES.includes(r)).join(", ");
   rowsSel.forEach((k) => d.sh.getRange(k, d.col[TECH.rola] + 1).setValue(val));
+  rolesValidation_(); // odśwież listę opiekunów grup
 }

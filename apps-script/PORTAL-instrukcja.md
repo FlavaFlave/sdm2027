@@ -67,13 +67,13 @@ Po zalogowaniu uczestnik ma dwie zakładki. **Formalności** z czerwoną liczbą
 W „Mojej pielgrzymce” są:
 
 - **Karta wyjazdowa PDF:** uczestnik pobiera ją sam. Organizator nadal może zrobić karty dla zaznaczonych z menu.
-- **Moja grupa:** kolumny „grupa”, „opiekun grupy” i „pokój / uwagi do zakwaterowania” w zakładce Uczestnicy. Puste: uczestnik widzi „Przydział do grup ogłosimy później”. Opiekuna wpisz tak samo jak w zakładce Kontakty, wtedy pokaże się jego telefon.
+- **Moja grupa:** kolumny „grupa”, „opiekun grupy” (lista rozwijana z osób z rolą opiekuna grupy, katechisty, organizatora lub księdza; odświeża się po „Role: ustaw…” i „1. Przygotuj kolumny”) i „pokój / uwagi do zakwaterowania” w zakładce Uczestnicy. Puste: uczestnik widzi „Przydział do grup ogłosimy później”. Opiekuna wpisz tak samo jak w zakładce Kontakty, wtedy pokaże się jego telefon.
 - **Moje wpłaty:** wiersze z zakładki Wpłaty, w których kolumna „id uczestnika lub darczyńca” ma id tej osoby (np. P-014). Cena na osobę jest brana z zakładki Podsumowanie, z wiersza „Cena na osobę (zł)”.
 - **Kontakty:** zakładka **Kontakty** (tworzy ją „1. Przygotuj kolumny”). Pokazują się tylko wiersze z „TAK” w ostatniej kolumnie. Telefonów kadry nie wpisujemy już na publiczną stronę. Przed wpisaniem kogoś zapytaj go o zgodę.
 
 ## Ważność paszportu
 
-Paszport musi być ważny co najmniej 6 miesięcy od wylotu, czyli do 1.02.2028 (CONFIG.PASSPORT_MIN). Krótsza data: czerwony komunikat „musisz wymienić paszport przed wyjazdem” i brak w kolumnie „braki”.
+Paszport musi być ważny co najmniej 6 miesięcy od wylotu, czyli do 1.02.2028 (CONFIG.PASSPORT_MIN). Krótsza data: w portalu pole świeci na czerwono z komunikatem „musisz wymienić paszport przed wyjazdem”, w arkuszu komórka „paszport ważny do” też jest czerwona (formatowanie warunkowe zakłada „1. Przygotuj kolumny”), a w kolumnie „braki” jest brak.
 
 ## Dokumenty (polisy, bilety)
 
