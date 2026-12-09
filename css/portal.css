@@ -75,3 +75,5 @@ body.portal { background: #FFF8EA; }
 .pt-doc-f{margin:.3rem 0;padding-left:1.1rem}
 .pt-rola{background:#101929;color:#fff8ea;border-radius:10px;padding:.55rem .85rem}
 .pt-rola a{color:#f1d27a}
+.pt-multi{border:1px solid rgba(16,25,41,.15);border-radius:10px;padding:.5rem .8rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:.2rem .8rem}
+.pt-multi legend{font-weight:700;padding:0 .3rem}

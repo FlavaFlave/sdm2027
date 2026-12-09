@@ -123,6 +123,10 @@ function fieldHtml(f, v, minor) {
   }
   if (f.type === "check") return `${f.key === "rodo" ? clauseHtml(minor) : ""}<label class="pt-check"><input type="checkbox" id="${id}" data-k="${f.key}"${v ? " checked" : ""}> <span>${escapeHtml(f.label)}${star}</span></label>`;
   if (f.type === "textarea") return `<label class="wide"${mo}><span>${escapeHtml(f.label)}${star}</span><textarea id="${id}" data-k="${f.key}" rows="3">${escapeHtml(v || "")}</textarea></label>`;
+  if (f.type === "multi") {
+    const cur = String(v || "").split(/\s*,\s*/);
+    return `<fieldset class="wide pt-multi" data-k="${f.key}" data-multi><legend>${escapeHtml(f.label)}</legend>${(f.options || []).map((o) => `<label class="pt-check"><input type="checkbox" value="${escapeHtml(o)}"${cur.includes(o) ? " checked" : ""}> <span>${escapeHtml(o)}</span></label>`).join("")}</fieldset>`;
+  }
   if (f.type === "select") return `<label><span>${escapeHtml(f.label)}${star}</span><select id="${id}" data-k="${f.key}"><option value="">wybierz</option>${(f.options || []).map((o) => `<option${o === v ? " selected" : ""}>${escapeHtml(o)}</option>`).join("")}</select></label>`;
   const type = f.type === "date" ? "date" : f.key === "email" ? "email" : f.key === "telefon" ? "tel" : "text";
   const wide = /kontakt/.test(f.key) ? " class=\"wide\"" : "";
@@ -276,7 +280,9 @@ function render() {
 
 function collect(g) {
   const out = {};
-  app.querySelectorAll(`[data-g="${g}"] [data-k]`).forEach((el) => { out[el.dataset.k] = el.type === "checkbox" ? el.checked : el.value; });
+  app.querySelectorAll(`[data-g="${g}"] [data-k]`).forEach((el) => {
+    out[el.dataset.k] = el.hasAttribute("data-multi") ? [...el.querySelectorAll("input:checked")].map((x) => x.value) : el.type === "checkbox" ? el.checked : el.value;
+  });
   return out;
 }
 

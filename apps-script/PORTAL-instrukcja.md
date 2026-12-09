@@ -85,11 +85,15 @@ Zakładka **Dokumenty** (tworzy ją „1. Przygotuj kolumny”). Jeden wiersz to
 
 ## Role (organizatorzy, katecheci, opiekunowie, medycy)
 
-Kolumna „rola (wpisuje organizator)” w zakładce Uczestnicy. Wpisuje ją tylko organizator, uczestnik nie może jej zmienić, więc wpis jest zatwierdzeniem. Kilka ról po przecinku, np. „organizator, katechista”. Uczestnik widzi swoją rolę w „Mojej pielgrzymce”.
+Kolumna „rola (wpisuje organizator)” w zakładce Uczestnicy. Ustawia ją tylko organizator, uczestnik nie może jej zmienić, więc wpis jest zatwierdzeniem. Nie wpisuj z palca: zaznacz wiersz (albo kilka) i wybierz z menu „Role: ustaw dla zaznaczonych…”. Otworzy się okienko z listą ról, zaznaczasz wszystkie pasujące. Listę ról zmienia się w CONFIG.ROLES. „Przelicz braki” pokaże wiersze z rolą spoza listy. Uczestnik widzi swoją rolę w „Mojej pielgrzymce”.
 
 - **organizator:** w portalu pojawia się link do strony organizatorów. Uwaga: strona organizatorów jest chroniona tylko trudnym do zgadnięcia adresem, nie logowaniem. Nie ma na niej danych osobowych uczestników i niech tak zostanie.
-- **w kontaktach dla uczestników = TAK:** ta osoba pokazuje się z telefonem i mailem w zakładce Kontakty u wszystkich zalogowanych. Wpisz TAK dopiero, gdy ta osoba się zgodzi.
+- **w kontaktach dla uczestników (pole wyboru):** ta osoba pokazuje się z telefonem i mailem w zakładce Kontakty u wszystkich zalogowanych. Wpisz TAK dopiero, gdy ta osoba się zgodzi.
 
 ## Lista Artura jest nadrzędna
 
 Kolumna „na liście Artura (TAK/NIE)”. NIE oznacza: tej osoby nie ma na bieżącej liście Artura albo jest na jego rezerwie. Skrypt nie wyśle jej linku, ani „Wyślij wszystkim”, ani „do zaznaczonych”. Rezerwą zajmuje się Artur u siebie i nie wpisujemy jej do naszego arkusza.
+
+## Kwalifikacje zgłoszone przez uczestników
+
+W „Bezpieczeństwie i zdrowiu” uczestnik może zaznaczyć (nieobowiązkowo, kilka naraz) np. lekarz, ratownik medyczny, kurs pierwszej pomocy, język japoński lub koreański. Trafia to do kolumny „kwalifikacje (zgłoszone przez uczestnika)”. To tylko zgłoszenie: rolę, np. „ratownik medyczny”, nadaje organizator przez okienko ról, po sprawdzeniu.

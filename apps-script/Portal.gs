@@ -21,6 +21,7 @@ const CONFIG = {
   SHEET_KONTAKTY: "Kontakty",        // kadra, przewodnicy, opiekunowie grup: widoczne tylko po zalogowaniu
   SHEET_WPLATY: "Wpłaty",
   SHEET_DOKUMENTY: "Dokumenty",
+  ROLES: ["organizator", "katechista", "ksiądz", "kleryk", "siostra zakonna", "opiekun grupy", "lekarz", "pielęgniarka / pielęgniarz", "ratownik medyczny", "tłumacz", "kantor / schola"],
   ORG_URL: "https://flavaflave.github.io/sdm2027/org-j14atsfq5n.html", // pokazywany w portalu tylko osobom z rolą „organizator”      // polisy, bilety itp.: widoczne po zalogowaniu
   SHEET_PODSUM: "Podsumowanie",
   FOLDER_NAME: "ŚDM 2027 · portal · pliki (PRYWATNE)",
@@ -51,6 +52,7 @@ const FIELDS = [
   { key: "opiekun_telefon", header: "rodzic: telefon", label: "Rodzic lub opiekun prawny: telefon", edit: true, req: "minor", group: "bezp" },
   { key: "opiekun_email", header: "rodzic: e-mail", label: "Rodzic lub opiekun prawny: e-mail", edit: true, req: "minor", group: "bezp" },
   { key: "dieta", header: "uwagi zdrowotne/dieta", label: "Zdrowie, alergie, dieta, stałe leki (wpisz „brak”, jeśli nic)", edit: true, req: "all", group: "bezp", type: "textarea" },
+  { key: "kwalifikacje", header: "kwalifikacje (zgłoszone przez uczestnika)", label: "Umiejętności, które mogą się przydać w drodze (zaznacz wszystkie pasujące, nieobowiązkowe)", edit: true, req: "", group: "bezp", type: "multi", options: ["lekarz", "pielęgniarka / pielęgniarz", "ratownik medyczny", "aktualny kurs pierwszej pomocy", "ratownik wodny", "psycholog", "język japoński", "język koreański", "swobodny angielski", "śpiew lub gra na instrumencie (liturgia)"] },
   { key: "koszulka", header: "rozmiar koszulki", label: "Rozmiar koszulki / bluzy", edit: true, req: "all", group: "inne", type: "select", options: ["XS", "S", "M", "L", "XL", "XXL", "3XL"] },
   { key: "rodo", header: "zgoda RODO", label: "Przeczytałem/am informację o danych osobowych i zgadzam się na przetwarzanie moich danych w celu organizacji pielgrzymki ŚDM 2027", edit: true, req: "all", group: "zgody", type: "check" },
   { key: "zgoda_zdrowie", header: "zgoda zdrowie", label: "Zgadzam się na przetwarzanie informacji o moim zdrowiu, alergiach, lekach i diecie oraz na przekazanie ich, w niezbędnym zakresie, hotelom, przewoźnikom i służbom medycznym, także w Japonii i Korei", edit: true, req: "all", group: "zgody", type: "check" },
@@ -106,6 +108,7 @@ function onOpen() {
     .addItem("Nowy kod dla zaznaczonych (stary link przestaje działać)", "menuRevoke")
     .addSeparator()
     .addItem("Przelicz braki", "menuBraki")
+    .addItem("Role: ustaw dla zaznaczonych…", "menuRoles")
     .addItem("Ujednolić telefony i daty", "menuPhones")
     .addItem("Karta wyjazdowa PDF dla zaznaczonych", "menuKarta")
     .addToUi();
@@ -143,6 +146,7 @@ function ensureColumns_(sh) {
 
 function menuPrepare() {
   ensureColumns_(sheet_());
+  rolesValidation_();
   const ssK = SpreadsheetApp.getActive();
   if (!ssK.getSheetByName(CONFIG.SHEET_DOKUMENTY)) {
     const dk = ssK.insertSheet(CONFIG.SHEET_DOKUMENTY);
@@ -401,7 +405,10 @@ function menuBraki(silent) {
     d.sh.getRange(i + 2, d.col[TECH.braki] + 1).setValue(b.length ? b.join("; ") : "komplet");
     d.sh.getRange(i + 2, d.col[TECH.minor] + 1).setValue(m == null ? "?" : m ? "TAK" : "NIE");
   });
-  if (silent !== true) SpreadsheetApp.getUi().alert("Braki przeliczone.");
+  if (silent !== true) {
+    const bad = d.values.map((r, i) => [i + 2, badRoles_(get_(r, d.col, TECH.rola))]).filter((x) => x[1].length);
+    SpreadsheetApp.getUi().alert("Braki przeliczone." + (bad.length ? `\n\nRole spoza listy (popraw przez „Role: ustaw dla zaznaczonych…”): ${bad.map((x) => `wiersz ${x[0]}: ${x[1].join(", ")}`).join("; ")}` : ""));
+  }
 }
 
 /* ───────────── maile ───────────── */
@@ -562,7 +569,8 @@ function privateFor_(p) {
   const all = rows_();
   all.values.forEach((r) => {
     const rola = asText_(get_(r, all.col, TECH.rola)).trim();
-    if (!rola || !/^tak/i.test(String(get_(r, all.col, TECH.rolaKontakt)).trim())) return;
+    const kon = get_(r, all.col, TECH.rolaKontakt);
+    if (!rola || !(kon === true || /^(tak|true)/i.test(String(kon).trim()))) return;
     const kto = `${asText_(get_(r, all.col, "imię")).trim()} ${asText_(get_(r, all.col, "nazwisko")).trim()}`.trim();
     if (kontakty.some((k) => k.kto.toLowerCase() === kto.toLowerCase())) return;
     kontakty.push({ rola, kto, tel: normPhone_(get_(r, all.col, "telefon")), email: asText_(get_(r, all.col, "email")), kiedy: "" });
@@ -645,6 +653,7 @@ function apiSave_(q) {
     if (f.key === "opiekun_email") val = normEmail_(val);
     if (f.type === "date") val = normDate_(val);
     if (f.type === "select" && val && !(f.options || []).includes(val)) return;
+    if (f.type === "multi") val = (Array.isArray(v) ? v : String(v || "").split(/\s*,\s*/)).filter((o) => (f.options || []).includes(o)).join(", ");
     const old = f.type === "check" ? (before[k] ? "TAK" : "") : before[k];
     if (String(old) === String(val)) return;
     if (/telefon/.test(f.key) || f.type === "date") setText_(p.sh, p.row, p.col[f.header], val); else p.sh.getRange(p.row, p.col[f.header] + 1).setValue(val);
@@ -888,4 +897,54 @@ function signKind_(bytes, mime) {
   const head = Utilities.newBlob(bytes).getDataAsString("ISO-8859-1");
   const signed = /\/Type\s*\/Sig\b/.test(head) && /\/ByteRange/.test(head);
   return signed ? "PDF z podpisem elektronicznym: zweryfikuj na gov.pl" : "PDF bez podpisu elektronicznego: sprawdź podpis ręcznie";
+}
+
+
+/* ───────────── role z listy ─────────────
+ * Rolę wybiera się z listy w okienku (kilka naraz), nie wpisuje z palca.
+ * Kolumna „w kontaktach dla uczestników” ma pole wyboru.
+ */
+function rolesValidation_() {
+  const d = rows_();
+  const n = Math.max(1, d.sh.getMaxRows() - 1);
+  const kc = d.col[TECH.rolaKontakt];
+  if (kc != null) {
+    const r = d.sh.getRange(2, kc + 1, n, 1);
+    r.getValues().forEach((v, i) => { if (/^tak/i.test(String(v[0]))) d.sh.getRange(i + 2, kc + 1).setValue(true); else if (/^nie/i.test(String(v[0]))) d.sh.getRange(i + 2, kc + 1).setValue(false); });
+    r.setDataValidation(SpreadsheetApp.newDataValidation().requireCheckbox().build());
+  }
+  const rc = d.col[TECH.rola];
+  if (rc != null) {
+    // Bez listy rozwijanej (arkusz nie przyjmie kilku wartości naraz), ale z ostrzeżeniem przy wpisie spoza listy.
+    d.sh.getRange(1, rc + 1).setNote("Wybieraj przez menu Portal ŚDM → „Role: ustaw dla zaznaczonych…”. Dozwolone: " + CONFIG.ROLES.join(", "));
+  }
+}
+
+function badRoles_(txt) {
+  return String(txt || "").split(/\s*,\s*/).filter(Boolean).filter((x) => !CONFIG.ROLES.includes(x));
+}
+
+function menuRoles() {
+  const sh = sheet_(); const d = rows_();
+  const sel = sh.getActiveRange();
+  const rowsSel = [];
+  for (let k = sel.getRow(); k < sel.getRow() + sel.getNumRows(); k++) if (k >= 2 && d.values[k - 2]) rowsSel.push(k);
+  if (!rowsSel.length) return SpreadsheetApp.getUi().alert("Zaznacz wiersze osób, którym chcesz ustawić rolę.");
+  const names = rowsSel.map((k) => `${get_(d.values[k - 2], d.col, "imię")} ${get_(d.values[k - 2], d.col, "nazwisko")}`);
+  const cur = rowsSel.length === 1 ? String(get_(d.values[rowsSel[0] - 2], d.col, TECH.rola) || "").split(/\s*,\s*/) : [];
+  const box = (r) => `<label style="display:block;margin:6px 0"><input type="checkbox" value="${r}"${cur.includes(r) ? " checked" : ""}> ${r}</label>`;
+  const html = HtmlService.createHtmlOutput(`<div style="font-family:Arial,sans-serif;font-size:14px">
+    <p><b>${names.length === 1 ? names[0] : names.length + " osób"}</b></p>
+    <p style="color:#555;font-size:12px">${rowsSel.length > 1 ? "Zaznaczone role zastąpią obecne role wszystkich zaznaczonych osób." : "Zaznacz wszystkie pasujące."}</p>
+    ${CONFIG.ROLES.map(box).join("")}
+    <p><button onclick="go()" style="padding:8px 16px">Zapisz</button> <button onclick="google.script.host.close()">Anuluj</button></p>
+    <script>function go(){const v=[...document.querySelectorAll('input:checked')].map(x=>x.value);google.script.run.withSuccessHandler(()=>google.script.host.close()).setRolesFromDialog(${JSON.stringify(rowsSel)},v);}</script>
+  </div>`).setWidth(320).setHeight(480);
+  SpreadsheetApp.getUi().showModalDialog(html, "Role");
+}
+
+function setRolesFromDialog(rowsSel, roles) {
+  const d = rows_();
+  const val = (roles || []).filter((r) => CONFIG.ROLES.includes(r)).join(", ");
+  rowsSel.forEach((k) => d.sh.getRange(k, d.col[TECH.rola] + 1).setValue(val));
 }
