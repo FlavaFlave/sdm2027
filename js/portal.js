@@ -122,6 +122,12 @@ function fieldHtml(f, v, minor) {
     </div>`;
   }
   if (f.type === "check") return `${f.key === "rodo" ? clauseHtml(minor) : ""}<label class="pt-check"><input type="checkbox" id="${id}" data-k="${f.key}"${v ? " checked" : ""}> <span>${escapeHtml(f.label)}${star}</span></label>`;
+  if (f.type === "textarea" && f.none) {
+    const isNone = String(v || "").trim().toLowerCase() === f.none;
+    return `<div class="wide pt-nonewrap"${mo}><span class="pt-lab">${escapeHtml(f.label)}${star}</span>
+      <label class="pt-none"><input type="checkbox" data-none-for="${f.key}"${isNone ? " checked" : ""}> <b>BRAK</b> <span>nie mam żadnych z tych rzeczy</span></label>
+      <textarea id="${id}" data-k="${f.key}" data-none="${escapeHtml(f.none)}" rows="3" placeholder="Opisz: alergie, choroby, stałe leki, dieta"${isNone ? " disabled" : ""}>${isNone ? "" : escapeHtml(v || "")}</textarea></div>`;
+  }
   if (f.type === "textarea") return `<label class="wide"${mo}><span>${escapeHtml(f.label)}${star}</span><textarea id="${id}" data-k="${f.key}" rows="3">${escapeHtml(v || "")}</textarea></label>`;
   if (f.type === "multi") {
     const cur = String(v || "").split(/\s*,\s*/);
@@ -265,11 +271,16 @@ function orgHtml() {
       <td>${x.polisa ? escapeHtml(x.polisa) : `<span class="muted">brak</span>`}</td>
       <td class="small">${x.linkWyslany ? "link: " + escapeHtml(x.linkWyslany) : `<span class="muted">link nie wysłany</span>`}<br>${x.ostatnieWejscie ? "był: " + escapeHtml(x.ostatnieWejscie) : `<span class="muted">nie logował się</span>`}</td>
       <td class="small">${x.telefon ? `<a href="tel:${escapeHtml(x.telefon.replace(/\s/g, ""))}">${escapeHtml(x.telefon)}</a>` : ""}${x.email ? `<br>${escapeHtml(x.email)}` : ""}</td>
-      ${o.full ? `<td class="small pt-sens">${[x.dataUr && "ur. " + x.dataUr, x.paszportNr && "pasz. " + x.paszportNr + (x.paszportDo ? " do " + x.paszportDo : ""), x.kontaktAlarmowy && "alarm: " + x.kontaktAlarmowy, x.zdrowie && "zdrowie: " + x.zdrowie, x.rodzic && "rodzic: " + x.rodzic, x.pliki && "pliki: " + x.pliki].filter(Boolean).map(escapeHtml).join("<br>")}</td>` : ""}
+      ${o.full ? `<td class="small pt-sens"><button type="button" class="pt-chip" data-kid="${escapeHtml(x.id)}">karta PDF</button><br>${[x.dataUr && "ur. " + x.dataUr, x.pesel && "PESEL " + x.pesel, x.obywatelstwo && x.obywatelstwo !== "polskie" && "obyw. " + x.obywatelstwo, x.adres && "adres: " + x.adres, x.paszportNr && "pasz. " + x.paszportNr + (x.paszportDo ? " do " + x.paszportDo : ""), x.kontaktAlarmowy && "alarm: " + x.kontaktAlarmowy, x.zdrowie && "zdrowie: " + x.zdrowie, x.rodzic && "rodzic: " + x.rodzic, x.pliki && "pliki: " + x.pliki].filter(Boolean).map(escapeHtml).join("<br>")}</td>` : ""}
     </tr>`;
   return `<section class="pt-card">
       <div class="pt-gh"><h2>Jadący</h2><span class="muted small">stan z ${escapeHtml(o.kiedy)}</span></div>
       <p class="muted small">Podgląd dla organizatorów. Niczego nie blokuje, pokazuje tylko, czego brakuje. ${o.full ? "Widzisz też dane wrażliwe (kolumna po prawej)." : "Dane wrażliwe (paszport, zdrowie, kontakt alarmowy) widzą tylko Artur, Robert, ks. Wojtek i Jakub."}</p>
+      ${o.full ? `<div class="pt-set"><b>Co widzą uczestnicy w portalu:</b>
+        <label class="pt-check"><input type="checkbox" data-set="pokazWplaty"${o.settings && o.settings.pokazWplaty ? " checked" : ""}> <span>swoje wpłaty</span></label>
+        <label class="pt-check"><input type="checkbox" data-set="pokazCene"${o.settings && o.settings.pokazCene ? " checked" : ""}> <span>oficjalną cenę i ile zostało</span></label>
+        <label class="pt-setcena">Oficjalna cena na osobę (zł): <input type="text" inputmode="numeric" data-cena value="${escapeHtml((o.settings && o.settings.cenaOficjalna) || "")}" placeholder="dopiero po DECYZJI"> <button type="button" class="pt-chip" data-cena-save>Zapisz</button></label>
+        <span class="muted small" data-set-info></span></div>` : ""}
       <div class="pt-sum">
         <div><b>${onList.length}</b><span>na liście</span></div>
         <div><b>${cnt((x) => !x.braki.length)}</b><span>komplet</span></div>
@@ -304,7 +315,7 @@ function homeHtml() {
       ${m.rola ? `<p class="pt-rola">Twoja rola: <b>${escapeHtml(m.rola)}</b>${m.orgUrl ? ` · <a href="${escapeHtml(m.orgUrl)}">Strona organizatorów ↗</a>` : ""}</p>` : ""}
       <div class="pt-tiles">
         <div class="pt-tile"><h3>Moja grupa</h3>${g.nazwa || op ? `<p><b>${escapeHtml(g.nazwa || "")}</b></p>${op ? `<p>Opiekun: <b>${escapeHtml(op.kto)}</b><br>${[tel(op.tel), mail(op.email)].filter(Boolean).join(" · ")}</p>` : ""}${g.pokoj ? `<p class="muted small">${escapeHtml(g.pokoj)}</p>` : ""}` : `<p class="muted">Przydział do grup ogłosimy później. Zobaczysz go tutaj.</p>`}</div>
-        <div class="pt-tile"><h3>Moje wpłaty</h3>${w.lista.length || w.cena ? `<p>Wpłacone: <b>${zl(w.wplacono)}</b>${w.cena ? ` z ${zl(w.cena)}` : ""}</p>${w.cena ? `<div class="pt-progress"><div style="width:${Math.min(100, Math.round((w.wplacono / w.cena) * 100))}%"></div></div><p>${w.zostalo > 0 ? `Zostało: <b>${zl(w.zostalo)}</b>` : `<b>Opłacone w całości.</b>`}</p>` : ""}${w.lista.length ? `<ul class="pt-wpl">${w.lista.map((x) => `<li>${escapeHtml(x.data)}: ${zl(x.kwota)}${x.rata ? ` <span class="muted small">(${escapeHtml(x.rata)})</span>` : ""}</li>`).join("")}</ul>` : `<p class="muted small">Nie widzimy jeszcze żadnej wpłaty. Wpłaty księgujemy ręcznie, więc mogą pojawić się z opóźnieniem.</p>`}` : `<p class="muted">Tu zobaczysz swoje wpłaty, gdy zaczniemy je księgować.</p>`}</div>
+        ${m.wplaty ? `<div class="pt-tile"><h3>${w.wplacono == null ? "Cena pielgrzymki" : "Moje wpłaty"}</h3>${w.wplacono == null ? (w.cena ? `<p>Cena na osobę: <b>${zl(w.cena)}</b></p>` : "") : `<p>Wpłacone: <b>${zl(w.wplacono)}</b>${w.cena ? ` z ${zl(w.cena)}` : ""}</p>${w.cena ? `<div class="pt-progress"><div style="width:${Math.min(100, Math.round((w.wplacono / w.cena) * 100))}%"></div></div><p>${w.zostalo > 0 ? `Zostało: <b>${zl(w.zostalo)}</b>` : `<b>Opłacone w całości.</b>`}</p>` : ""}${w.lista.length ? `<ul class="pt-wpl">${w.lista.map((x) => `<li>${escapeHtml(x.data)}: ${zl(x.kwota)}${x.rata ? ` <span class="muted small">(${escapeHtml(x.rata)})</span>` : ""}</li>`).join("")}</ul>` : `<p class="muted small">Nie widzimy jeszcze żadnej wpłaty. Wpłaty księgujemy ręcznie, więc mogą pojawić się z opóźnieniem.</p>`}`}</div>` : ""}
       </div>
     </section>
     ${docsHtml(m.dokumenty || [])}
@@ -379,6 +390,16 @@ function render() {
   if (STATE.tab === "org") {
     if (!STATE._org) call("orgList", { t: STATE.t }).then((r) => { STATE._org = r; render(); }).catch(() => { STATE._org = { ok: false, error: "Brak połączenia." }; render(); });
     app.querySelectorAll("[data-of]").forEach((b) => b.addEventListener("click", () => { STATE._orgF = { ...(STATE._orgF || { q: "" }), tryb: b.dataset.of }; render(); }));
+    app.querySelectorAll("[data-kid]").forEach((b) => b.addEventListener("click", async () => {
+      const old = b.textContent; b.disabled = true; b.textContent = "…";
+      try { const r = await call("karta", { t: STATE.t, id: b.dataset.kid }); if (!r.ok) throw new Error(r.error); download(r.name, r.data); }
+      catch (e) { alert("Nie udało się: " + e.message); }
+      b.disabled = false; b.textContent = old;
+    }));
+    const info = app.querySelector("[data-set-info]");
+    const setIt = async (key, value) => { info.textContent = "Zapisuję…"; try { const r = await call("setSetting", { t: STATE.t, key, value }); if (!r.ok) throw new Error(r.error); STATE._org.settings = r.settings; info.textContent = "Zapisane. Uczestnicy zobaczą zmianę po odświeżeniu portalu."; } catch (e) { info.textContent = "Nie udało się: " + e.message; } };
+    app.querySelectorAll("[data-set]").forEach((c) => c.addEventListener("change", () => setIt(c.dataset.set, c.checked)));
+    const cs = app.querySelector("[data-cena-save]"); if (cs) cs.addEventListener("click", () => setIt("cenaOficjalna", app.querySelector("[data-cena]").value));
     const oq = app.querySelector("[data-oq]");
     if (oq) oq.addEventListener("input", () => { STATE._orgF = { ...(STATE._orgF || { tryb: "lista" }), q: oq.value }; clearTimeout(STATE._oqT); STATE._oqT = setTimeout(() => { render(); const n = app.querySelector("[data-oq]"); n.focus(); n.setSelectionRange(n.value.length, n.value.length); }, 250); });
   }
@@ -388,7 +409,7 @@ function render() {
 function collect(g) {
   const out = {};
   app.querySelectorAll(`[data-g="${g}"] [data-k]`).forEach((el) => {
-    out[el.dataset.k] = el.hasAttribute("data-multi") ? [...el.querySelectorAll("input:checked")].map((x) => x.value) : el.type === "checkbox" ? el.checked : el.value;
+    out[el.dataset.k] = el.hasAttribute("data-multi") ? [...el.querySelectorAll("input:checked")].map((x) => x.value) : el.type === "checkbox" ? el.checked : el.disabled && el.dataset.none ? el.dataset.none : el.value;
   });
   return out;
 }
@@ -399,7 +420,27 @@ function passNote(d) {
   return null;
 }
 
+function peselInfo(p, dob) {
+  const t = String(p || "").replace(/\s/g, "");
+  if (!t || /^brak$/i.test(t)) return "";
+  if (!/^\d{11}$/.test(t)) return "PESEL musi mieć 11 cyfr.";
+  const w = [1, 3, 7, 9, 1, 3, 7, 9, 1, 3];
+  const sum = w.reduce((a, x, i) => a + x * Number(t[i]), 0);
+  if ((10 - (sum % 10)) % 10 !== Number(t[10])) return "Ten PESEL ma błędną cyfrę kontrolną.";
+  let y = Number(t.slice(0, 2)), m = Number(t.slice(2, 4));
+  if (m > 20 && m <= 32) { y += 2000; m -= 20; } else y += 1900;
+  const d = `${y}-${String(m).padStart(2, "0")}-${t.slice(4, 6)}`;
+  if (dob && dob !== d) return `PESEL wskazuje datę urodzenia ${d}, a wpisana jest ${dob}. Popraw jedno z nich.`;
+  return "";
+}
+
 function bind() {
+  const pe = app.querySelector('[data-k="pesel"]'), du2 = app.querySelector('[data-k="data_ur"]');
+  if (pe) {
+    const note = document.createElement("p"); note.className = "pt-pass blad"; note.hidden = true; pe.closest("label").after(note);
+    const chk = () => { const m = peselInfo(pe.value, du2 && du2.value); note.textContent = m; note.hidden = !m; pe.closest("label").classList.toggle("pt-bad", !!m); };
+    pe.addEventListener("input", chk); if (du2) du2.addEventListener("change", chk); chk();
+  }
   app.querySelectorAll("[data-pick]").forEach((sel) => {
     const inp = sel.parentElement.querySelector("input[data-k]");
     sel.addEventListener("change", () => {
@@ -445,6 +486,7 @@ function bind() {
     try {
       const r = await call("save", { t: STATE.t, data });
       if (!r.ok) throw new Error(r.error);
+      if (r.warn) { alert(r.warn); delete data.pesel; }
       Object.assign(STATE.data, data); STATE.braki = r.braki; STATE.minor = r.minor; if (r.parent) STATE.parent = r.parent; STATE.paszport = r.paszport || null;
       render();
       const s2 = app.querySelector(`[data-saved="${g}"]`); if (s2) s2.textContent = r.changed ? "Zapisane." : "Bez zmian.";
@@ -558,3 +600,13 @@ async function renderParent(r) {
     app.innerHTML = `<section class="pt-card"><h1>Brak połączenia</h1><p>Nie udało się połączyć z portalem. Sprawdź internet i odśwież stronę.</p></section>`;
   }
 })();
+
+// Pole z guzikiem BRAK: zaznaczony = pole tekstowe wygaszone i zapisuje się „brak”.
+document.addEventListener("change", (e) => {
+  const cb = e.target.closest && e.target.closest("[data-none-for]");
+  if (!cb) return;
+  const ta = document.getElementById("f-" + cb.dataset.noneFor);
+  if (!ta) return;
+  ta.disabled = cb.checked;
+  if (cb.checked) ta.value = ""; else ta.focus();
+});

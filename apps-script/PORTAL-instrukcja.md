@@ -68,7 +68,7 @@ W „Mojej pielgrzymce” są:
 
 - **Karta wyjazdowa PDF:** uczestnik pobiera ją sam. Organizator nadal może zrobić karty dla zaznaczonych z menu.
 - **Moja grupa:** kolumny „grupa”, „opiekun grupy” (lista rozwijana z osób z rolą opiekuna grupy, katechisty, organizatora lub księdza; odświeża się po „Role: ustaw…” i „1. Przygotuj kolumny”) i „pokój / uwagi do zakwaterowania” w zakładce Uczestnicy. Puste: uczestnik widzi „Przydział do grup ogłosimy później”. Opiekuna wpisz tak samo jak w zakładce Kontakty, wtedy pokaże się jego telefon.
-- **Moje wpłaty:** wiersze z zakładki Wpłaty, w których kolumna „id uczestnika lub darczyńca” ma id tej osoby (np. P-014). Cena na osobę jest brana z zakładki Podsumowanie, z wiersza „Cena na osobę (zł)”.
+- **Moje wpłaty i cena:** domyślnie WYŁĄCZONE. Włącza je osoba z pełnym dostępem w portalu (zakładka „Jadący”, ciemny pasek „Co widzą uczestnicy”) albo w zakładce arkusza „Ustawienia”. Wpłaty to wiersze z zakładki Wpłaty z id tej osoby (np. P-014). Cena to „oficjalna cena na osobę” z Ustawień, wpisywana dopiero po DECYZJI. Komórka „Cena na osobę” w Podsumowaniu nie jest już używana przez portal.
 - **Kontakty:** zakładka **Kontakty** (tworzy ją „1. Przygotuj kolumny”). Pokazują się tylko wiersze z „TAK” w ostatniej kolumnie. Telefonów kadry nie wpisujemy już na publiczną stronę. Przed wpisaniem kogoś zapytaj go o zgodę.
 
 ## Ważność paszportu
@@ -111,3 +111,27 @@ Nie sortuj zaznaczonego kawałka kolumn (Dane → Sortuj zakres), bo kody portal
 - **Karta:** w „Mojej pielgrzymce” na górze jest podgląd karty (zdjęcie, paszport, telefon, kontakt alarmowy, zdrowie, parafia, grupa) z brakami na czerwono. PDF ma zdjęcie, te dane, kontakty kadry i numery assistance z polis oraz na drugiej stronie kopię paszportu (jeśli skan jest zdjęciem; skan w PDF nie wkleja się do karty).
 - **Jadący (tylko rola „organizator”):** zakładka w portalu z podsumowaniem i tabelą: braki, paszport do wymiany, wpłaty, polisa, czy link poszedł i czy ktoś się logował, kontakt. Filtry i wyszukiwarka. Nic tu nikogo nie blokuje.
 - **Dane wrażliwe w tej tabeli** (paszport, data urodzenia, zdrowie, kontakt alarmowy, rodzic, pliki) widzą tylko id z CONFIG.SENSITIVE_IDS: P-095 Jakub, P-096 ks. Wojtek, P-099 Robert, P-102 Artur. Zmiana tej listy to zmiana w skrypcie i nowe wdrożenie, celowo.
+
+## PESEL, adres, obywatelstwo
+
+Pola w „Twoich danych”, wymagane (liczą się do braków). PESEL: 11 cyfr, sprawdzana cyfra kontrolna; błędny PESEL nie zapisuje się, uczestnik dostaje komunikat. PESEL niezgodny z datą urodzenia liczy się jako brak. Osoba bez polskiego PESEL wpisuje „brak”. W liście „Jadący” te dane są tylko w kolumnie wrażliwej (Artur, Robert, ks. Wojtek, Jakub). Nie trafiają do karty wyjazdowej.
+- PESEL a data urodzenia: portal sprawdza zgodność na bieżąco (czerwony komunikat przy polu). Brak daty urodzenia przy poprawnym PESEL-u: data wpisuje się sama z PESEL-u.
+- Karta wyjazdowa dowolnej osoby: w „Jadący” przycisk „karta PDF” w kolumnie danych wrażliwych (tylko pełny dostęp). Każdy organizator ma też swoją kartę w „Mojej pielgrzymce”, jak każdy uczestnik.
+
+## Panel organizatorów (admin.html), logowanie kontem Google
+
+Adres: https://flavaflave.github.io/sdm2027/admin.html. Wchodzą tylko konta z listy dostępu. Lista NIE jest w kodzie (kod leży w publicznym repozytorium): ustawiasz ją w arkuszu menu „Panel organizatorów: kto ma dostęp”, zapisuje się we właściwościach skryptu, które widzi tylko właściciel skryptu. Link z maila do portalu nie daje tu dostępu.
+
+Co jest w panelu: lista wszystkich z filtrami (braki, paszport do wymiany, niepełnoletni, nie logowali się, poza listą Artura), karta osoby z edycją wszystkich pól poza zgodami, wysłanie linku, przypomnienie o brakach, nowy kod, karta PDF, pobranie zdjęcia, skanu paszportu i zgody rodzica, eksporty CSV (linia lotnicza, ubezpieczyciel, lista alarmowa, zakwaterowanie, braki). Zmiana z panelu trafia do kolumny „zmiany uczestnika” z dopiskiem, kto zmienił. Każdy wgląd, zmiana, pobranie i eksport zapisuje się w zakładce „Rejestr wglądu” (powstaje sama).
+
+### Włączenie (raz, około 10 minut)
+1. console.cloud.google.com, konto jakub.z.slusarczyk@gmail.com. Utwórz projekt „SDM2027 panel”.
+2. „Interfejsy API i usługi” → „Ekran zgody OAuth”: typ Zewnętrzny, nazwa „Pielgrzymka ŚDM 2027”, Twój e-mail. Zakresy: nic nie dodawaj. Użytkownicy testowi: dodaj te same adresy co na liście dostępu (wtedy nie trzeba weryfikacji przez Google).
+3. „Dane logowania” → „Utwórz dane logowania” → „Identyfikator klienta OAuth” → typ „Aplikacja internetowa”. Autoryzowane źródła JavaScript: `https://flavaflave.github.io`. Przekierowań nie dodawaj.
+4. Skopiuj identyfikator klienta (kończy się na `.apps.googleusercontent.com`; nie jest tajny, sekretu klienta nie potrzebujemy i nikomu go nie podawaj).
+5. Wklej go w dwóch miejscach: Portal.gs `OAUTH_CLIENT_ID: "…"` oraz data/data.json `"oauthClientId": "…"`.
+6. Apps Script: zapisz, w arkuszu odśwież stronę i uruchom menu „Panel organizatorów: kto ma dostęp” (wpisz: e-mail=imię i nazwisko; kolejny…); przy tym zaakceptuj nowe uprawnienia, w tym i zaakceptuj nowe uprawnienie „łączenie z usługami zewnętrznymi” (sprawdzanie logowania u Google). Potem Wdróż → Zarządzaj wdrożeniami → ołówek → Nowa wersja.
+7. Wgraj data.json na GitHub, otwórz admin.html, „Zaloguj przez Google”.
+
+### Kogo dodać lub usunąć
+Menu „Panel organizatorów: kto ma dostęp”, wklejasz całą listę na nowo. Działa od razu, bez nowej wersji. Dodaj tę osobę też jako użytkownika testowego w ekranie zgody OAuth.

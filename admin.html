@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="referrer" content="no-referrer" />
+  <meta name="theme-color" content="#101929" />
+  <title>Panel organizatorów · Pielgrzymka ŚDM 2027</title>
+  <link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Lato:wght@400;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/pielgrzym.css" />
+  <link rel="stylesheet" href="css/portal.css" />
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body class="pg portal admin">
+  <header class="pt-head">
+    <div class="wrap pt-head-in">
+      <a href="./" class="pt-back"><img src="img/tarcza-192.png" alt="" width="44" height="44"> Panel organizatorów</a>
+      <span class="ad-who" id="ad-who"></span>
+      <button type="button" class="pt-out" id="ad-out" hidden>Wyloguj</button>
+    </div>
+  </header>
+  <main class="wrap pt-main pt-wide" id="ad-app" aria-live="polite"><p class="muted">Ładowanie…</p></main>
+  <footer class="pt-foot wrap"><p class="muted small">Panel z pełnym dostępem do danych uczestników, także dzieci. Wejście tylko przez konto Google z listy. Każdy wgląd, zmiana, pobranie i eksport zapisuje się w zakładce „Rejestr wglądu”. Nie zostawiaj panelu otwartego na cudzym komputerze.</p></footer>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>

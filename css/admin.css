@@ -1,0 +1,10 @@
+.ad-who{margin-left:auto;margin-right:.8rem;font-weight:700}
+.ad-login{max-width:560px}
+.ad-table tbody tr{cursor:pointer}
+.ad-table tbody tr:hover{background:#fff7e6}
+.ad-actions{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;margin-top:.6rem}
+.pt-chip.off{opacity:.55;cursor:default}
+.ad-ro{display:flex;flex-direction:column;gap:.15rem}
+.ad-ro b{font-weight:700}
+.ad-log{white-space:pre-wrap;font-size:.82rem;background:#f7f1e4;border-radius:8px;padding:.6rem;max-height:260px;overflow:auto}
+.ad-ex{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.8rem}

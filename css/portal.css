@@ -107,3 +107,16 @@ body.portal { background: #FFF8EA; }
 .pt-sens{background:#fff7f6}
 .pt-home .pt-tiles{margin-top:.4rem}
 .pt-main.pt-wide{max-width:1400px}
+.pt-set{background:#101929;color:#fff8ea;border-radius:12px;padding:.7rem .9rem;margin:.6rem 0;display:flex;flex-wrap:wrap;gap:.4rem 1rem;align-items:center}
+.pt-set .muted{color:#d8cfbf}
+.pt-setcena input{font:inherit;width:8rem;padding:.25rem .5rem;border-radius:8px;border:0}
+.pt-set .pt-check,.pt-set .pt-check span,.pt-set label{color:#fff8ea}
+
+.pt-nonewrap{display:flex;flex-direction:column;gap:.35rem}
+.pt-nonewrap .pt-lab{font-weight:700}
+.pt-none{display:inline-flex;align-items:center;gap:.5rem;align-self:flex-start;border:2px solid #101929;border-radius:999px;padding:.35rem .9rem;cursor:pointer;background:#fff}
+.pt-none:has(input:checked){background:#101929;color:#fff8ea}
+.pt-none span{font-weight:400;font-size:.9rem}
+.pt-nonewrap textarea:disabled{opacity:.45;background:#eee8dc;cursor:not-allowed}
+.pt-grid .pt-none,.pt-none{flex-direction:row;width:auto}
+.pt-none input{width:1.15rem;height:1.15rem;margin:0;flex:none;accent-color:#f3c242}
