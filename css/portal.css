@@ -120,3 +120,7 @@ body.portal { background: #FFF8EA; }
 .pt-nonewrap textarea:disabled{opacity:.45;background:#eee8dc;cursor:not-allowed}
 .pt-grid .pt-none,.pt-none{flex-direction:row;width:auto}
 .pt-none input{width:1.15rem;height:1.15rem;margin:0;flex:none;accent-color:#f3c242}
+
+.pt-zgoda{display:block;margin-top:.3rem;font-size:.85rem;font-weight:700;color:#1f6b3a}
+
+.pt-rodz{margin-top:.35rem;padding-top:.3rem;border-top:1px dashed #d8cfbf}

@@ -13,3 +13,10 @@
 .ad-sort span{opacity:.45;font-size:.8em}
 .ad-sort.on span{opacity:1}
 .ad-sort:focus-visible{outline:2px solid #101929;outline-offset:2px}
+
+.ad-status{margin-top:.3rem;font:inherit;font-size:.82rem;border-radius:999px;padding:.15rem .5rem;border:1.5px solid #d8cfbf;background:#fff}
+.ad-status.st-jedzie{border-color:#1f6b3a;color:#1f6b3a;font-weight:700}
+.ad-status.st-lista-rezerwowa,.ad-status.st-waha-się{border-color:#b07a12;color:#8a5d00;font-weight:700}
+.ad-status.st-rezygnacja{border-color:#a3303a;color:#a3303a}
+.ad-status.st-brak{border-style:dashed}
+.ad-stchips{display:inline-flex;flex-wrap:wrap;gap:.4rem;margin-left:.4rem;padding-left:.6rem;border-left:2px solid #d8cfbf}

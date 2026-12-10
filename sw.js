@@ -1,5 +1,5 @@
 /* Offline dla strony jadących: sieć najpierw, a bez internetu — ostatnia zapisana wersja. */
-const CACHE = "sdm2027-pielgrzym-v57";
+const CACHE = "sdm2027-pielgrzym-v62";
 const CORE = [
   "./", "index.html", "css/style.css", "css/pielgrzym.css",
   "js/pielgrzym.js", "js/util.js", "js/cost.js", "js/details.js", "js/checks.js", "js/tiles.js", "js/icons.js", "js/maps.js", "js/ambient.js", "js/soundcloud.js", "js/tarcza.js", "img/tarcza.png", "kolbe.html", "swieci.html",

@@ -21,6 +21,7 @@ const CONFIG = {
   SHEET_KONTAKTY: "Kontakty",        // kadra, przewodnicy, opiekunowie grup: widoczne tylko po zalogowaniu
   SHEET_WPLATY: "Wpłaty",
   SHEET_DOKUMENTY: "Dokumenty",
+  SHEET_NOCLEGI: "Noclegi",
   SHEET_USTAWIENIA: "Ustawienia",    // przełączniki: co widzą uczestnicy
   SHEET_PARAFIE: "Parafie",          // lista do wyboru w portalu; nowe wpisy dopisują się same ze statusem „nowa”
   ROLES: ["organizator", "katechista", "ksiądz", "kleryk", "siostra zakonna", "opiekun grupy", "lekarz grupy", "medyk grupy (pielęgniarka, ratownik)", "tłumacz", "kantor / schola"],
@@ -101,7 +102,7 @@ const TECH = {
   pokoj: "pokój / uwagi do zakwaterowania",
   rola: "rola (wpisuje organizator)",   // np. organizator, katechista, opiekun, ratownik medyczny, lekarz, ksiądz
   rolaKontakt: "w kontaktach dla uczestników (TAK/NIE)",
-  naLiscie: "na liście Artura (TAK/NIE)",  // NIE = nie wysyłamy linku (lista Artura jest nadrzędna)
+  naLiscie: "status wyjazdu",  // jedzie / lista rezerwowa / waha się / rezygnacja; puste = do ustalenia. Ustawiają tylko osoby z listy „decyduje o liście”.
 };
 
 const DOC_COLS = ["dla kogo (WSZYSCY albo id, np. P-014)", "rodzaj (polisa, bilet, inne)", "nazwa", "plik (link z Dysku)", "podsumowanie (2–4 zdania prostym językiem)", "numer (np. polisy, rezerwacji)", "telefon alarmowy (np. assistance)", "ważne od", "ważne do", "pokazywać (TAK/NIE)"];
@@ -129,6 +130,7 @@ function onOpen() {
     .addItem("Ujednolić telefony i daty", "menuPhones")
     .addItem("Karta wyjazdowa PDF dla zaznaczonych", "menuKarta")
     .addItem("Panel organizatorów: kto ma dostęp", "menuAdmins")
+    .addItem("Panel organizatorów: kto decyduje o liście", "menuDeciders")
     .addToUi();
 }
 
@@ -142,10 +144,31 @@ function headers_(sh) {
   return sh.getRange(1, 1, 1, lastCol).getValues()[0].map((h) => String(h).trim());
 }
 
+// Status wyjazdu. Tylko „jedzie” liczy się do statystyk, eksportów, maili i zakładki „Jadący” w portalu.
+const STATUSY = ["jedzie", "lista rezerwowa", "waha się", "rezygnacja"];
+const OLD_NA_LISCIE = "na liście Artura (TAK/NIE)";
+function statusOf_(r, col) { const v = String(get_(r, col, TECH.naLiscie) == null ? "" : get_(r, col, TECH.naLiscie)).trim().toLowerCase(); return STATUSY.includes(v) ? v : ""; }
+function jedzie_(r, col) { return statusOf_(r, col) === "jedzie"; }
+
+// Jednorazowo: kolumna „na liście Artura (TAK/NIE)” staje się „status wyjazdu”.
+// TAK → jedzie, NIE (rezerwa u Artura) → lista rezerwowa, pozostałe NIE → puste (do ustalenia z Arturem).
+function migrateStatus_(sh, h) {
+  const oi = h.indexOf(OLD_NA_LISCIE);
+  if (oi < 0 || h.includes(TECH.naLiscie)) return h;
+  const last = sh.getLastRow();
+  if (last > 1) {
+    const rng = sh.getRange(2, oi + 1, last - 1, 1);
+    rng.setValues(rng.getValues().map(([v]) => { const t = String(v || "").trim(); return [STATUSY.includes(t.toLowerCase()) ? t.toLowerCase() : /^tak/i.test(t) ? "jedzie" : /rezerw/i.test(t) ? "lista rezerwowa" : ""]; })); // bezpieczne przy dwóch wywołaniach naraz
+  }
+  sh.getRange(1, oi + 1).setValue(TECH.naLiscie);
+  return headers_(sh);
+}
+
 function ensureColumns_(sh) {
   const want = [TECH.id, ...FIELDS.map((f) => f.header), TECH.passName, TECH.minor, TECH.wiek, TECH.listName, TECH.braki, TECH.token, TECH.sent, TECH.last, TECH.changes, TECH.parentToken, TECH.parentAsked, TECH.zgodaPlik, TECH.grupa, TECH.opiekunGrupy, TECH.pokoj, TECH.rola, TECH.rolaKontakt, TECH.naLiscie];
   let h = headers_(sh);
   if (h.length === 1 && h[0] === "") h = [];
+  h = migrateStatus_(sh, h);
   const missing = want.filter((w) => !h.includes(w));
   if (missing.length) {
     const need = h.length + missing.length - sh.getMaxColumns();
@@ -175,6 +198,7 @@ function menuPrepare() {
     dk.getRange(2, 7, 200, 1).setNumberFormat("@");
     dk.setFrozenRows(1);
   }
+  noclegiSheet_();
   if (!ssK.getSheetByName(CONFIG.SHEET_KONTAKTY)) {
     const k = ssK.insertSheet(CONFIG.SHEET_KONTAKTY);
     k.getRange(1, 1, 1, 6).setValues([["rola", "imię i nazwisko", "telefon", "e-mail", "kiedy (np. cały wyjazd, 12–21.08)", "pokazywać uczestnikom (TAK/NIE)"]]).setFontWeight("bold");
@@ -193,7 +217,9 @@ function menuPrepare() {
 
 /* ───────────── dane ───────────── */
 
+let ROWS_MEMO = null; // ustawiane na czas jednego wywołania zbiorczego (karty dla wielu osób)
 function rows_() {
+  if (ROWS_MEMO) return ROWS_MEMO;
   const sh = sheet_();
   const h = ensureColumns_(sh);
   const last = sh.getLastRow();
@@ -283,8 +309,13 @@ function braki_(rec) {
   const minor = minorOf_(rec);
   const pn = passportNote_(rec);
   return FIELDS.filter((f) => f.req === "all" || (f.req === "minor" && minor === true))
-    .filter((f) => f.type === "check" ? rec[f.key] !== true : !rec[f.key] || (f.key === "paszport_do" && pn && pn.level === "blad") || (f.key === "pesel" && /^\d{11}$/.test(rec.pesel || "") && rec.data_ur && peselDate_(rec.pesel) !== normDate_(rec.data_ur)))
-    .map((f) => f.label);
+    .filter((f) => f.type === "check" ? rec[f.key] !== true : !rec[f.key] || (f.key === "paszport_do" && pn && pn.level === "blad") || (f.key === "pesel" && peselMismatch_(rec)))
+    .map((f) => (f.key === "pesel" && rec[f.key] && peselMismatch_(rec) ? "PESEL nie zgadza się z datą urodzenia: sprawdź oba pola" : f.key === "paszport_do" && rec[f.key] ? "Paszport do wymiany (ważny krócej niż 6 miesięcy od wylotu)" : f.label));
+}
+
+// PESEL poprawny, ale wskazuje inną datę urodzenia niż wpisana.
+function peselMismatch_(rec) {
+  return /^\d{11}$/.test(rec.pesel || "") && !!rec.data_ur && peselDate_(rec.pesel) !== normDate_(rec.data_ur);
 }
 
 // Ważność paszportu: co najmniej 6 miesięcy od wylotu. Krócej = brak, trzeba wymienić paszport przed wyjazdem.
@@ -372,6 +403,7 @@ function menuImport() {
     if (iP >= 0) row[d.col["wspólnota/miasto"]] = String(r[iP] || "").trim();
     if (wiek) row[d.col[TECH.wiek]] = wiek;
     row[d.col[TECH.token]] = newToken_();
+    row[d.col[TECH.naLiscie]] = "jedzie"; // zakładka Import = lista Artura
     out.push(row); added++;
     byName[k] = null;
   });
@@ -485,7 +517,7 @@ function menuSendTest() {
 function menuSendAll() {
   const ui = SpreadsheetApp.getUi();
   const d = rows_();
-  const off = (i) => /^nie/i.test(String(get_(d.values[i], d.col, TECH.naLiscie)).trim());
+  const off = (i) => !jedzie_(d.values[i], d.col);
   const skipped = d.values.filter((r, i) => off(i)).length;
   const todo = d.values.map((r, i) => i).filter((i) => !off(i) && !get_(d.values[i], d.col, TECH.sent) && normEmail_(get_(d.values[i], d.col, "email")));
   const quota = MailApp.getRemainingDailyQuota();
@@ -501,7 +533,7 @@ function menuSendSelected() {
   const sh = sheet_(); const sel = sh.getActiveRange(); const d = rows_(); let n = 0;
   for (let row = sel.getRow(); row < sel.getRow() + sel.getNumRows(); row++) {
     if (row < 2) continue;
-    if (/^nie/i.test(String(get_(d.values[row - 2] || [], d.col, TECH.naLiscie)).trim())) continue;
+    if (!jedzie_(d.values[row - 2] || [], d.col)) continue;
     if (sendRow_(d, row - 2) === "ok") n++;
   }
   SpreadsheetApp.getUi().alert(`Wysłano: ${n}.`);
@@ -549,6 +581,7 @@ function doPost(e) {
       case "parentConsent": return json_(apiParentConsent_(q));
       case "consentPdf": return json_(apiConsentPdf_(q));
       case "karta": return json_(apiKarta_(q));
+      case "kartaDane": return json_(apiKartaDane_(q));
       case "dok": return json_(apiDok_(q));
       case "foto": return json_(apiFoto_(q));
       case "orgList": return json_(apiOrgList_(q));
@@ -572,6 +605,21 @@ function publicFields_() {
   return FIELDS.map((f) => ({ key: f.key, label: f.label, edit: f.edit, req: f.req, group: f.group, type: f.type || "text", none: f.none || null, options: f.type === "pick" ? par : (f.options || null), accept: f.accept || null }));
 }
 
+// Kiedy i kto wyraził każdą zgodę. Komórka: „TAK, 2026-12-08 21:12” albo „TAK, …, rodzic: e-mail”.
+// Zgody przeniesione z wcześniejszych list mają samo „TAK”: wtedy data jest nieznana.
+function zgodyInfo_(r, col) {
+  const out = {};
+  CONSENTS.forEach((k) => {
+    const f = FIELDS.find((x) => x.key === k);
+    const raw = String(get_(r, col, f.header) == null ? "" : get_(r, col, f.header)).trim();
+    if (!/^TAK/i.test(raw) && get_(r, col, f.header) !== true) { out[k] = null; return; }
+    const m = raw.match(/(\d{4}-\d{2}-\d{2})(?:[ T](\d{1,2}:\d{2}))?/);
+    const rp = raw.match(/rodzic:\s*(.+)$/i);
+    out[k] = { data: m ? m[1] : "", godz: m && m[2] ? m[2] : "", rodzic: rp ? rp[1].trim() : "" };
+  });
+  return out;
+}
+
 function apiMe_(q) {
   const p = findByToken_(q.t);
   if (!p) return { ok: false, error: "nieznany link" };
@@ -581,7 +629,7 @@ function apiMe_(q) {
   FIELDS.filter((f) => f.type === "file").forEach((f) => (rec[f.key] = rec[f.key] ? "wgrany" : ""));
   const full = record_(p.r, p.col);
   delete rec._wiek;
-  return { ok: true, id: asText_(get_(p.r, p.col, TECH.id)), data: rec, fields: publicFields_(), braki: braki_(full), minor: minorOf_(full), parent: parentState_(p), moje: privateFor_(p), paszport: passportNote_(full) };
+  return { ok: true, id: asText_(get_(p.r, p.col, TECH.id)), data: rec, fields: publicFields_(), braki: braki_(full), minor: minorOf_(full), parent: parentState_(p), moje: privateFor_(p), paszport: passportNote_(full), zgody: zgodyInfo_(p.r, p.col) };
 }
 
 /* ───────────── część dla zalogowanych ─────────────
@@ -716,7 +764,7 @@ function apiSave_(q) {
   fresh.sh.getRange(fresh.row, fresh.col[TECH.braki] + 1).setValue(b.length ? b.join("; ") : "komplet");
   const m = minorOf_(rec);
   fresh.sh.getRange(fresh.row, fresh.col[TECH.minor] + 1).setValue(m == null ? "?" : m ? "TAK" : "NIE");
-  return { ok: true, changed: changed.length, braki: b, minor: m, parent: parentState_(fresh), paszport: passportNote_(rec), warn: peselErr || "" };
+  return { ok: true, changed: changed.length, braki: b, minor: m, parent: parentState_(fresh), paszport: passportNote_(rec), warn: peselErr || "", zgody: zgodyInfo_(fresh.r, fresh.col) };
 }
 
 function apiUpload_(q) {
@@ -770,49 +818,167 @@ function apiRegister_(q) {
 
 function fileIdOf_(url) { const m = String(url || "").match(/\/d\/([-\w]+)|[?&]id=([-\w]+)/); return m ? (m[1] || m[2]) : ""; }
 
-function kartaPdf_(r, col, row) {
-  const rec = record_(r, col);
-  const pid = asText_(get_(r, col, TECH.id)) || ("wiersz-" + row);
+/* ═════════════ KARTA UCZESTNIKA W 4 JĘZYKACH ═════════════
+ * Jedno źródło danych dla podglądu w portalu, panelu i PDF.
+ * Karta jest dla osoby postronnej (policja, lekarz, pracownik hotelu): kim jest ta osoba, do jakiej grupy należy, do kogo dzwonić.
+ * Teksty po koreańsku i japońsku: do sprawdzenia przez osobę znającą język przed drukiem.
+ */
+const KARTA_I18N = {
+  tytul: ["Karta uczestnika", "Participant card", "참가자 카드", "参加者カード"],
+  intro: [
+    "Ta osoba jest uczestnikiem katolickiej pielgrzymki z Polski na Światowe Dni Młodzieży w Seulu (1–21 sierpnia 2027, Japonia i Korea Południowa). Jeśli potrzebuje pomocy, zgubiła się albo nie może się porozumieć, prosimy o telefon do opiekuna grupy lub organizatorów podanych niżej.",
+    "This person is a member of a Catholic pilgrimage group from Poland travelling to World Youth Day Seoul (1–21 August 2027, Japan and South Korea). If they need help, are lost or cannot communicate, please call the group leader or the organisers listed below.",
+    "이 사람은 서울 세계청년대회(2027년 8월 1일–21일, 일본 및 대한민국)에 참가하는 폴란드 가톨릭 순례단의 일원입니다. 도움이 필요하거나 길을 잃었거나 의사소통이 어려운 경우, 아래의 그룹 인솔자 또는 주최자에게 전화해 주십시오.",
+    "この方は、ソウルで開催されるワールドユースデー（2027年8月1日〜21日、日本・韓国）に参加するポーランドのカトリック巡礼団の一員です。助けが必要な場合、迷子になった場合、または言葉が通じない場合は、下記のグループリーダーまたは主催者にお電話ください。",
+  ],
+  imie: ["Imię i nazwisko", "Name", "성명", "氏名"],
+  dataUr: ["Data urodzenia", "Date of birth", "생년월일", "生年月日"],
+  obyw: ["Obywatelstwo", "Nationality", "국적", "国籍"],
+  paszport: ["Paszport", "Passport", "여권", "パスポート"],
+  telefon: ["Telefon uczestnika", "Participant's phone", "본인 전화번호", "本人の電話番号"],
+  jezyki: ["Mówi po", "Speaks", "사용 언어", "話せる言語"],
+  grupa: ["Grupa", "Group", "그룹", "グループ"],
+  opiekun: ["Opiekun grupy", "Group leader", "그룹 인솔자", "グループリーダー"],
+  zdrowie: ["Zdrowie, alergie, leki", "Health, allergies, medication", "건강, 알레르기, 복용 약", "健康・アレルギー・服用薬"],
+  alarm: ["Kontakt alarmowy w Polsce", "Emergency contact in Poland", "폴란드 비상 연락처", "ポーランドの緊急連絡先"],
+  rodzic: ["Rodzic / opiekun prawny", "Parent / legal guardian", "부모 / 법정 보호자", "親・法定保護者"],
+  maloletni: ["Osoba niepełnoletnia", "Minor (under 18)", "미성년자 (18세 미만)", "未成年者（18歳未満）"],
+  organizatorzy: ["Organizatorzy wyjazdu", "Trip organisers", "순례 주최자", "巡礼の主催者"],
+  alarmowe: ["Numery alarmowe", "Emergency numbers", "긴급 전화", "緊急電話"],
+  policja: ["policja", "police", "경찰", "警察"],
+  pogotowie: ["pogotowie i straż", "ambulance & fire", "구급·소방", "救急・消防"],
+  dyzur: ["telefon dyżurny 24 h", "24 h duty phone", "24시간 긴급", "24時間緊急"],
+  ambasady: ["Ambasady RP", "Embassies of Poland", "주재 폴란드 대사관", "ポーランド大使館"],
+};
+const KARTA_KRAJE = [
+  { kraj: ["Japonia", "Japan", "일본", "日本"], policja: "110", pogotowie: "119" },
+  { kraj: ["Korea Płd.", "South Korea", "대한민국", "韓国"], policja: "112", pogotowie: "119" },
+];
+// [do sprawdzenia przed wyjazdem na gov.pl/web/japonia i gov.pl/web/republikakorei]
+const KARTA_AMBASADY = [
+  { gdzie: ["Tokio", "Tokyo", "도쿄", "東京"], tel: "+81 3 5794 7020", dyzur: "+81 80 4610 7020" },
+  { gdzie: ["Seul", "Seoul", "서울", "ソウル"], tel: "+82 2 723 9681", dyzur: "+82 10 3840 9681" },
+];
+// Infolinie dla turystów (24 h, po angielsku). Japonia: JNTO Japan Visitor Hotline. Korea: 1330 (z komórki: 02-1330).
+const KARTA_INFOLINIE = [
+  { kraj: "Japonia", nazwa: "Japan Visitor Hotline (24 h, angielski)", tel: "050-3816-2787" },
+  { kraj: "Korea", nazwa: "Korea Travel Hotline (24 h, angielski)", tel: "1330 (z komórki 02-1330)" },
+];
+const KARTA_JEZYKI = [["polski", "Polish", "폴란드어", "ポーランド語"], ["angielski", "English", "영어", "英語"], ["japoński", "Japanese", "일본어", "日本語"], ["koreański", "Korean", "한국어", "韓国語"]];
+// Role kadry w 4 językach (dla osoby postronnej).
+const ROLE_I18N = {
+  "organizator": ["organizator", "organiser", "주최자", "主催者"],
+  "opiekun grupy": ["opiekun grupy", "group leader", "그룹 인솔자", "グループリーダー"],
+  "przewodnik": ["przewodnik", "tour guide", "가이드", "ガイド"],
+  "ksiądz": ["ksiądz", "priest", "신부", "神父"],
+  "katechista": ["katechista", "catechist", "교리교사", "カテキスタ"],
+  "kleryk": ["kleryk", "seminarian", "신학생", "神学生"],
+  "siostra zakonna": ["siostra zakonna", "religious sister", "수녀", "修道女"],
+  "lekarz grupy": ["lekarz grupy", "group doctor", "그룹 의사", "グループの医師"],
+  "medyk grupy": ["medyk grupy", "group medic", "의료 담당", "医療担当"],
+  "tłumacz": ["tłumacz", "interpreter", "통역사", "通訳"],
+  "kierowca": ["kierowca", "driver", "운전기사", "運転手"],
+};
+function roleI18n_(rola) {
+  const parts = String(rola || "").toLowerCase().split(/\s*[,;/]\s*/).filter(Boolean);
+  for (const k of ["opiekun grupy", "lekarz grupy", "medyk grupy", "przewodnik", "tłumacz", "ksiądz", "organizator", "siostra zakonna", "kleryk", "katechista", "kierowca"]) {
+    if (parts.some((p) => p.startsWith(k.split(" ")[0]) && (k.indexOf(" ") < 0 || p.indexOf(k.split(" ")[1]) >= 0))) return ROLE_I18N[k];
+  }
+  return rola ? [rola, rola, rola, rola] : null;
+}
+
+// Zakładka „Noclegi”: na kartę trafiają tylko wiersze z „potwierdzone” = TAK.
+const NOCLEGI_COLS = ["od (data)", "do (data)", "miasto", "nazwa noclegu", "adres w lokalnym języku (dla taksówki)", "telefon", "potwierdzone (TAK)"];
+function noclegiSheet_() {
+  const ss = SpreadsheetApp.getActive();
+  let sh = ss.getSheetByName(CONFIG.SHEET_NOCLEGI);
+  if (!sh) {
+    sh = ss.insertSheet(CONFIG.SHEET_NOCLEGI);
+    sh.getRange(1, 1, 1, NOCLEGI_COLS.length).setValues([NOCLEGI_COLS]).setFontWeight("bold");
+    sh.getRange(2, 1, 200, 2).setNumberFormat("@"); sh.getRange(2, 6, 200, 1).setNumberFormat("@");
+    sh.setFrozenRows(1);
+  }
+  return sh;
+}
+function noclegi_() {
+  const sh = SpreadsheetApp.getActive().getSheetByName(CONFIG.SHEET_NOCLEGI);
+  if (!sh || sh.getLastRow() < 2) return [];
+  return sh.getRange(2, 1, sh.getLastRow() - 1, NOCLEGI_COLS.length).getValues()
+    .filter((r) => /^tak/i.test(String(r[6]).trim()) && String(r[3]).trim())
+    .map((r) => ({ od: normDate_(r[0]), do: normDate_(r[1]), miasto: asText_(r[2]), nazwa: asText_(r[3]), adres: asText_(r[4]), tel: asText_(r[5]).replace(/^'/, "") }));
+}
+
+function kartaDane_(p) {
+  const rec = record_(p.r, p.col);
   const minor = minorOf_(rec);
-  const full = [rec.imie, rec.drugie_imie, rec.nazwisko].filter(Boolean).join(" ");
-  const doc = DocumentApp.create(`Karta wyjazdowa ${pid} ${full}`);
+  const priv = privateFor_(p) || {};
+  const d = rows_();
+  const findPerson = (name) => { const n = String(name || "").trim().toLowerCase(); if (!n) return null; const r = d.values.find((x) => `${asText_(get_(x, d.col, "imię"))} ${asText_(get_(x, d.col, "nazwisko"))}`.trim().toLowerCase() === n); return r ? { tel: normPhone_(get_(r, d.col, "telefon")) } : null; };
+  const opName = asText_(get_(p.r, p.col, TECH.opiekunGrupy)).trim();
+  let opiekun = null;
+  if (opName) { const k = (priv.kontakty || []).find((x) => x.kto.toLowerCase() === opName.toLowerCase()); const f = findPerson(opName); opiekun = { kto: opName, tel: (k && k.tel) || (f && f.tel) || "", rola: ROLE_I18N["opiekun grupy"] }; }
+  const kw = String(rec.kwalifikacje || "");
+  const jezyki = [0, ...(/angielsku/.test(kw) ? [1] : []), ...(/japoński/.test(kw) ? [2] : []), ...(/koreański/.test(kw) ? [3] : [])].map((i) => KARTA_JEZYKI[i]);
+  const pn = passportNote_(rec);
+  const polisy = (priv.dokumenty || []).filter((x) => /polis|ubezp/i.test(x.rodzaj + " " + x.nazwa)).map((x) => ({ nazwa: x.nazwa, numer: x.numer, tel: x.tel }));
+  return {
+    ok: true, i18n: KARTA_I18N, kraje: KARTA_KRAJE, ambasady: KARTA_AMBASADY, infolinie: KARTA_INFOLINIE,
+    osoba: {
+      id: asText_(get_(p.r, p.col, TECH.id)), imie: [rec.imie, rec.drugie_imie, rec.nazwisko].filter(Boolean).join(" "),
+      dataUr: rec.data_ur, obywatelstwo: rec.obywatelstwo, paszportNr: rec.paszport_nr, paszportDo: rec.paszport_do, paszportWymiana: !!pn,
+      telefon: rec.telefon, jezyki, zdrowie: rec.dieta, alarm: rec.kontakt_alarmowy, niepelnoletni: minor === true,
+      rodzic: minor === true ? { kto: [rec.opiekun_imie, rec.opiekun_nazwisko].filter(Boolean).join(" "), tel: rec.opiekun_telefon } : null,
+      grupa: asText_(get_(p.r, p.col, TECH.grupa)), opiekun, parafia: rec.wspolnota,
+      zdjecie: !!fileIdOf_(get_(p.r, p.col, "zdjęcie (plik)")),
+    },
+    kontakty: (priv.kontakty || []).filter((k) => k.tel && (!opiekun || k.kto.toLowerCase() !== opiekun.kto.toLowerCase())).map((k) => ({ kto: k.kto, rola: roleI18n_(k.rola), tel: k.tel })).slice(0, 6),
+    noclegi: noclegi_(), polisy,
+  };
+}
+
+function apiKartaDane_(q) {
+  const p = findByToken_(q.t);
+  if (!p) return { ok: false, error: "nieznany link" };
+  return kartaDane_(p);
+}
+
+function kartaPdf_(r, col, row) {
+  const p = { ...rows_(), i: row - 2, row, r, col };
+  const K = kartaDane_(p), o = K.osoba, T = K.i18n;
+  const pid = o.id || ("wiersz-" + row);
+  const doc = DocumentApp.create(`Karta uczestnika ${pid} ${o.imie}`);
   const body = doc.getBody();
-  body.setMarginTop(36).setMarginBottom(36).setMarginLeft(42).setMarginRight(42);
-  body.appendParagraph("KARTA WYJAZDOWA · PIELGRZYMKA ŚDM 2027 · JAPONIA I KOREA · 1–21.08.2027").setFontSize(9).setBold(true).setForegroundColor("#a3303a");
-  body.appendParagraph(full || "(brak imienia)").setHeading(DocumentApp.ParagraphHeading.HEADING1);
-  // zdjęcie + najważniejsze dane obok siebie
+  body.setMarginTop(28).setMarginBottom(28).setMarginLeft(36).setMarginRight(36);
+  const lab = (k) => T[k].join("\n");
+  body.appendParagraph(T.tytul.join(" · ") + " · ŚDM / WYD Seoul 2027").setFontSize(10).setBold(true).setForegroundColor("#a3303a");
+  body.appendParagraph(o.imie || "(brak imienia)").setHeading(DocumentApp.ParagraphHeading.HEADING1);
+  T.intro.forEach((t) => body.appendParagraph(t).setFontSize(8.5).setBold(false).setForegroundColor("#333333"));
   const t = body.appendTable([["", ""]]);
   t.setBorderWidth(0);
   const left = t.getCell(0, 0), right = t.getCell(0, 1);
-  left.setWidth(150);
+  left.setWidth(130);
   const ph = fileIdOf_(get_(r, col, "zdjęcie (plik)"));
-  if (ph) { try { const img = left.appendImage(DriveApp.getFileById(ph).getBlob()); const w = 135; img.setHeight(Math.round(img.getHeight() * w / img.getWidth())).setWidth(w); } catch (_) { left.appendParagraph("(zdjęcie niedostępne)"); } }
+  if (ph) { try { const img = left.appendImage(DriveApp.getFileById(ph).getBlob()); const w = 115; img.setHeight(Math.round(img.getHeight() * w / img.getWidth())).setWidth(w); } catch (_) { left.appendParagraph("(zdjęcie niedostępne)"); } }
   else left.appendParagraph("(brak zdjęcia)");
-  const g = asText_(get_(r, col, TECH.grupa)), og = asText_(get_(r, col, TECH.opiekunGrupy));
-  const pn = passportNote_(rec);
   const kv = [
-    ["Id", pid],
-    ["Data urodzenia", rec.data_ur || "—"],
-    ["Paszport", `${rec.paszport_nr || "—"}, ważny do ${rec.paszport_do || "—"}${pn ? " (DO WYMIANY)" : ""}`],
-    ["Telefon", rec.telefon || "—"],
-    ["Kontakt alarmowy w Polsce", rec.kontakt_alarmowy || "—"],
-    ["Zdrowie, alergie, dieta, leki", rec.dieta || "—"],
-    ["Parafia / wspólnota", [rec.wspolnota, rec.wspolnota_nr].filter(Boolean).join(", ") || "—"],
-    ["Grupa / opiekun", [g, og].filter(Boolean).join(", ") || "przydział później"],
+    ["imie", o.imie], ["dataUr", o.dataUr], ["obyw", o.obywatelstwo],
+    ["paszport", [o.paszportNr, o.paszportDo ? "→ " + o.paszportDo : ""].filter(Boolean).join(" ")],
+    ["telefon", o.telefon], ["jezyki", o.jezyki.map((j) => j[1]).join(", ")],
+    ["grupa", [o.grupa, o.parafia].filter(Boolean).join(" · ")],
+    ["opiekun", o.opiekun ? [o.opiekun.kto, o.opiekun.tel].filter(Boolean).join(", ") : ""],
+    ["zdrowie", o.zdrowie], ["alarm", o.alarm],
   ];
-  if (minor === true) kv.push(["Rodzic / opiekun prawny", [rec.opiekun_imie, rec.opiekun_nazwisko, rec.opiekun_telefon].filter(Boolean).join(" ") || "—"]);
-  const kt = right.appendTable(kv);
+  if (o.niepelnoletni) kv.push(["rodzic", o.rodzic ? [o.rodzic.kto, o.rodzic.tel].filter(Boolean).join(", ") : ""], ["maloletni", "✓"]);
+  const kt = right.appendTable(kv.map(([k, v]) => [lab(k), v || "—"]));
   kt.setBorderColor("#d8cfbf");
-  for (let i = 0; i < kt.getNumRows(); i++) { kt.getCell(i, 0).setWidth(130).editAsText().setBold(true).setFontSize(9); kt.getCell(i, 1).editAsText().setFontSize(10); }
-  // kontakty
-  body.appendParagraph("Kontakty w drodze").setHeading(DocumentApp.ParagraphHeading.HEADING3);
-  const p0 = findByToken_(String(get_(r, col, TECH.token) || ""));
-  const priv = p0 ? privateFor_(p0) : { kontakty: [], dokumenty: [] };
-  const lines = (priv.kontakty || []).map((k) => `${k.kto}${k.rola ? " (" + k.rola + ")" : ""}: ${[k.tel, k.email].filter(Boolean).join(", ")}`);
-  (priv.dokumenty || []).filter((d) => d.tel).forEach((d) => lines.push(`${d.nazwa}${d.numer ? " nr " + d.numer : ""}: ${d.tel}`));
-  if (!lines.length) lines.push("Telefony kadry pojawią się tu przed wyjazdem (portal: Moja pielgrzymka → Kontakty).");
-  lines.forEach((l) => body.appendListItem(l).setFontSize(10));
-  body.appendParagraph("Numery alarmowe. Japonia: 110 policja, 119 pogotowie i straż. Korea: 112 policja, 119 pogotowie i straż.").setFontSize(10).setBold(true);
+  for (let i = 0; i < kt.getNumRows(); i++) { kt.getCell(i, 0).setWidth(150).editAsText().setBold(true).setFontSize(7.5); kt.getCell(i, 1).editAsText().setFontSize(10.5).setBold(false); }
+  body.appendParagraph(T.organizatorzy.join(" · ")).setHeading(DocumentApp.ParagraphHeading.HEADING3);
+  const kl = K.kontakty.length ? K.kontakty.map((k) => `${k.kto}${k.rola ? " (" + k.rola[0] + " / " + k.rola[1] + ")" : ""}: ${k.tel}`) : ["Telefony kadry pojawią się tu przed wyjazdem. / Staff phone numbers will be added before departure."];
+  kl.forEach((l) => body.appendListItem(l).setFontSize(10));
+  body.appendParagraph(T.alarmowe.join(" · ")).setHeading(DocumentApp.ParagraphHeading.HEADING3);
+  K.kraje.forEach((k) => body.appendListItem(`${k.kraj.join(" / ")}: ${k.policja} (${T.policja.join(" / ")}) · ${k.pogotowie} (${T.pogotowie.join(" / ")})`).setFontSize(9.5));
+  body.appendParagraph(T.ambasady.join(" · ")).setHeading(DocumentApp.ParagraphHeading.HEADING3);
+  K.ambasady.forEach((a) => body.appendListItem(`${a.gdzie.join(" / ")}: ${a.tel} · ${T.dyzur.join(" / ")}: ${a.dyzur}`).setFontSize(9.5));
   // skan paszportu na drugiej stronie
   const sc = fileIdOf_(get_(r, col, "skan paszportu (plik)"));
   if (sc) {
@@ -827,7 +993,7 @@ function kartaPdf_(r, col, row) {
   }
   doc.saveAndClose();
   const file = DriveApp.getFileById(doc.getId());
-  const pdf = file.getAs("application/pdf").setName(`Karta wyjazdowa ${pid} ${full}.pdf`);
+  const pdf = file.getAs("application/pdf").setName(`Karta uczestnika ${pid} ${o.imie}.pdf`);
   file.setTrashed(true);
   return pdf;
 }
@@ -914,7 +1080,7 @@ function apiParentMe_(q) {
     zgoda_zdrowie: "Zgadzam się na przetwarzanie informacji o zdrowiu, alergiach, lekach i diecie mojego dziecka oraz na przekazanie ich, w niezbędnym zakresie, hotelom, przewoźnikom i służbom medycznym, także w Japonii i Korei",
     zgoda_przekazanie: "Zgadzam się na przekazanie danych mojego dziecka liniom lotniczym, hotelom, przewoźnikom, przewodnikom i ubezpieczycielowi, także w Japonii i Korei Południowej",
   };
-  return { ok: true, kid: { imie: rec.imie, nazwisko: rec.nazwisko }, parent: { imie: rec.opiekun_imie, nazwisko: rec.opiekun_nazwisko }, consents, labels, zgodaPlik: !!rec.f_zgoda };
+  return { ok: true, kid: { imie: rec.imie, nazwisko: rec.nazwisko }, parent: { imie: rec.opiekun_imie, nazwisko: rec.opiekun_nazwisko }, consents, labels, zgodaPlik: !!rec.f_zgoda, zgody: zgodyInfo_(p.r, p.col) };
 }
 
 function apiParentConsent_(q) {
@@ -938,7 +1104,8 @@ function apiParentConsent_(q) {
     const b = braki_(record_(fresh.r, fresh.col));
     fresh.sh.getRange(fresh.row, fresh.col[TECH.braki] + 1).setValue(b.length ? b.join("; ") : "komplet");
   }
-  return { ok: true, changed: changed.length };
+  const now = findByParent_(q.r);
+  return { ok: true, changed: changed.length, zgody: now ? zgodyInfo_(now.r, now.col) : null };
 }
 
 // Zgoda na wyjazd do podpisu: PDF z danymi dziecka i rodzica, po polsku i po angielsku.
@@ -997,6 +1164,9 @@ function rolesValidation_() {
     r.getValues().forEach((v, i) => { if (/^tak/i.test(String(v[0]))) d.sh.getRange(i + 2, kc + 1).setValue(true); else if (/^nie/i.test(String(v[0]))) d.sh.getRange(i + 2, kc + 1).setValue(false); });
     r.setDataValidation(SpreadsheetApp.newDataValidation().requireCheckbox().build());
   }
+  // Status wyjazdu: lista do wyboru (puste = do ustalenia).
+  const sc = d.col[TECH.naLiscie];
+  if (sc != null) d.sh.getRange(2, sc + 1, Math.max(1, d.values.length + 50), 1).setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(STATUSY, true).setAllowInvalid(false).build());
   // Paszport do wymiany: komórka „paszport ważny do” świeci na czerwono, gdy data < 6 miesięcy od wylotu.
   const pcI = d.col["paszport ważny do"];
   if (pcI != null) {
@@ -1135,13 +1305,16 @@ function apiFoto_(q) {
  * Nic tu nie blokuje uczestników: to podgląd, czego brakuje.
  */
 function apiOrgList_(q) {
-  let full = q._admin === true; // wywołanie z panelu zarządczego (po weryfikacji konta Google)
+  // Pełne dane (wpłaty, PESEL, paszport, zdrowie…) tylko w panelu zarządczym po zalogowaniu kontem Google.
+  // W portalu organizator widzi stan formalności i kontakt do osoby (a przy niepełnoletnich do rodzica).
+  const full = q._admin === true, decyduje = q._decyduje === true;
+  let panel = false;
   if (!full) {
     const p = findByToken_(q.t);
     if (!p) return { ok: false, error: "nieznany link" };
     const me = asText_(get_(p.r, p.col, TECH.id));
     if (!/organizator/.test(String(get_(p.r, p.col, TECH.rola)))) return { ok: false, error: "tylko dla organizatorów" };
-    full = CONFIG.SENSITIVE_IDS.includes(me);
+    panel = CONFIG.SENSITIVE_IDS.includes(me);
   }
   const d = rows_();
   const ss = SpreadsheetApp.getActive();
@@ -1168,8 +1341,7 @@ function apiOrgList_(q) {
     const o = {
       id, imie: rec.imie, nazwisko: rec.nazwisko, parafia: rec.wspolnota, nr: rec.wspolnota_nr,
       telefon: rec.telefon, email: rec.email, rola: asText_(get_(r, d.col, TECH.rola)),
-      naLiscie: !/^nie/i.test(String(get_(r, d.col, TECH.naLiscie)).trim()),
-      naLiscieOpis: asText_(get_(r, d.col, TECH.naLiscie)),
+      naLiscie: jedzie_(r, d.col), status: statusOf_(r, d.col),
       wiek: minor == null ? asText_(get_(r, d.col, TECH.wiek)) || "?" : "", niepelnoletni: minor,
       braki: b.map((x) => x.replace(/ \(.*\)$/, "")), paszportWymiana: !!pn,
       zgody: CONFIG && ["rodo", "zgoda_zdrowie", "zgoda_przekazanie"].filter((k) => rec[k] === true).length,
@@ -1179,6 +1351,10 @@ function apiOrgList_(q) {
       grupa: asText_(get_(r, d.col, TECH.grupa)), opiekunGrupy: asText_(get_(r, d.col, TECH.opiekunGrupy)),
       kwalifikacje: rec.kwalifikacje || "",
     };
+    if (!full) {
+      delete o.wplacono; delete o.cena;
+      if (minor === true) Object.assign(o, { rodzicKto: [rec.opiekun_imie, rec.opiekun_nazwisko].filter(Boolean).join(" "), rodzicTel: rec.opiekun_telefon, rodzicEmail: rec.opiekun_email });
+    }
     if (full) Object.assign(o, {
       dataUr: rec.data_ur, paszportNr: rec.paszport_nr, paszportDo: rec.paszport_do,
       pesel: rec.pesel, adres: [rec.adres, rec.kod, rec.miasto].filter(Boolean).join(", "), obywatelstwo: rec.obywatelstwo,
@@ -1188,7 +1364,9 @@ function apiOrgList_(q) {
     });
     return o;
   });
-  return { ok: true, full, settings: settings_(), list, kiedy: Utilities.formatDate(new Date(), "Europe/Warsaw", "yyyy-MM-dd HH:mm") };
+  // Osoby spoza „jedzie” widzą tylko decydujący o liście (w panelu). Pozostali dostają wyłącznie jadących.
+  const visible = decyduje ? list : list.filter((x) => x.naLiscie);
+  return { ok: true, full, panel, decyduje, statusy: decyduje ? STATUSY : null, settings: full ? settings_() : null, list: visible, kiedy: Utilities.formatDate(new Date(), "Europe/Warsaw", "yyyy-MM-dd HH:mm") };
 }
 
 
@@ -1289,7 +1467,12 @@ function adminAuth_(idt) {
   }
   const name = admins_()[email];
   if (!name) return { err: `Konto ${email} nie ma dostępu do panelu.` };
-  return { email, name };
+  return { email, name, decyduje: deciders_().includes(email) };
+}
+
+// Kto decyduje o statusie wyjazdu (jedzie / rezerwa / waha się / rezygnacja) i widzi osoby spoza „jedzie”.
+function deciders_() {
+  return (PropertiesService.getScriptProperties().getProperty("LISTA_DECYDUJE") || "").split(/[;,\s]+/).map((e) => e.trim().toLowerCase()).filter((e) => /@/.test(e));
 }
 
 function admins_() {
@@ -1310,6 +1493,20 @@ function menuAdmins() {
   PropertiesService.getScriptProperties().setProperty("ADMINS", v);
   logAccess_("właściciel skryptu", "zmiana listy dostępu do panelu", "", Object.keys(admins_()).join(", "));
   ui.alert("Dostęp do panelu mają teraz:\n" + Object.entries(admins_()).map(([e, n]) => `${n} (${e})`).join("\n"));
+  menuDeciders();
+}
+
+function menuDeciders() {
+  const ui = SpreadsheetApp.getUi();
+  const cur = deciders_().join("; ");
+  const r = ui.prompt("Kto decyduje o liście jadących",
+    "E-maile osób, które ustawiają status (jedzie / lista rezerwowa / waha się / rezygnacja) i widzą osoby spoza „jedzie”. Muszą też mieć dostęp do panelu. Oddziel średnikiem.\n\nObecnie: " + (cur || "(nikt)"), ui.ButtonSet.OK_CANCEL);
+  if (r.getSelectedButton() !== ui.Button.OK) return;
+  const v = r.getResponseText().trim();
+  if (!v) { ui.alert("Nic nie zmieniłem (puste pole)."); return; }
+  PropertiesService.getScriptProperties().setProperty("LISTA_DECYDUJE", v);
+  logAccess_("właściciel skryptu", "zmiana: kto decyduje o liście", "", deciders_().join(", "));
+  ui.alert("O liście decydują: " + deciders_().join(", "));
 }
 
 function logAccess_(who, action, id, extra) {
@@ -1325,33 +1522,47 @@ function rowById_(id) {
   return i < 0 ? null : { ...d, i, row: i + 2, r: d.values[i] };
 }
 
-const ADMIN_LOG = { list: "lista", person: "wgląd w dane", save: "zmiana danych", file: "pobranie pliku", karta: "karta PDF", link: "wysłanie linku", newcode: "nowy kod", remind: "przypomnienie o brakach", export: "eksport" };
+const ADMIN_LOG = { kartyBulk: "karty uczestników (zbiorczo)", kartaDane: "karta uczestnika (podgląd)", status: "status wyjazdu", settings: "ustawienia: odczyt", setSetting: "ustawienia: zmiana", list: "lista", person: "wgląd w dane", save: "zmiana danych", file: "pobranie pliku", karta: "karta PDF", link: "wysłanie linku", newcode: "nowy kod", remind: "przypomnienie o brakach", export: "eksport" };
 
 function apiAdmin_(q) {
   const a = adminAuth_(q.idt);
   if (a.err) return { ok: false, error: a.err, auth: false };
   const op = String(q.op || "");
   const res = adminOp_(op, q, a);
-  if (op !== "me") logAccess_(a.name, ADMIN_LOG[op] || op, q.id, op === "export" ? q.kind : op === "save" ? Object.keys(q.data || {}).join(", ") : op === "file" ? q.key : "");
+  if (op !== "me") logAccess_(a.name, ADMIN_LOG[op] || op, q.id, op === "export" ? q.kind : op === "kartyBulk" ? `${(q.ids || []).length} osób` : op === "setSetting" ? `${q.key}=${q.value}` : op === "status" ? String(q.value || "do ustalenia") : op === "save" ? Object.keys(q.data || {}).join(", ") : op === "file" ? q.key : "");
   return res;
 }
 
 function adminOp_(op, q, a) {
   if (op === "me") return { ok: true, me: a };
+  if (op === "status") {
+    if (!a.decyduje) return { ok: false, error: "Status wyjazdu ustawiają tylko osoby decydujące o liście." };
+    const v = String(q.value || "").trim().toLowerCase();
+    if (v && !STATUSY.includes(v)) return { ok: false, error: "nieznany status" };
+    const p = rowById_(q.id); if (!p) return { ok: false, error: "nie ma takiej osoby" };
+    const old = statusOf_(p.r, p.col);
+    if (old === v) return { ok: true, status: v };
+    p.sh.getRange(p.row, p.col[TECH.naLiscie] + 1).setValue(v);
+    const stamp = Utilities.formatDate(new Date(), "Europe/Warsaw", "yyyy-MM-dd HH:mm");
+    const prev = String(get_(p.r, p.col, TECH.changes) || "");
+    p.sh.getRange(p.row, p.col[TECH.changes] + 1).setValue((`${stamp} [${a.name}]: status wyjazdu ${old || "do ustalenia"} → ${v || "do ustalenia"}` + (prev ? "\n" + prev : "")).slice(0, 4000));
+    return { ok: true, status: v };
+  }
   if (op === "list") {
     // ta sama lista co w portalu, z pełnym zakresem danych
-    return adminList_();
+    return adminList_(a);
   }
   if (op === "person") {
     const p = rowById_(q.id); if (!p) return { ok: false, error: "nie ma takiej osoby" };
+    if (!a.decyduje && !jedzie_(p.r, p.col)) return { ok: false, error: "Tę osobę widzą tylko decydujący o liście." };
     const rec = record_(p.r, p.col);
     const files = {};
     FIELDS.filter((f) => f.type === "file").forEach((f) => (files[f.key] = !!fileIdOf_(get_(p.r, p.col, f.header))));
     FIELDS.filter((f) => f.type === "file").forEach((f) => (rec[f.key] = files[f.key] ? "wgrany" : ""));
     return {
-      ok: true, id: q.id, data: rec, fields: publicFields_(), braki: braki_(record_(p.r, p.col)), minor: minorOf_(record_(p.r, p.col)),
+      ok: true, id: q.id, data: rec, fields: publicFields_(), zgody: zgodyInfo_(p.r, p.col), braki: braki_(record_(p.r, p.col)), minor: minorOf_(record_(p.r, p.col)),
       tech: {
-        rola: asText_(get_(p.r, p.col, TECH.rola)), naLiscie: asText_(get_(p.r, p.col, TECH.naLiscie)), grupa: asText_(get_(p.r, p.col, TECH.grupa)),
+        rola: asText_(get_(p.r, p.col, TECH.rola)), status: statusOf_(p.r, p.col), grupa: asText_(get_(p.r, p.col, TECH.grupa)),
         opiekunGrupy: asText_(get_(p.r, p.col, TECH.opiekunGrupy)), linkWyslany: asText_(get_(p.r, p.col, TECH.sent)), ostatnie: asText_(get_(p.r, p.col, TECH.last)),
         zmiany: asText_(get_(p.r, p.col, TECH.changes)), zgodaPlik: asText_(get_(p.r, p.col, TECH.zgodaPlik)), parent: parentState_(p),
       },
@@ -1371,6 +1582,25 @@ function adminOp_(op, q, a) {
     const fid = fileIdOf_(get_(p.r, p.col, f.header)); if (!fid) return { ok: false, error: "brak pliku" };
     const b = DriveApp.getFileById(fid).getBlob();
     return { ok: true, name: b.getName(), mime: b.getContentType(), data: Utilities.base64Encode(b.getBytes()) };
+  }
+  if (op === "kartyBulk") {
+    const ids = (q.ids || []).map(String).slice(0, 150);
+    ROWS_MEMO = rows_();
+    try {
+      const out = [];
+      ids.forEach((id) => {
+        const i = ROWS_MEMO.values.findIndex((r) => asText_(get_(r, ROWS_MEMO.col, TECH.id)) === id);
+        if (i < 0) return;
+        const r = ROWS_MEMO.values[i];
+        if (!a.decyduje && !jedzie_(r, ROWS_MEMO.col)) return;
+        out.push(kartaDane_({ ...ROWS_MEMO, i, row: i + 2, r }));
+      });
+      return { ok: true, karty: out };
+    } finally { ROWS_MEMO = null; }
+  }
+  if (op === "kartaDane") {
+    const p = rowById_(q.id); if (!p) return { ok: false, error: "nie ma takiej osoby" };
+    return kartaDane_(p);
   }
   if (op === "karta") {
     const p = rowById_(q.id); if (!p) return { ok: false, error: "nie ma takiej osoby" };
@@ -1396,11 +1626,18 @@ function adminOp_(op, q, a) {
     return { ok: true, info: `Przypomnienie wysłane (${b.length} braków).` };
   }
   if (op === "export") return adminExport_(q.kind);
+  if (op === "settings") return { ok: true, settings: settings_() };
+  if (op === "setSetting") {
+    if (!(q.key in SETTINGS)) return { ok: false, error: "nieznane ustawienie" };
+    const v = typeof SETTINGS[q.key].def === "boolean" ? q.value === true : String(q.value || "").replace(/[^\d.,]/g, "");
+    setSetting_(q.key, v);
+    return { ok: true, settings: settings_() };
+  }
   return { ok: false, error: "nieznana czynność" };
 }
 
-function adminList_() {
-  const res = apiOrgList_({ _admin: true });
+function adminList_(a) {
+  const res = apiOrgList_({ _admin: true, _decyduje: a.decyduje });
   res.full = true;
   return res;
 }
@@ -1411,7 +1648,7 @@ function csv_(rows) {
 
 function adminExport_(kind) {
   const d = rows_();
-  const recs = d.values.map((r) => ({ r, rec: record_(r, d.col) })).filter((x) => !/^nie/i.test(String(get_(x.r, d.col, TECH.naLiscie)).trim()) && asText_(get_(x.r, d.col, TECH.id)));
+  const recs = d.values.map((r) => ({ r, rec: record_(r, d.col) })).filter((x) => jedzie_(x.r, d.col) && asText_(get_(x.r, d.col, TECH.id)));
   const id = (x) => asText_(get_(x.r, d.col, TECH.id));
   const imiona = (x) => [x.rec.imie, x.rec.drugie_imie].filter(Boolean).join(" ");
   let head, rows, name;

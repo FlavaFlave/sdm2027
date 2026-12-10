@@ -3,6 +3,7 @@
  * braki, wgrywanie plików. Dane trzyma skrypt Portal.gs w arkuszu organizatorów.
  */
 import { escapeHtml } from "./util.js";
+import { openKartaView } from "./karta.js";
 
 const KEY = "sdm2027-portal-t";
 const app = document.getElementById("pt-app");
@@ -121,7 +122,7 @@ function fieldHtml(f, v, minor) {
       <span class="pt-prog" data-prog="${f.key}"></span>
     </div>`;
   }
-  if (f.type === "check") return `${f.key === "rodo" ? clauseHtml(minor) : ""}<label class="pt-check"><input type="checkbox" id="${id}" data-k="${f.key}"${v ? " checked" : ""}> <span>${escapeHtml(f.label)}${star}</span></label>`;
+  if (f.type === "check") return `${f.key === "rodo" ? clauseHtml(minor) : ""}<label class="pt-check"><input type="checkbox" id="${id}" data-k="${f.key}"${v ? " checked" : ""}> <span>${escapeHtml(f.label)}${star}${v ? zgodaLine(STATE.zgody && STATE.zgody[f.key], "uczestnik") : ""}</span></label>`;
   if (f.type === "textarea" && f.none) {
     const isNone = String(v || "").trim().toLowerCase() === f.none;
     return `<div class="wide pt-nonewrap"${mo}><span class="pt-lab">${escapeHtml(f.label)}${star}</span>
@@ -226,8 +227,8 @@ function cardHtml() {
           <p class="small">Kopia paszportu: ${d.f_paszport ? "wgrana, jest w PDF" : `<span class="pt-miss">nie wgrana</span>`}</p>
         </div>
       </div>
-      <p><button class="pg-btn" type="button" data-karta>Pobierz kartę (PDF z kopią paszportu)</button> ${STATE.braki.length ? `<button type="button" class="pt-linkbtn" data-tab="form">Uzupełnij braki</button>` : ""}</p>
-      <p class="muted small">Wydrukuj ją albo zapisz w telefonie. W drodze pokaż ją opiekunowi grupy, a w razie wypadku lekarzowi.</p>
+      <p><button class="pg-btn" type="button" data-kartaview>Karta do noszenia: podgląd, druk, PDF</button> ${STATE.braki.length ? `<button type="button" class="pt-linkbtn" data-tab="form">Uzupełnij braki</button>` : ""}</p>
+      <p class="muted small">Kartkę A4 składasz na cztery, wychodzi pocztówka. Okładka i środek są dla policji, lekarza i obsługi hotelu (polski, angielski, koreański, japoński): kim jesteś, z jaką grupą jedziesz i do kogo dzwonić. Tył jest dla Ciebie: noclegi z adresami dla taksówki, numery alarmowe, ambasady, ubezpieczenie. Noś ją przy sobie, zdjęcie zapisz też w telefonie.</p>
     </section>`;
 }
 
@@ -251,51 +252,45 @@ function orgHtml() {
   if (!o) return `<section class="pt-card"><p class="muted">Wczytuję listę jadących…</p></section>`;
   if (!o.ok) return `<section class="pt-card"><p>${escapeHtml(o.error || "Nie udało się wczytać listy.")}</p></section>`;
   const f = STATE._orgF || { q: "", tryb: "lista" };
-  const L = o.list;
+  const L = o.list.filter((x) => x.id || x.nazwisko || x.imie);
   const onList = L.filter((x) => x.naLiscie);
   const cnt = (fn) => onList.filter(fn).length;
-  const zl2 = (n) => (n || 0).toLocaleString("pl-PL", { maximumFractionDigits: 0 });
   const q = f.q.trim().toLowerCase();
-  const pick = L.filter((x) => (f.tryb === "poza" ? !x.naLiscie : x.naLiscie))
+  const pick = L.filter((x) => x.naLiscie)
     .filter((x) => f.tryb !== "braki" || x.braki.length).filter((x) => f.tryb !== "komplet" || !x.braki.length)
     .filter((x) => f.tryb !== "paszport" || x.paszportWymiana).filter((x) => f.tryb !== "nielogowani" || !x.ostatnieWejscie)
-    .filter((x) => !q || `${x.imie} ${x.nazwisko} ${x.parafia} ${x.id} ${x.rola}`.toLowerCase().includes(q))
+    .filter((x) => !q || `${x.imie} ${x.nazwisko} ${x.parafia} ${x.id} ${x.rola} ${x.grupa} ${x.opiekunGrupy}`.toLowerCase().includes(q))
     .sort((a, b) => (a.nazwisko || "").localeCompare(b.nazwisko || "", "pl"));
   const chip = (v, t) => `<button type="button" class="pt-chip${f.tryb === v ? " on" : ""}" data-of="${v}">${t}</button>`;
+  const tel = (t) => (t ? `<a href="tel:${escapeHtml(String(t).replace(/\s/g, ""))}">${escapeHtml(t)}</a>` : "");
   const row = (x) => `<tr>
       <td><b>${escapeHtml(x.nazwisko || "")}</b> ${escapeHtml(x.imie || "")}<br><span class="muted small">${escapeHtml(x.id)}${x.rola ? " · " + escapeHtml(x.rola) : ""}</span></td>
       <td>${escapeHtml(x.parafia || "")}${x.nr ? `<br><span class="muted small">wsp. ${escapeHtml(x.nr)}</span>` : ""}</td>
       <td>${x.niepelnoletni === true ? `<span class="pt-tag">niepełnoletni</span>` : x.niepelnoletni === false ? "dorosły" : `<span class="muted">wiek ${escapeHtml(x.wiek)}</span>`}</td>
       <td>${x.braki.length ? `<span class="pt-dot">${x.braki.length}</span> <span class="small" title="${escapeHtml(x.braki.map(shortB).join(", "))}">${escapeHtml(brShort(x.braki))}</span>` : `<span class="pt-dot ok">✓</span>`}${x.paszportWymiana ? `<br><span class="pt-red small">paszport do wymiany</span>` : ""}</td>
-      <td>${zl2(x.wplacono)} zł${x.cena ? `<br><span class="muted small">z ${zl2(x.cena)}</span>` : ""}</td>
       <td>${x.polisa ? escapeHtml(x.polisa) : `<span class="muted">brak</span>`}</td>
+      <td class="small">${x.grupa ? escapeHtml(x.grupa) : `<span class="muted">bez grupy</span>`}${x.opiekunGrupy ? `<br>opiekun: <b>${escapeHtml(x.opiekunGrupy)}</b>` : ""}</td>
       <td class="small">${x.linkWyslany ? "link: " + escapeHtml(x.linkWyslany) : `<span class="muted">link nie wysłany</span>`}<br>${x.ostatnieWejscie ? "był: " + escapeHtml(x.ostatnieWejscie) : `<span class="muted">nie logował się</span>`}</td>
-      <td class="small">${x.telefon ? `<a href="tel:${escapeHtml(x.telefon.replace(/\s/g, ""))}">${escapeHtml(x.telefon)}</a>` : ""}${x.email ? `<br>${escapeHtml(x.email)}` : ""}</td>
-      ${o.full ? `<td class="small pt-sens"><button type="button" class="pt-chip" data-kid="${escapeHtml(x.id)}">karta PDF</button><br>${[x.dataUr && "ur. " + x.dataUr, x.pesel && "PESEL " + x.pesel, x.obywatelstwo && x.obywatelstwo !== "polskie" && "obyw. " + x.obywatelstwo, x.adres && "adres: " + x.adres, x.paszportNr && "pasz. " + x.paszportNr + (x.paszportDo ? " do " + x.paszportDo : ""), x.kontaktAlarmowy && "alarm: " + x.kontaktAlarmowy, x.zdrowie && "zdrowie: " + x.zdrowie, x.rodzic && "rodzic: " + x.rodzic, x.pliki && "pliki: " + x.pliki].filter(Boolean).map(escapeHtml).join("<br>")}</td>` : ""}
+      <td class="small">${tel(x.telefon)}${x.email ? `<br>${escapeHtml(x.email)}` : ""}${x.niepelnoletni === true ? `<div class="pt-rodz"><b>rodzic${x.rodzicKto ? ": " + escapeHtml(x.rodzicKto) : ""}</b>${x.rodzicTel || x.rodzicEmail ? `<br>${tel(x.rodzicTel)}${x.rodzicEmail ? `<br>${escapeHtml(x.rodzicEmail)}` : ""}` : `<br><span class="pt-red">brak danych rodzica</span>`}</div>` : ""}</td>
     </tr>`;
   return `<section class="pt-card">
       <div class="pt-gh"><h2>Jadący</h2><span class="muted small">stan z ${escapeHtml(o.kiedy)}</span></div>
-      <p class="muted small">Podgląd dla organizatorów. Niczego nie blokuje, pokazuje tylko, czego brakuje. ${o.full ? "Widzisz też dane wrażliwe (kolumna po prawej)." : "Dane wrażliwe (paszport, zdrowie, kontakt alarmowy) widzą tylko Artur, Robert, ks. Wojtek i Jakub."}</p>
-      ${o.full ? `<div class="pt-set"><b>Co widzą uczestnicy w portalu:</b>
-        <label class="pt-check"><input type="checkbox" data-set="pokazWplaty"${o.settings && o.settings.pokazWplaty ? " checked" : ""}> <span>swoje wpłaty</span></label>
-        <label class="pt-check"><input type="checkbox" data-set="pokazCene"${o.settings && o.settings.pokazCene ? " checked" : ""}> <span>oficjalną cenę i ile zostało</span></label>
-        <label class="pt-setcena">Oficjalna cena na osobę (zł): <input type="text" inputmode="numeric" data-cena value="${escapeHtml((o.settings && o.settings.cenaOficjalna) || "")}" placeholder="dopiero po DECYZJI"> <button type="button" class="pt-chip" data-cena-save>Zapisz</button></label>
-        <span class="muted small" data-set-info></span></div>` : ""}
+      <p class="muted small">Stan formalności dla organizatorów: kto czego jeszcze nie ma i jak się z nim skontaktować. Niczego nie blokuje. Wpłat i danych wrażliwych (PESEL, paszport, zdrowie, adres) tu nie ma.${o.panel ? ` Pełne dane, edycja, eksporty i ustawienia są w <a href="admin.html">panelu organizatorów</a> (logowanie kontem Google).` : ""}</p>
       <div class="pt-sum">
-        <div><b>${onList.length}</b><span>na liście</span></div>
+        <div><b>${onList.length}</b><span>jedzie</span></div>
         <div><b>${cnt((x) => !x.braki.length)}</b><span>komplet</span></div>
         <div><b>${cnt((x) => x.braki.length)}</b><span>z brakami</span></div>
         <div><b>${cnt((x) => x.paszportWymiana)}</b><span>paszport do wymiany</span></div>
         <div><b>${cnt((x) => x.niepelnoletni === true)}</b><span>niepełnoletnich</span></div>
         <div><b>${cnt((x) => x.ostatnieWejscie)}</b><span>logowało się</span></div>
-        <div><b>${zl2(onList.reduce((a, x) => a + (x.wplacono || 0), 0))}</b><span>zł wpłat</span></div>
+        <div><b>${cnt((x) => !x.opiekunGrupy)}</b><span>bez opiekuna grupy</span></div>
       </div>
       <div class="pt-filt">
-        <input type="search" placeholder="Szukaj: nazwisko, parafia, id" value="${escapeHtml(f.q)}" data-oq>
-        <div>${chip("lista", "Wszyscy na liście")}${chip("braki", "Z brakami")}${chip("komplet", "Komplet")}${chip("paszport", "Paszport do wymiany")}${chip("nielogowani", "Nie logowali się")}${chip("poza", "Poza listą Artura")}</div>
+        <input type="search" placeholder="Szukaj: nazwisko, parafia, grupa, opiekun" value="${escapeHtml(f.q)}" data-oq>
+        <div>${chip("lista", "Wszyscy na liście")}${chip("braki", "Z brakami")}${chip("komplet", "Komplet")}${chip("paszport", "Paszport do wymiany")}${chip("nielogowani", "Nie logowali się")}</div>
       </div>
       <p class="muted small">Pokazuję ${pick.length}.</p>
-      <div class="pt-tablewrap"><table class="pt-table"><thead><tr><th>Osoba</th><th>Parafia</th><th>Wiek</th><th>Braki</th><th>Wpłaty</th><th>Polisa</th><th>Portal</th><th>Kontakt</th>${o.full ? "<th>Dane wrażliwe</th>" : ""}</tr></thead><tbody>${pick.map(row).join("")}</tbody></table></div>
+      <div class="pt-tablewrap"><table class="pt-table"><thead><tr><th>Osoba</th><th>Parafia</th><th>Wiek</th><th>Braki</th><th>Polisa</th><th>Grupa i opiekun</th><th>Portal</th><th>Kontakt</th></tr></thead><tbody>${pick.map(row).join("")}</tbody></table></div>
     </section>`;
 }
 
@@ -373,6 +368,8 @@ function render() {
   outBtn.hidden = false;
   app.classList.toggle("pt-wide", STATE.tab === "org");
   app.querySelectorAll("[data-tab]").forEach((b) => b.addEventListener("click", () => { STATE.tab = b.dataset.tab; render(); window.scrollTo(0, 0); }));
+  const kv = app.querySelector("[data-kartaview]");
+  if (kv) kv.addEventListener("click", () => openKarta(kv));
   const kb = app.querySelector("[data-karta]");
   if (kb) kb.addEventListener("click", async () => {
     const old = kb.textContent; kb.disabled = true; kb.textContent = "Przygotowuję PDF…";
@@ -420,6 +417,15 @@ function passNote(d) {
   return null;
 }
 
+// „Zgoda wyrażona 8.12.2026 o 21:12 przez …”. kto = "uczestnik" (patrzy sam uczestnik) albo "rodzic" (patrzy rodzic).
+function zgodaLine(z, kto) {
+  if (!z) return "";
+  const d = z.data ? z.data.split("-").map(Number) : null;
+  const kiedy = d ? `${d[2]}.${d[1]}.${d[0]}${z.godz ? " o " + z.godz : ""}` : "przed uruchomieniem portalu (data nieznana)";
+  const przez = z.rodzic ? (kto === "rodzic" ? "przez Ciebie jako rodzica lub opiekuna" : `przez rodzica lub opiekuna (${escapeHtml(z.rodzic)})`) : kto === "rodzic" ? "przez uczestnika" : "przez Ciebie";
+  return `<span class="pt-zgoda">✓ Zgoda wyrażona ${kiedy} ${przez}.</span>`;
+}
+
 function peselInfo(p, dob) {
   const t = String(p || "").replace(/\s/g, "");
   if (!t || /^brak$/i.test(t)) return "";
@@ -430,7 +436,7 @@ function peselInfo(p, dob) {
   let y = Number(t.slice(0, 2)), m = Number(t.slice(2, 4));
   if (m > 20 && m <= 32) { y += 2000; m -= 20; } else y += 1900;
   const d = `${y}-${String(m).padStart(2, "0")}-${t.slice(4, 6)}`;
-  if (dob && dob !== d) return `PESEL wskazuje datę urodzenia ${d}, a wpisana jest ${dob}. Popraw jedno z nich.`;
+  if (dob && dob !== d) return `PESEL wskazuje datę urodzenia ${d}, a wpisana jest ${dob}. Sprawdź oba pola i popraw to, które jest błędne.`;
   return "";
 }
 
@@ -438,7 +444,10 @@ function bind() {
   const pe = app.querySelector('[data-k="pesel"]'), du2 = app.querySelector('[data-k="data_ur"]');
   if (pe) {
     const note = document.createElement("p"); note.className = "pt-pass blad"; note.hidden = true; pe.closest("label").after(note);
-    const chk = () => { const m = peselInfo(pe.value, du2 && du2.value); note.textContent = m; note.hidden = !m; pe.closest("label").classList.toggle("pt-bad", !!m); };
+    const chk = () => {
+      const m = peselInfo(pe.value, du2 && du2.value); note.textContent = m; note.hidden = !m; pe.closest("label").classList.toggle("pt-bad", !!m);
+      if (du2) du2.closest("label").classList.toggle("pt-bad", /^PESEL wskazuje/.test(m)); // niezgodność: świeci też data urodzenia
+    };
     pe.addEventListener("input", chk); if (du2) du2.addEventListener("change", chk); chk();
   }
   app.querySelectorAll("[data-pick]").forEach((sel) => {
@@ -487,7 +496,7 @@ function bind() {
       const r = await call("save", { t: STATE.t, data });
       if (!r.ok) throw new Error(r.error);
       if (r.warn) { alert(r.warn); delete data.pesel; }
-      Object.assign(STATE.data, data); STATE.braki = r.braki; STATE.minor = r.minor; if (r.parent) STATE.parent = r.parent; STATE.paszport = r.paszport || null;
+      Object.assign(STATE.data, data); if (r.zgody) STATE.zgody = r.zgody; STATE.braki = r.braki; STATE.minor = r.minor; if (r.parent) STATE.parent = r.parent; STATE.paszport = r.paszport || null;
       render();
       const s2 = app.querySelector(`[data-saved="${g}"]`); if (s2) s2.textContent = r.changed ? "Zapisane." : "Bez zmian.";
     } catch (e) { s.textContent = "Nie udało się zapisać: " + e.message; b.disabled = false; }
@@ -547,7 +556,7 @@ async function renderParent(r) {
     <section class="pt-card">
       <h2>Zgody na dane osobowe</h2>
       ${clauseHtml(false).replace(" open>", ">")}
-      <div class="pt-grid">${Object.keys(d.consents).map((k) => `<label class="pt-check wide"><input type="checkbox" data-c="${k}"${d.consents[k] ? " checked" : ""}> <span>${escapeHtml(d.labels[k])} <i>(w imieniu dziecka: ${kid})</i></span></label>`).join("")}</div>
+      <div class="pt-grid">${Object.keys(d.consents).map((k) => `<label class="pt-check wide"><input type="checkbox" data-c="${k}"${d.consents[k] ? " checked" : ""}> <span>${escapeHtml(d.labels[k])} <i>(w imieniu dziecka: ${kid})</i>${d.consents[k] ? zgodaLine(d.zgody && d.zgody[k], "rodzic") : ""}</span></label>`).join("")}</div>
       <p class="pt-save"><button class="pg-btn" type="button" id="pc-save">Zapisz zgody</button> <span class="pt-saved" id="pc-info"></span></p>
     </section>
     <section class="pt-card">
@@ -559,7 +568,10 @@ async function renderParent(r) {
   document.getElementById("pc-save").addEventListener("click", async (e) => {
     const b = e.target, info = document.getElementById("pc-info"); b.disabled = true; info.textContent = "Zapisuję…";
     const consents = {}; app.querySelectorAll("[data-c]").forEach((x) => (consents[x.dataset.c] = x.checked));
-    try { const res = await call("parentConsent", { r, consents }); info.textContent = res.ok ? (res.changed ? "Zapisane. Dziękujemy!" : "Bez zmian.") : res.error; }
+    try {
+      const res = await call("parentConsent", { r, consents }); info.textContent = res.ok ? (res.changed ? "Zapisane. Dziękujemy!" : "Bez zmian.") : res.error;
+      if (res.ok && res.zgody) app.querySelectorAll("[data-c]").forEach((x) => { const sp = x.parentElement.querySelector(".pt-zgoda"); if (sp) sp.remove(); if (x.checked) x.nextElementSibling.insertAdjacentHTML("beforeend", zgodaLine(res.zgody[x.dataset.c], "rodzic")); });
+    }
     catch (_) { info.textContent = "Nie udało się połączyć."; }
     b.disabled = false;
   });
@@ -610,3 +622,14 @@ document.addEventListener("change", (e) => {
   ta.disabled = cb.checked;
   if (cb.checked) ta.value = ""; else ta.focus();
 });
+
+/* ── Karta do noszenia (do złożenia na cztery): podgląd, druk, PDF ── */
+async function openKarta(btn) {
+  const old = btn.textContent; btn.disabled = true; btn.textContent = "Wczytuję kartę…";
+  let K;
+  try { K = await call("kartaDane", { t: STATE.t }); if (!K.ok) throw new Error(K.error); }
+  catch (e) { alert("Nie udało się: " + e.message); btn.disabled = false; btn.textContent = old; return; }
+  btn.disabled = false; btn.textContent = old;
+  const img = app.querySelector("[data-foto] img");
+  openKartaView(K, img ? img.src : "", { returnFocus: btn, note: "Kopię paszportu pobierzesz osobno w zakładce Formalności." });
+}

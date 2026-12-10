@@ -135,3 +135,20 @@ Co jest w panelu: lista wszystkich z filtrami (braki, paszport do wymiany, niepe
 
 ### Kogo dodać lub usunąć
 Menu „Panel organizatorów: kto ma dostęp”, wklejasz całą listę na nowo. Działa od razu, bez nowej wersji. Dodaj tę osobę też jako użytkownika testowego w ekranie zgody OAuth.
+
+## Karta uczestnika (A4 składana na cztery)
+Portal: Moja pielgrzymka → „Karta do noszenia”. Panel: karta osoby → „Karta uczestnika”. Podgląd czterech stron, „Pobierz PDF do złożenia” (robi PDF w przeglądarce) i „Drukuj”.
+- Okładka (4 języki): zdjęcie, imię i nazwisko, „pielgrzym z Polski”, do kogo dzwonić (opiekun grupy, a bez niego pierwszy kontakt kadry).
+- Środek, lewa (4 języki): kim jestem, data urodzenia, obywatelstwo, paszport, języki, zdrowie i alergie, grupa.
+- Środek, prawa (4 języki): opiekun, kadra z kontaktów (role przetłumaczone), rodzic i kontakt alarmowy w Polsce.
+- Tył (po polsku, dla uczestnika): noclegi z adresem dla taksówki, co robić gdy się zgubisz, numery alarmowe, infolinie dla turystów, ambasady RP, polisa i assistance.
+Druk: A4 jednostronnie, skala 100%. Złóż na pół poziomo (górna połowa do tyłu), potem na pół pionowo, okładką na wierzch.
+Noclegi: zakładka „Noclegi”, na kartę trafiają tylko wiersze z „potwierdzone” = TAK. Adres wpisz w lokalnym języku (dla taksówkarza).
+Do sprawdzenia przed drukiem: teksty KO i JA (js/karta.js i KARTA_I18N w Portal.gs), numery ambasad (KARTA_AMBASADY).
+
+## Zakładka „Jadący” w portalu
+Organizatorzy widzą stan formalności, grupę i opiekuna, telefon i e-mail osoby, a przy niepełnoletnich także rodzica. Bez wpłat i bez danych wrażliwych. Wpłaty, dane wrażliwe, edycja, eksporty i ustawienia („co widzą uczestnicy”) są tylko w panelu organizatorów.
+
+## Status wyjazdu (zamiast „na liście Artura”)
+Kolumna „status wyjazdu”: jedzie / lista rezerwowa / waha się / rezygnacja; puste = do ustalenia. Po wdrożeniu kolumna „na liście Artura (TAK/NIE)” sama zmienia się w „status wyjazdu” (TAK → jedzie, NIE (rezerwa u Artura) → lista rezerwowa, inne NIE → do ustalenia).
+Tylko „jedzie” liczy się do statystyk, eksportów, maili i zakładki „Jadący” w portalu. Status ustawiają i osoby spoza „jedzie” widzą tylko decydujący o liście: menu „Panel organizatorów: kto decyduje o liście” (e-maile, zapis we właściwościach skryptu). Zmiana statusu trafia do historii zmian osoby i do „Rejestru wglądu”. Nowe osoby z zakładki Import dostają „jedzie”.
