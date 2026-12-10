@@ -4,7 +4,7 @@ const app = document.getElementById("ad-app");
 const who = document.getElementById("ad-who");
 const outBtn = document.getElementById("ad-out");
 let API = "", CLIENT = "", IDT = "";
-const S = { tab: "lista", f: { q: "", tryb: "lista" }, list: null, person: null };
+const S = { tab: "lista", f: { q: "", tryb: "lista" }, sort: null, list: null, person: null };
 const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
 async function api(op, body = {}) {
@@ -53,14 +53,40 @@ function render() {
   return renderList();
 }
 
+// Sortowanie tabeli: klik w nagłówek = rosnąco, drugi klik = malejąco, „Resetuj sortowanie” = po nazwisku.
+const COLS = [["osoba", "Osoba"], ["parafia", "Parafia"], ["wiek", "Wiek"], ["braki", "Braki"], ["wplaty", "Wpłaty"], ["polisa", "Polisa"], ["portal", "Portal"], ["kontakt", "Kontakt"]];
+const pl = (a, b) => String(a || "").localeCompare(String(b || ""), "pl", { sensitivity: "base" });
+const byName = (a, b) => pl(a.nazwisko, b.nazwisko) || pl(a.imie, b.imie);
+const KEY = {
+  osoba: null,
+  parafia: (x) => x.parafia,
+  wiek: (x) => { if (x.dataUr && !isNaN(Date.parse(x.dataUr))) return (Date.now() - Date.parse(x.dataUr)) / 31557600000; const n = Number(String(x.wiek || "").replace(",", ".")); return isFinite(n) && n > 0 ? n : null; },
+  braki: (x) => x.braki.length,
+  wplaty: (x) => x.wplacono || 0,
+  polisa: (x) => x.polisa || "",
+  portal: (x) => x.ostatnieWejscie || "",
+  kontakt: (x) => x.email || x.telefon || "",
+};
+function sorter() {
+  if (!S.sort) return byName;
+  const { k, dir } = S.sort, g = KEY[k];
+  if (!g) return (a, b) => dir * byName(a, b);
+  return (a, b) => {
+    const va = g(a), vb = g(b), ea = va == null || va === "", eb = vb == null || vb === "";
+    if (ea !== eb) return ea ? 1 : -1; // puste zawsze na końcu
+    const c = typeof va === "number" && typeof vb === "number" ? va - vb : pl(va, vb);
+    return dir * c || byName(a, b);
+  };
+}
+
 function renderList() {
   const o = S.list;
   if (!o) { shell(`<section class="pt-card"><p class="muted">Wczytuję…</p></section>`); return; }
-  const L = o.list, f = S.f, on = L.filter((x) => x.naLiscie), cnt = (fn) => on.filter(fn).length;
+  const L = o.list.filter((x) => x.id || x.nazwisko || x.imie || x.email), f = S.f, on = L.filter((x) => x.naLiscie), cnt = (fn) => on.filter(fn).length;
   const q = f.q.trim().toLowerCase();
   const pick = L.filter((x) => (f.tryb === "poza" ? !x.naLiscie : x.naLiscie)).filter((x) => f.tryb !== "braki" || x.braki.length).filter((x) => f.tryb !== "komplet" || !x.braki.length)
     .filter((x) => f.tryb !== "paszport" || x.paszportWymiana).filter((x) => f.tryb !== "nielogowani" || !x.ostatnieWejscie).filter((x) => f.tryb !== "dzieci" || x.niepelnoletni === true)
-    .filter((x) => !q || `${x.imie} ${x.nazwisko} ${x.parafia} ${x.id} ${x.rola} ${x.email}`.toLowerCase().includes(q)).sort((a, b) => (a.nazwisko || "").localeCompare(b.nazwisko || "", "pl"));
+    .filter((x) => !q || `${x.imie} ${x.nazwisko} ${x.parafia} ${x.id} ${x.rola} ${x.email}`.toLowerCase().includes(q)).sort(sorter());
   const chip = (v, t) => `<button type="button" class="pt-chip${f.tryb === v ? " on" : ""}" data-of="${v}">${t}</button>`;
   shell(`<section class="pt-card">
     <div class="pt-gh"><h2>Jadący</h2><span class="muted small">stan z ${esc(o.kiedy)} · <button type="button" class="pt-linkbtn" data-reload>odśwież</button></span></div>
@@ -72,8 +98,8 @@ function renderList() {
     </div>
     <div class="pt-filt"><input type="search" placeholder="Szukaj: nazwisko, parafia, id, e-mail" value="${esc(f.q)}" data-oq>
       <div>${chip("lista", "Wszyscy na liście")}${chip("braki", "Z brakami")}${chip("komplet", "Komplet")}${chip("paszport", "Paszport do wymiany")}${chip("dzieci", "Niepełnoletni")}${chip("nielogowani", "Nie logowali się")}${chip("poza", "Do wyjaśnienia z Arturem")}</div></div>
-    <p class="muted small">Pokazuję ${pick.length}. Kliknij osobę, żeby zobaczyć i poprawić jej dane.${f.tryb === "poza" ? " Tu są osoby, które mamy w arkuszu, ale nie ma ich na liście Artura (np. zapisały się przez portal albo ankietę). Lista Artura jest nadrzędna: to on decyduje, czy ktoś jedzie. Tych osób nie liczymy w statystykach, eksportach i mailach." : ""}</p>
-    <div class="pt-tablewrap"><table class="pt-table ad-table"><thead><tr><th>Osoba</th><th>Parafia</th><th>Wiek</th><th>Braki</th><th>Wpłaty</th><th>Polisa</th><th>Portal</th><th>Kontakt</th></tr></thead><tbody>
+    <p class="muted small">${S.sort ? `<button type="button" class="pt-chip" data-sortreset>Resetuj sortowanie</button> ` : ""}Pokazuję ${pick.length}. Kliknij osobę, żeby zobaczyć i poprawić jej dane.${f.tryb === "poza" ? " Tu są osoby, które mamy w arkuszu, ale nie ma ich na liście Artura (np. zapisały się przez portal albo ankietę). Lista Artura jest nadrzędna: to on decyduje, czy ktoś jedzie. Tych osób nie liczymy w statystykach, eksportach i mailach." : ""}</p>
+    <div class="pt-tablewrap"><table class="pt-table ad-table"><thead><tr>${COLS.map(([k, t]) => `<th><button type="button" class="ad-sort${S.sort && S.sort.k === k ? " on" : ""}" data-sort="${k}" aria-sort="${S.sort && S.sort.k === k ? (S.sort.dir > 0 ? "ascending" : "descending") : "none"}">${t}<span>${S.sort && S.sort.k === k ? (S.sort.dir > 0 ? " ▲" : " ▼") : " ↕"}</span></button></th>`).join("")}</tr></thead><tbody>
     ${pick.map((x) => `<tr data-pid="${esc(x.id)}" tabindex="0">
       <td><b>${esc(x.nazwisko)}</b> ${esc(x.imie)}<br><span class="muted small">${esc(x.id)}${x.rola ? " · " + esc(x.rola) : ""}</span></td>
       <td>${esc(x.parafia)}${x.nr ? `<br><span class="muted small">wsp. ${esc(x.nr)}</span>` : ""}</td>
@@ -85,6 +111,8 @@ function renderList() {
       <td class="small">${esc(x.telefon)}${x.email ? `<br>${esc(x.email)}` : ""}</td></tr>`).join("")}
     </tbody></table></div></section>`);
   app.querySelector("[data-reload]").addEventListener("click", () => { S.list = null; load(); });
+  app.querySelectorAll("[data-sort]").forEach((b) => b.addEventListener("click", (e) => { e.stopPropagation(); const k = b.dataset.sort; S.sort = S.sort && S.sort.k === k ? { k, dir: -S.sort.dir } : { k, dir: 1 }; render(); }));
+  const sr = app.querySelector("[data-sortreset]"); if (sr) sr.addEventListener("click", () => { S.sort = null; render(); });
   app.querySelectorAll("[data-of]").forEach((b) => b.addEventListener("click", () => { S.f.tryb = b.dataset.of; render(); }));
   const oq = app.querySelector("[data-oq]");
   oq.addEventListener("input", () => { S.f.q = oq.value; clearTimeout(S._t); S._t = setTimeout(() => { render(); const n = app.querySelector("[data-oq]"); n.focus(); n.setSelectionRange(n.value.length, n.value.length); }, 250); });

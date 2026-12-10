@@ -8,3 +8,8 @@
 .ad-ro b{font-weight:700}
 .ad-log{white-space:pre-wrap;font-size:.82rem;background:#f7f1e4;border-radius:8px;padding:.6rem;max-height:260px;overflow:auto}
 .ad-ex{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.8rem}
+
+.ad-sort{all:unset;cursor:pointer;font:inherit;text-transform:inherit;letter-spacing:inherit;white-space:nowrap}
+.ad-sort span{opacity:.45;font-size:.8em}
+.ad-sort.on span{opacity:1}
+.ad-sort:focus-visible{outline:2px solid #101929;outline-offset:2px}
