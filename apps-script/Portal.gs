@@ -197,8 +197,14 @@ function rows_() {
   const sh = sheet_();
   const h = ensureColumns_(sh);
   const last = sh.getLastRow();
-  const values = last > 1 ? sh.getRange(2, 1, last - 1, h.length).getValues() : [];
+  const all = last > 1 ? sh.getRange(2, 1, last - 1, h.length).getValues() : [];
   const col = {}; h.forEach((name, i) => (col[name] = i));
+  // Pola wyboru w kolumnie „w kontaktach…” sięgają do końca arkusza, więc getLastRow() pokazuje ~1000.
+  // Liczą się tylko wiersze do ostatniego, w którym jest id, imię, nazwisko albo e-mail.
+  const key = ["id", "imię", "nazwisko", "email"].map((k) => col[k]).filter((x) => x != null);
+  let n = all.length;
+  while (n > 0 && key.every((k) => String(all[n - 1][k] == null ? "" : all[n - 1][k]).trim() === "")) n--;
+  const values = all.slice(0, n);
   return { sh, h, col, values };
 }
 
@@ -369,7 +375,7 @@ function menuImport() {
     out.push(row); added++;
     byName[k] = null;
   });
-  if (out.length) d.sh.getRange(d.sh.getLastRow() + 1, 1, out.length, d.h.length).setValues(out);
+  if (out.length) d.sh.getRange(d.values.length + 2, 1, out.length, d.h.length).setValues(out);
   menuBraki(true);
   ui.alert(`Dodano: ${added}. Pominięto (już są na liście): ${skipped}. Uzupełniony wiek: ${ages}.`);
 }
@@ -1105,7 +1111,7 @@ function canonParafia_(val, addIfNew) {
  * (kody portalu trafiają do cudzych nazwisk), więc sortujemy tylko stąd. */
 function sortAll_(colName) {
   const d = rows_();
-  const n = d.sh.getLastRow() - 1; if (n < 2) return;
+  const n = d.values.length; if (n < 2) return;
   d.sh.getRange(2, 1, n, d.sh.getLastColumn()).sort([{ column: d.col[colName] + 1, ascending: true }, { column: d.col["imię"] + 1, ascending: true }]);
 }
 function menuSortName() { sortAll_("nazwisko"); SpreadsheetApp.getUi().alert("Posortowane po nazwisku (całe wiersze)."); }

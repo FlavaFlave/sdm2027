@@ -71,8 +71,8 @@ function renderList() {
       <div><b>${zl(on.reduce((a, x) => a + (x.wplacono || 0), 0))}</b><span>zł wpłat</span></div>
     </div>
     <div class="pt-filt"><input type="search" placeholder="Szukaj: nazwisko, parafia, id, e-mail" value="${esc(f.q)}" data-oq>
-      <div>${chip("lista", "Wszyscy na liście")}${chip("braki", "Z brakami")}${chip("komplet", "Komplet")}${chip("paszport", "Paszport do wymiany")}${chip("dzieci", "Niepełnoletni")}${chip("nielogowani", "Nie logowali się")}${chip("poza", "Poza listą Artura")}</div></div>
-    <p class="muted small">Pokazuję ${pick.length}. Kliknij osobę, żeby zobaczyć i poprawić jej dane.</p>
+      <div>${chip("lista", "Wszyscy na liście")}${chip("braki", "Z brakami")}${chip("komplet", "Komplet")}${chip("paszport", "Paszport do wymiany")}${chip("dzieci", "Niepełnoletni")}${chip("nielogowani", "Nie logowali się")}${chip("poza", "Do wyjaśnienia z Arturem")}</div></div>
+    <p class="muted small">Pokazuję ${pick.length}. Kliknij osobę, żeby zobaczyć i poprawić jej dane.${f.tryb === "poza" ? " Tu są osoby, które mamy w arkuszu, ale nie ma ich na liście Artura (np. zapisały się przez portal albo ankietę). Lista Artura jest nadrzędna: to on decyduje, czy ktoś jedzie. Tych osób nie liczymy w statystykach, eksportach i mailach." : ""}</p>
     <div class="pt-tablewrap"><table class="pt-table ad-table"><thead><tr><th>Osoba</th><th>Parafia</th><th>Wiek</th><th>Braki</th><th>Wpłaty</th><th>Polisa</th><th>Portal</th><th>Kontakt</th></tr></thead><tbody>
     ${pick.map((x) => `<tr data-pid="${esc(x.id)}" tabindex="0">
       <td><b>${esc(x.nazwisko)}</b> ${esc(x.imie)}<br><span class="muted small">${esc(x.id)}${x.rola ? " · " + esc(x.rola) : ""}</span></td>
