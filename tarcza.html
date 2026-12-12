@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#101929" />
+  <title>Tarcza pielgrzymki · ŚDM Seul 2027</title>
+  <link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Lato:ital,wght@0,400;0,700;0,900;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root { --navy:#101929; --cream:#fff8ea; --paper:#f4ecdb; --gold:#f3c242; --red:#a3303a; --soft:#5a5349; --line:#e0d4bc; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--cream); color: var(--navy); font: 17px/1.6 Lato, "Segoe UI", sans-serif; }
+    a { color: var(--navy); }
+    .wrap { width: min(1080px, 100% - 32px); margin: 0 auto; }
+    .top { background: var(--navy); color: var(--cream); padding: 12px 0; }
+    .top .wrap { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .top a { color: var(--cream); text-decoration: none; font-weight: 700; }
+    .top button { background: none; border: 1px solid rgba(255,248,234,.5); color: var(--cream); border-radius: 20px; padding: 6px 14px; font: 700 .85rem Lato, sans-serif; cursor: pointer; }
+    h1, h2, h3 { font-family: "Cormorant Garamond", Georgia, serif; line-height: 1.08; margin: 0; }
+    .eb { color: var(--red); font-weight: 900; letter-spacing: .14em; text-transform: uppercase; font-size: .78rem; margin: 0 0 8px; }
+    .hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 40px; padding: 40px 0 28px; align-items: start; }
+    .hero h1 { font-size: clamp(2.3rem, 5vw, 3.6rem); margin-bottom: 16px; }
+    .lead { font-size: 1.12rem; }
+    .verse { border-left: 4px solid var(--gold); padding: 6px 0 6px 16px; margin: 20px 0; font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.35rem; font-style: italic; }
+    .verse small { display: block; font: 400 .85rem Lato, sans-serif; color: var(--soft); font-style: normal; margin-top: 4px; }
+    .pic { position: relative; max-width: 460px; justify-self: center; width: 100%; }
+    .pic img { display: block; width: 100%; height: auto; }
+    .dot { position: absolute; transform: translate(-50%, -50%); width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--cream); background: var(--navy); color: #f1d27a; font: 900 13px/26px Lato, sans-serif; text-align: center; text-decoration: none; box-shadow: 0 2px 8px rgba(0,0,0,.45); }
+    .dot:hover, .dot:focus, .dot.on { background: var(--red); color: #fff; }
+    .hint { text-align: center; color: var(--soft); font-size: .88rem; margin: 8px 0 0; }
+    section { padding: 28px 0; border-top: 1px solid var(--line); }
+    section > h2 { font-size: clamp(1.9rem, 3.6vw, 2.5rem); margin-bottom: 18px; }
+    .els { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .el { background: #fff; border-radius: 14px; padding: 18px 20px; border: 1px solid var(--line); scroll-margin-top: 16px; }
+    .el:target { outline: 3px solid var(--red); }
+    .el h3 { font-size: 1.5rem; display: flex; gap: 10px; align-items: baseline; margin-bottom: 6px; }
+    .el h3 span { flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--navy); color: #f1d27a; font: 900 13px/28px Lato, sans-serif; text-align: center; }
+    .el p { margin: 0; }
+    .dates { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .date { background: var(--navy); color: var(--cream); border-radius: 14px; padding: 20px; }
+    .date b { display: block; font: 700 2.6rem/1 "Cormorant Garamond", Georgia, serif; color: var(--gold); }
+    .date h3 { font-size: 1.35rem; margin: 6px 0 8px; }
+    .date p { margin: 0; font-size: .96rem; }
+    .between { font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.4rem; line-height: 1.35; margin: 22px 0 0; max-width: 820px; }
+    table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 14px; overflow: hidden; }
+    th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { background: var(--paper); font-size: .85rem; text-transform: uppercase; letter-spacing: .08em; }
+    .sw { display: inline-block; width: 14px; height: 14px; border-radius: 3px; margin-right: 8px; vertical-align: -2px; border: 1px solid rgba(0,0,0,.2); }
+    .words { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+    .words li { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 14px 18px; }
+    .words b { display: block; color: var(--red); font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; }
+    .src { font-size: .88rem; color: var(--soft); }
+    footer { background: var(--navy); color: var(--cream); padding: 22px 0; margin-top: 24px; text-align: center; font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.3rem; }
+    footer em { color: var(--gold); }
+    @media (max-width: 760px) {
+      .hero { grid-template-columns: 1fr; gap: 20px; padding-top: 24px; }
+      .pic { max-width: 340px; grid-row: 1; }
+      .els, .dates { grid-template-columns: 1fr; }
+      .dot { width: 26px; height: 26px; line-height: 22px; font-size: 12px; }
+    }
+    @media print {
+      @page { size: A4; margin: 12mm; }
+      body { font-size: 10.5pt; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .top, .hint { display: none; }
+      .wrap { width: 100%; }
+      .hero { padding-top: 0; gap: 20px; }
+      section { padding: 12px 0; break-inside: avoid-page; }
+      .el, .date, tr { break-inside: avoid; }
+      .el:target { outline: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top"><div class="wrap"><a href="index.html">‹ Strona pielgrzymki</a><button type="button" onclick="window.print()">Drukuj</button></div></div>
+
+  <main class="wrap">
+    <div class="hero">
+      <div>
+        <p class="eb">Japonia i Korea · ŚDM Seul 2027</p>
+        <h1>Co znaczy nasza tarcza</h1>
+        <p class="lead">Tarcza opowiada jedną drogę. Maryja prowadzi, Ewangelia przypływa do Japonii na kruchej łodzi (1549), w Korei wyrasta od środka (1784), a my, pod znakiem patrona św. Maksymiliana Kolbego, płyniemy tym śladem do Seulu (2027).</p>
+        <p class="verse">„W każdym położeniu bierzcie wiarę jako tarczę, dzięki której zdołacie zgasić wszystkie rozżarzone pociski Złego”<small>List do Efezjan 6,16</small></p>
+        <p>Numery na rysunku prowadzą do opisu każdego elementu.</p>
+      </div>
+      <div>
+        <div class="pic" id="pic"><img src="img/tarcza.png" alt="Tarcza pielgrzymki z numerami 13 elementów" width="380" height="511" /></div>
+        <p class="hint">Kliknij numer, żeby przejść do opisu.</p>
+      </div>
+    </div>
+
+    <section aria-labelledby="h-el">
+      <h2 id="h-el">Co jest czym i dlaczego</h2>
+      <ol class="els" id="els"></ol>
+    </section>
+
+    <section aria-labelledby="h-daty">
+      <h2 id="h-daty">Historia w trzech datach</h2>
+      <div class="dates">
+        <div class="date"><b>1549</b><h3>Japonia: wiara przyniesiona</h3><p>15 sierpnia, w uroczystość Wniebowzięcia, Ksawery wysiada w Kagoshimie z dżonki pirata. Japończycy przyjmują Ewangelię dobrowolnie, a potem za nią giną.</p></div>
+        <div class="date"><b>1784</b><h3>Korea: wiara odnaleziona</h3><p>Uczeni sami czytają chińskie książki o chrześcijaństwie. Yi Seung-hun chrzci się w Pekinie jako Piotr i po powrocie chrzci innych. Kościół zakładają świeccy.</p></div>
+        <div class="date"><b>2027</b><h3>My: wiara przekazana dalej</h3><p>Płyniemy ich śladem na ŚDM do Seulu, a 14 i 15 sierpnia, w dniu Kolbego i we Wniebowzięcie, jesteśmy w Nagasaki.</p></div>
+      </div>
+      <p class="between">Statek i kwiaty to te dwie drogi. Statek to słowo przyniesione z zewnątrz, nawet przez złodzieja. Kwiat to wiara, która wyrasta od środka. My stoimy pomiędzy: jedziemy coś przynieść, a pewnie sami znajdziemy więcej, niż przywieziemy.</p>
+    </section>
+
+    <section aria-labelledby="h-kol">
+      <h2 id="h-kol">Kolory</h2>
+      <table>
+        <thead><tr><th>Kolor</th><th>Gdzie</th><th>Co znaczy</th></tr></thead>
+        <tbody>
+          <tr><td><span class="sw" style="background:#e3b23c"></span>Złoto</td><td>pole tarczy</td><td>wiara i chwała; złote parawany Japonii</td></tr>
+          <tr><td><span class="sw" style="background:#1e3a66"></span>Granat</td><td>głębia na dole tarczy; kadłub i obrys w ciemniejszym granacie</td><td>morze i głębia; noc, przez którą płynie statek</td></tr>
+          <tr><td><span class="sw" style="background:#ffffff"></span>Biel</td><td>gwiazda, biała korona, proporzec</td><td>Maryja i czystość; biel uroczystości maryjnych, jak 15 sierpnia 1549</td></tr>
+          <tr><td><span class="sw" style="background:#a3303a"></span>Czerwień</td><td>krzyż, czerwona korona, proporce</td><td>krew Chrystusa i męczenników: Kolbego, 26 z Nagasaki, 103 świętych koreańskich</td></tr>
+          <tr><td><span class="sw" style="background:#f4ecdb"></span>Kremowy</td><td>żagle, grzbiet fali</td><td>żagle niosące statek; piana morza</td></tr>
+          <tr><td><span class="sw" style="background:#e8a0b4"></span>Róż</td><td>kwiaty mugunghwa</td><td>Korea, delikatność wiary, która wyrasta sama</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section aria-labelledby="h-slowo">
+      <h2 id="h-slowo">Słowo i hasło</h2>
+      <ul class="words">
+        <li><b>Tarcza</b>„W każdym położeniu bierzcie wiarę jako tarczę” (Ef 6,16).</li>
+        <li><b>Hasło</b>„Nie do wygody. Do wielkości.”</li>
+        <li><b>Skąd hasło</b>„Dążcie do tego co wspaniałe, do świętości, gdziekolwiek jesteście. Nie zadowalajcie się czymś mniejszym.” Leon XIV, Tor Vergata, 3.08.2025 (<a href="https://www.vatican.va/content/leo-xiv/pl/homilies/2025/documents/20250803-omelia-giubileo-giovani.html">vatican.va</a>).</li>
+        <li><b>Patron</b>Św. Maksymilian Kolbe: „Muszę być świętym jak największym”.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="h-src">
+      <h2 id="h-src">Źródła</h2>
+      <p class="src"><a href="https://www.ncregister.com/blog/st-francis-xavier-and-the-divine-wind">National Catholic Register</a> · <a href="https://www.redalyc.org/pdf/361/36100605.pdf">Bulletin of Portuguese-Japanese Studies</a> · <a href="https://en.wikipedia.org/wiki/Ave_maris_stella">Ave maris stella</a> · <a href="https://mois.go.kr/eng/sub/a03/nationalSymbol_3/screen.do">mugunghwa, Ministerstwo Spraw Wewnętrznych Korei</a> · <a href="https://www.jesuits.global/saint-blessed/saint-francis-xavier/">św. Franciszek Ksawery, jezuici</a></p>
+    </section>
+  </main>
+
+  <footer>1549 · 1784 · 2027. Nie do wygody. <em>Do wielkości.</em></footer>
+
+  <script type="module">
+    import { TARCZA } from "./js/tarcza.js";
+    const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+    document.getElementById("els").innerHTML = TARCZA.map((x) =>
+      `<li class="el" id="e${x.n}"><h3><span>${x.n}</span>${esc(x.t)}</h3><p>${esc(x.d)}</p></li>`).join("");
+    document.getElementById("pic").insertAdjacentHTML("beforeend", TARCZA.map((x) =>
+      `<a class="dot" href="#e${x.n}" style="left:${x.x}%;top:${x.y}%" aria-label="${x.n}. ${esc(x.t)}">${x.n}</a>`).join(""));
+    if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
+  </script>
+</body>
+</html>

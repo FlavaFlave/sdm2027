@@ -340,8 +340,11 @@ body.tz-open { overflow: hidden; }
 .tz-desc p { line-height: 1.5; margin: 0 0 10px; }
 .tz-num { color: #6b6b6b; font-size: .85rem; margin: 0 !important; }
 .tz-list { margin: 14px 0 0; padding-left: 1.4rem; columns: 2; column-gap: 18px; font-size: .9rem; }
+.tz-list li { break-inside: avoid; }
 .tz-list button { background: none; border: 0; padding: 2px 0; font: inherit; color: #101929; text-align: left; cursor: pointer; }
 .tz-list button.on { font-weight: 900; color: #a3303a; }
+.tz-more { margin: 14px 0 0; font-weight: 700; }
+.tz-more a { color: #a3303a; }
 .tz-foot { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.2rem; margin: 14px 0 0; }
 .tz-foot em { color: #a3303a; }
 @media (max-width: 760px) {
