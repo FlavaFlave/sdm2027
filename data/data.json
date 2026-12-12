@@ -233,7 +233,9 @@
       "kafelek": {
         "motyw": "namioty",
         "tytul": "Czuwanie z papieżem Leonem XIV",
-        "podpis": "Noc na polu czuwania — namioty i karimaty pod gwiazdami (ilustracja)."
+        "podpis": "Tak wygląda pole czuwania nad ranem: ŚDM Lizbona 2023, przed Mszą Posłania",
+        "zdjecie_url": "img/czuwanie.jpg",
+        "zdjecie_zrodlo": "Fot. British Province of Carmelites, CC BY 2.0, Wikimedia Commons"
       },
       "sens": "Pielgrzymka na pole czuwania, adoracja z Papieżem i noc pod gwiazdami."
     },
@@ -268,9 +270,9 @@
         "motyw": "osoba",
         "tytul": "Msza Posłania z papieżem Leonem XIV",
         "osoba": "Leon XIV",
-        "zdjecie_url": "",
+        "zdjecie_url": "img/papiez.jpg",
         "zdjecie_zrodlo": "",
-        "podpis": "Miejsce na zdjęcie papieża Leona XIV: wklej adres zdjęcia, do którego macie prawa (pole dni → 8.08 → kafelek.zdjecie_url) i źródło."
+        "podpis": "Papież Leon XIV"
       },
       "sens": "Msza Posłania z papieżem Leonem XIV."
     },
@@ -305,9 +307,9 @@
         "motyw": "osoba",
         "tytul": "Spotkanie powołaniowe z Kiko Argüello",
         "osoba": "Kiko Argüello",
-        "zdjecie_url": "",
+        "zdjecie_url": "img/kiko.jpg",
         "zdjecie_zrodlo": "",
-        "podpis": "Miejsce na zdjęcie Kiko Argüello: wklej adres zdjęcia, do którego macie prawa (pole dni → 9.08 → kafelek.zdjecie_url) i źródło."
+        "podpis": "Kiko Argüello"
       },
       "sens": "Rocznica bomby na Nagasaki i spotkanie powołaniowe z Kiko Argüello."
     },

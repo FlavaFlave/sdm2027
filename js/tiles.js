@@ -15,6 +15,12 @@ const TENTS_SVG = `<svg class="tile-art" viewBox="0 0 300 400" preserveAspectRat
 
 export function tileHtml(day, photo) {
   const k = day.kafelek;
+  // Kafelek z własnym zdjęciem (dowolny motyw): zdjęcie ma pierwszeństwo przed ilustracją i miejscem na osobę.
+  if (k && k.zdjecie_url) {
+    const cap = [k.podpis || k.osoba || "", k.zdjecie_zrodlo || ""].filter(Boolean).map(escapeHtml).join(". ");
+    return { cls: "day-photo", inner: "", style: `style="background-image:url('${String(k.zdjecie_url).replace(/'/g, "%27")}')"`,
+      cap: cap ? `<p class="photo-cap">${cap}</p>` : "", title: k.tytul };
+  }
   if (k && k.motyw === "namioty") {
     return { cls: "day-photo is-art", inner: TENTS_SVG, style: "", cap: `<p class="photo-cap">${escapeHtml(k.podpis || "")}</p>`, title: k.tytul };
   }
