@@ -90,7 +90,8 @@
 .przed-card input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--ok); flex: none; }
 .przed-card input:checked + span { color: #8a8276; text-decoration: line-through; }
 
-/* karta awaryjna */
+/* pomoc w nagłej sytuacji */
+.em-tel { font-weight: 900; color: var(--wine); text-decoration: none; border-bottom: 1px dotted currentColor; }
 .em-card { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; background: #fff; border: 2px solid var(--wine); border-radius: var(--radius); overflow: hidden; margin: 20px 0 14px; }
 .em-col { padding: 16px 18px; border-bottom: 1px solid var(--line); }
 .em-col:nth-child(odd) { border-right: 1px solid var(--line); }

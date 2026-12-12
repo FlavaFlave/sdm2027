@@ -103,7 +103,7 @@ const PHR = [
   ["Do widzenia", "さようなら", "sayōnara", "안녕히 계세요", "annyeonghi gyeseyo"],
 ];
 
-/* ——— Karta awaryjna ——— */
+/* ——— Pomoc w nagłej sytuacji ——— */
 function renderEmergency(contacts) {
   const list = (contacts || []).filter((c) => c && c.telefon);
   const dm = (iso) => (iso ? `${Number(iso.slice(8, 10))}.${Number(iso.slice(5, 7))}` : "");
@@ -124,23 +124,27 @@ function renderEmergency(contacts) {
       <h3>Przewodnicy i obsługa</h3>
       ${list.map((c) => `<p><b>${escapeHtml(c.telefon)}</b> ${escapeHtml(c.osoba || "")}${c.rola ? ", " + escapeHtml(c.rola) : ""}${c.od ? ` <span class="muted">(${dm(c.od)}–${dm(c.do)})</span>` : ""}</p>`).join("")}
     </div>` : ""}
-    <div class="em-col em-fill">
-      <h3>Moje dane</h3>
-      <p>Imię i nazwisko: <span class="line"></span></p>
-      <p>Opiekun / telefon: <span class="line"></span></p>
-      <p>Lider grupy / telefon: <span class="line"></span></p>
-      <p>Nocleg dziś (adres w lokalnym języku): <span class="line"></span><span class="line"></span></p>
-      <p>Alergie, leki, grupa krwi: <span class="line"></span></p>
-      <p>Polisa nr / assistance: <span class="line"></span></p>
-    </div>
     <div class="em-col">
       <h3>Gdy się zgubisz</h3>
       <p>1. Zostań tam, gdzie ostatnio widziałeś grupę, albo idź do punktu zbiórki dnia.</p>
       <p>2. Dzwoń do opiekuna. Nie idź z nikim nieznajomym.</p>
-      <p>3. W Japonii idź do kōban — małego posterunku policji przy stacji.</p>
-      <p>Ambasady RP: Tokio i Seul — kontakty na gov.pl; zarejestruj się w systemie „Odyseusz”.</p>
+      <p>3. W Japonii idź do kōban, małego posterunku policji przy stacji.</p>
+      <p>4. Masz przy sobie kartę uczestnika: pokaż ją policjantowi, lekarzowi albo w hotelu.</p>
+    </div>
+    <div class="em-col">
+      <h3>Ambasady RP (dyżur 24 h)</h3>
+      <p><b>Tokio:</b> +81 3 5794 7020 · dyżur <b>+81 80 4610 7020</b></p>
+      <p><b>Seul:</b> +82 2 723 9681 · dyżur <b>+82 10 3840 9681</b></p>
+      <p>Przed wyjazdem zarejestruj podróż w systemie „Odyseusz” (odyseusz.msz.gov.pl).</p>
     </div>`;
-  $("#btn-print").onclick = () => { document.body.classList.add("print-card"); window.print(); setTimeout(() => document.body.classList.remove("print-card"), 500); };
+  // numery jako linki do dzwonienia jednym dotknięciem
+  $("#em-card").querySelectorAll("b").forEach((b) => {
+    const t = b.textContent.trim();
+    if (!/^\+?[\d\s-]{3,}$/.test(t)) return;
+    const a = document.createElement("a");
+    a.href = "tel:" + t.replace(/[\s-]/g, ""); a.className = "em-tel"; a.textContent = t;
+    b.replaceWith(a);
+  });
 }
 
 /* ——— Kompendium ——— */

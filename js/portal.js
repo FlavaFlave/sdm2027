@@ -317,7 +317,7 @@ function homeHtml() {
     <section class="pt-card">
       <div class="pt-gh"><h2>Kontakty</h2></div>
       ${kontakty ? `<ul class="pt-kontakty">${kontakty}</ul>` : `<p class="muted">Telefony do kadry i przewodników pojawią się tutaj przed wyjazdem.</p>`}
-      <p class="muted small">W nagłym wypadku w Japonii: 110 policja, 119 pogotowie i straż. W Korei: 112 policja, 119 pogotowie i straż. Pełna lista na <a href="index.html#awaryjna">stronie dla jadących</a>.</p>
+      <p class="muted small">W nagłym wypadku w Japonii: 110 policja, 119 pogotowie i straż. W Korei: 112 policja, 119 pogotowie i straż. Ambasady, infolinie i co robić, gdy się zgubisz: na Twojej karcie wyjazdowej i w <a href="index.html#awaryjna">pomocy na stronie dla jadących</a>.</p>
     </section>`;
 }
 
