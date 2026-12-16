@@ -52,11 +52,11 @@ function zglHtml(p) {
   const R = S.data.rodzaje || {};
   return p.zgl.map((z) => `<span class="sp-zgl${z.ja ? " ja" : ""}"><b>${escapeHtml(z.kto)}</b>: ${escapeHtml(R[z.rodzaj] || z.rodzaj)}${z.notatka ? ` <i>(${escapeHtml(z.notatka)})</i>` : ""}</span>`).join("");
 }
-function actionsHtml(p) {
+function actionsHtml(p, sel) {
   if (S.anon) return p.lat ? `<p class="sp-btns"><a class="sp-chip" href="https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}" target="_blank" rel="noopener">Dojazd</a></p>` : "";
   const mine = p.zgl.find((z) => z.ja);
   const R = S.data.rodzaje || {};
-  if (S.open && S.open.id === p.id) {
+  if (S.open && S.open.id === p.id && !!S.open.sel === !!sel) {
     if (S.open.kind === "plan") return `<div class="sp-form" data-form="plan">
       <label>Data <input type="date" data-f="data" min="${todayIso()}" required></label>
       <label>Godzina Mszy <input type="time" data-f="godzina"></label>
@@ -75,8 +75,9 @@ function actionsHtml(p) {
     <button type="button" class="sp-chip" data-open="plan" data-id="${escapeHtml(p.id)}">Zaproponuj termin</button>
     ${p.lat ? `<a class="sp-chip" href="https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}" target="_blank" rel="noopener">Dojazd</a>` : ""}</p>`;
 }
-function cardHtml(p, evs) {
-  return `<article class="sp-card" id="sp-${escapeHtml(p.id)}">
+function cardHtml(p, evs, sel) {
+  return `<article class="sp-card${sel ? " sp-card-sel" : ""}" data-pid="${escapeHtml(p.id)}"${sel ? "" : ` id="sp-${escapeHtml(p.id)}"`}>
+    ${sel ? `<button type="button" class="sp-x" data-unsel aria-label="Zamknij wybraną parafię">×</button>` : ""}
     <div class="sp-head"><span class="sp-rank" title="ranking 1–10">${p.rank || "·"}</span>
       <div><b>${escapeHtml(p.nazwa)}</b>${p.ndn ? ` <span class="sp-tag">wspólnoty NDN</span>` : ""}<br><span class="muted small">${escapeHtml([p.miejscowosc, p.dekanat ? "dek. " + p.dekanat : "", p.odl != null ? String(p.odl).replace(".", ",") + " km od św. Zygmunta" : ""].filter(Boolean).join(" · "))}</span></div>
       <span class="sp-status" style="background:${STATUS_COLOR[p.status] || "#8a94a6"}">${escapeHtml(p.status)}</span></div>
@@ -84,7 +85,7 @@ function cardHtml(p, evs) {
     ${p.msze ? `<p class="small muted">Msze niedzielne: ${escapeHtml(p.msze)}</p>` : ""}
     ${evs && evs.length ? `<p class="small"><b>Terminy:</b> ${evs.map((w) => `${escapeHtml(plDate(w.data))}${w.godzina ? " " + escapeHtml(w.godzina) : ""} (${escapeHtml(w.status)})`).join(", ")}</p>` : ""}
     <div class="sp-zgls">${zglHtml(p)}</div>
-    ${actionsHtml(p)}
+    ${actionsHtml(p, sel)}
   </article>`;
 }
 
@@ -92,7 +93,7 @@ function drawMap(list, evMap) {
   const el = S.root.querySelector("#sp-map");
   if (!el || !window.L) return;
   if (!S.map) {
-    S.map = L.map(el, { scrollWheelZoom: false, zoomSnap: 0.5 }).setView([52.23, 21.01], 10);
+    S.map = L.map(el, { scrollWheelZoom: true, zoomSnap: 0.5 }).setView([52.23, 21.01], 10);
     L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}", { maxZoom: 16, attribution: "Tiles &copy; Esri" }).addTo(S.map);
     L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}", { maxZoom: 16, pane: "overlayPane" }).addTo(S.map);
     L.marker([HOME.lat, HOME.lng], { icon: L.divIcon({ className: "pin2", html: `<span class="zb-home">★</span>`, iconSize: [26, 26], iconAnchor: [13, 13] }), zIndexOffset: 2000 }).bindTooltip(HOME.nazwa).addTo(S.map);
@@ -103,14 +104,29 @@ function drawMap(list, evMap) {
     const evs = evMap[p.id], taken = p.zgl.length > 0;
     const bg = p.status === "kandydat" ? (taken ? "#c6a15b" : p.rank >= 7 ? "#1f4e79" : p.rank >= 5 ? "#4a6a8f" : "#8a94a6") : STATUS_COLOR[p.status] || "#8a94a6";
     const size = 18 + Math.round((p.potencjal || 30) / 100 * 10);
-    L.marker([p.lat, p.lng], { icon: L.divIcon({ className: "pin2", html: `<span class="zb-pin${evs ? " has-ev" : ""}" style="background:${bg};width:${size}px;height:${size}px">${p.rank}</span>`, iconSize: [size, size], iconAnchor: [size / 2, size / 2] }), zIndexOffset: (p.rank || 0) * 10 })
+    const isSel = S.sel === p.id;
+    L.marker([p.lat, p.lng], { icon: L.divIcon({ className: "pin2", html: `<span class="zb-pin${evs ? " has-ev" : ""}${isSel ? " is-sel" : ""}" style="background:${bg};width:${size}px;height:${size}px">${p.rank}</span>`, iconSize: [size, size], iconAnchor: [size / 2, size / 2] }), zIndexOffset: isSel ? 5000 : (p.rank || 0) * 10 })
       .bindTooltip(`${escapeHtml(p.nazwa)} · ${escapeHtml(p.miejscowosc || "")}${taken ? " · ktoś się kontaktuje" : ""}`)
-      .on("click", () => { S.f.q = p.nazwa; render(); const c = S.root.querySelector(`#sp-${CSS.escape(p.id)}`); if (c) c.scrollIntoView({ behavior: "smooth", block: "center" }); })
+      .on("click", () => select(p.id))
       .addTo(S.layer);
   });
   S.layer.addTo(S.map);
   const n = S.layer.getLayers().length, key = JSON.stringify(S.f);
   if (n && (S.fitted !== key)) { if (n > 150) S.map.setView([52.25, 21.0], 10); else S.map.fitBounds(S.layer.getBounds(), { padding: [20, 20], maxZoom: 13 }); S.fitted = key; }
+}
+
+// Wybór parafii na mapie: nie filtruje listy ani mapy, tylko pokazuje kartę pod mapą i wyróżnia pinezkę.
+function select(id) {
+  S.sel = id; S.open = null;
+  drawMap(S._list || [], eventsBy());
+  showSel();
+}
+function showSel() {
+  const box = S.root.querySelector("#sp-sel");
+  if (!box) return;
+  const p = S.sel && parafie().find((x) => x.id === S.sel);
+  box.innerHTML = p ? cardHtml(p, eventsBy()[p.id], true) : `<p class="muted small sp-hint">Kliknij pinezkę na mapie, żeby zobaczyć parafię tutaj. Mapę możesz przybliżać i przesuwać, pozostałe parafie zostają widoczne.</p>`;
+  bind(box);
 }
 
 function render() {
@@ -133,36 +149,42 @@ function render() {
           <select data-diec><option value="">obie diecezje</option><option value="warszawska"${S.f.diec === "warszawska" ? " selected" : ""}>warszawska</option><option value="warszawsko-praska"${S.f.diec === "warszawsko-praska" ? " selected" : ""}>warszawsko-praska</option></select>
           <select data-sort><option value="ranking">najwyższy ranking</option><option value="odl"${S.f.sort === "odl" ? " selected" : ""}>najbliżej św. Zygmunta</option><option value="potencjal"${S.f.sort === "potencjal" ? " selected" : ""}>potencjał zbiórki</option></select></div></div>
       <div class="sp-map" id="sp-map"></div>
+      <div id="sp-sel" class="sp-sel"></div>
       <p class="muted small">Pokazuję ${Math.min(list.length, S.limit)} z ${list.length}. Na mapie: złote = ktoś się kontaktuje, ★ = św. Zygmunta, obwódka = jest termin.</p>
       <div class="sp-list">${list.slice(0, S.limit).map((p) => cardHtml(p, evMap[p.id])).join("") || `<p class="muted">Nic nie pasuje do wyszukiwania.</p>`}</div>
       ${list.length > S.limit ? `<p><button type="button" class="sp-chip" data-more>Pokaż kolejne 40</button></p>` : ""}
     </section>`;
+  S._list = list;
   drawMap(list, evMap);
-  bind();
+  bind(S.root);
+  showSel();
 }
 
-function bind() {
-  const R = S.root;
+function bind(R) {
+  const once = (el) => { if (el.dataset.b) return false; el.dataset.b = "1"; return true; };
   const q = R.querySelector("[data-q]");
-  q.addEventListener("input", () => { S.f.q = q.value; S.limit = 40; clearTimeout(S._t); S._t = setTimeout(() => { render(); const n = S.root.querySelector("[data-q]"); n.focus(); n.setSelectionRange(n.value.length, n.value.length); }, 300); });
-  R.querySelector("[data-diec]").addEventListener("change", (e) => { S.f.diec = e.target.value; render(); });
-  R.querySelector("[data-sort]").addEventListener("change", (e) => { S.f.sort = e.target.value; render(); });
-  R.querySelectorAll("[data-tryb]").forEach((b) => b.addEventListener("click", () => { S.f.tryb = b.dataset.tryb; S.limit = 40; render(); }));
-  const more = R.querySelector("[data-more]"); if (more) more.addEventListener("click", () => { S.limit += 40; render(); });
-  R.querySelector("[data-reload]").addEventListener("click", () => load());
-  R.querySelectorAll("[data-open]").forEach((b) => b.addEventListener("click", () => { S.open = { id: b.dataset.id, kind: b.dataset.open }; rerenderCard(b.dataset.id); }));
-  R.querySelectorAll("[data-cancel]").forEach((b) => b.addEventListener("click", () => { const id = S.open && S.open.id; S.open = null; if (id) rerenderCard(id); }));
-  R.querySelectorAll("[data-go]").forEach((b) => b.addEventListener("click", () => act(b)));
+  if (q && once(q)) q.addEventListener("input", () => { S.f.q = q.value; S.limit = 40; clearTimeout(S._t); S._t = setTimeout(() => { render(); const n = S.root.querySelector("[data-q]"); n.focus(); n.setSelectionRange(n.value.length, n.value.length); }, 300); });
+  const dz = R.querySelector("[data-diec]"); if (dz && once(dz)) dz.addEventListener("change", (e) => { S.f.diec = e.target.value; render(); });
+  const so = R.querySelector("[data-sort]"); if (so && once(so)) so.addEventListener("change", (e) => { S.f.sort = e.target.value; render(); });
+  R.querySelectorAll("[data-tryb]").forEach((b) => once(b) && b.addEventListener("click", () => { S.f.tryb = b.dataset.tryb; S.limit = 40; render(); }));
+  const more = R.querySelector("[data-more]"); if (more && once(more)) more.addEventListener("click", () => { S.limit += 40; render(); });
+  const rl = R.querySelector("[data-reload]"); if (rl && once(rl)) rl.addEventListener("click", () => load(true));
+  R.querySelectorAll("[data-unsel]").forEach((b) => once(b) && b.addEventListener("click", () => { S.sel = null; S.open = null; drawMap(S._list || [], eventsBy()); showSel(); }));
+  R.querySelectorAll("[data-open]").forEach((b) => once(b) && b.addEventListener("click", () => { S.open = { id: b.dataset.id, kind: b.dataset.open, sel: !!b.closest(".sp-card-sel") }; rerenderCard(b.dataset.id); }));
+  R.querySelectorAll("[data-cancel]").forEach((b) => once(b) && b.addEventListener("click", () => { const id = S.open && S.open.id; S.open = null; if (id) rerenderCard(id); }));
+  R.querySelectorAll("[data-go]").forEach((b) => once(b) && b.addEventListener("click", () => act(b)));
 }
 function rerenderCard(id) {
-  const p = parafie().find((x) => x.id === id), el = S.root.querySelector(`#sp-${CSS.escape(id)}`);
-  if (!p || !el) return render();
-  el.outerHTML = cardHtml(p, eventsBy()[id]);
-  bind();
-  const f = S.root.querySelector(`#sp-${CSS.escape(id)} .sp-form input, #sp-${CSS.escape(id)} .sp-form select`); if (f) f.focus();
+  const p = parafie().find((x) => x.id === id);
+  if (!p) return render();
+  S.root.querySelectorAll(`.sp-card[data-pid="${CSS.escape(id)}"]`).forEach((el) => {
+    el.outerHTML = cardHtml(p, eventsBy()[id], el.classList.contains("sp-card-sel"));
+  });
+  bind(S.root);
+  const f = S.root.querySelector(".sp-form input, .sp-form select"); if (f) f.focus();
 }
 async function act(b) {
-  const id = b.dataset.id, p = parafie().find((x) => x.id === id), card = S.root.querySelector(`#sp-${CSS.escape(id)}`);
+  const id = b.dataset.id, p = parafie().find((x) => x.id === id), card = b.closest(".sp-card");
   const val = (k) => { const el = card.querySelector(`[data-f="${k}"]`); return el ? el.value.trim() : ""; };
   const ref = { id, nazwa: p.nazwa, miejscowosc: p.miejscowosc, diecezja: p.diecezja };
   let body;
@@ -186,14 +208,13 @@ async function load(quiet) {
     if (!data.ok) throw new Error(data.error);
     S.anon = !!data.anon;
     S.data = data;
-    if (S.map) { S.map.remove(); S.map = null; S.layer = null; S.fitted = null; }
     await loadLeaflet().catch(() => {});
     render();
   } catch (e) { S.root.innerHTML = `<section class="sp-box"><p class="sp-err">Nie udało się wczytać śpiewanek: ${escapeHtml(e.message)}</p></section>`; }
 }
 
 export function mountSpiewanki(root, call, t) {
-  if (S.root === root && S.data) { if (S.map) { S.map.remove(); S.map = null; S.layer = null; S.fitted = null; } render(); return; }
+  if (S.root === root && S.data) { render(); return; }
   S.root = root; S.call = call; S.t = t;
   load();
 }

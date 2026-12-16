@@ -23,8 +23,8 @@
     <div class="wrap pg-poster-grid">
       <div class="pg-poster-text">
         <p class="pg-poster-eb">Japonia i Korea · ŚDM Seul 2027</p>
-        <h1 class="pg-h1-cytat">„Nie zostaliśmy stworzeni do wygody, lecz <em>do wielkich rzeczy.”</em></h1>
-        <p class="pg-poster-cite"><a href="https://www.vatican.va/content/benedict-xvi/en/speeches/2005/april/documents/hf_ben-xvi_spe_20050425_german-pilgrims.html" target="_blank" rel="noopener">Benedykt XVI · Rzym, 25 kwietnia 2005</a></p>
+        <h1 class="pg-h1-cytat">Nie zostaliśmy stworzeni do wygody, lecz <em>do wielkich rzeczy, do świętości.</em></h1>
+        <p class="pg-poster-cite"><a href="https://www.vatican.va/content/benedict-xvi/en/speeches/2005/april/documents/hf_ben-xvi_spe_20050425_german-pilgrims.html" target="_blank" rel="noopener">w duchu słów Benedykta XVI · Rzym 2005</a></p>
         <p class="pg-poster-when">1–21 sierpnia 2027<span id="pg-count"></span></p>
         <div class="pg-poster-btns">
           <a class="pg-btn" href="#przed">Przygotuj się do wyjazdu</a>
@@ -52,35 +52,37 @@
   <div class="pg-bar">
     <a class="pg-bar-brand" href="#top" aria-label="Na górę strony"><img src="img/tarcza-192.png" alt="" width="34" height="34"><span>ŚDM 2027</span></a>
     <div class="pg-bar-right">
-      <a class="pg-bar-portal pg-bar-spiew" href="#spiewanki" title="Śpiewanki: parafie, mapa, kto się kontaktuje"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zm11-2a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"/></svg>Śpiewanki</a>
-      <a class="pg-bar-portal" href="portal.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0"/></svg>Mój portal<span class="pg-bar-dot" id="pg-portal-dot" hidden></span></a>
+      <a class="pg-bar-portal pg-bar-spiew" href="#spiewanki" title="Śpiewam: parafie, mapa, kto się kontaktuje"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zm11-2a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"/></svg>Śpiewam</a>
+      <a class="pg-bar-portal" href="portal.html" title="Jadę: Twoje prywatne sprawy (karta, dane, formalności)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h12v9H6zM9 11V8a3 3 0 0 1 6 0v3"/></svg>Jadę<span class="pg-bar-dot" id="pg-portal-dot" hidden></span></a>
       <script>try{var b=+localStorage.getItem("sdm2027-portal-b"),t=localStorage.getItem("sdm2027-portal-t");if(t&&b>0){var d=document.getElementById("pg-portal-dot");d.textContent=b;d.hidden=false;d.setAttribute("aria-label","brakuje "+b)}}catch(e){}</script>
       <button type="button" class="pg-bar-burger" id="pg-burger" aria-expanded="false" aria-controls="pg-menu"><span class="pg-burger-ico" aria-hidden="true"><i></i><i></i><i></i></span><span class="pg-burger-txt">Menu</span></button>
     </div>
     <nav class="pg-menu" id="pg-menu" aria-label="Sekcje" hidden>
       <div class="pg-menu-in" id="pg-nav">
+        <div class="pg-menu-col"><b>Pielgrzymka</b>
+          <a href="#plan">Plan dnia</a>
+          <a href="#mapa">Mapa</a>
+          <a href="#spiewamy" id="nav-spiewamy" hidden>Gdzie śpiewamy</a>
+          <a href="#spotkamy">Kogo spotkamy</a>
+          <a href="kolbe.html">Św. Maksymilian Kolbe</a>
+          <a href="swieci.html">Święci Japonii i Korei</a>
+        </div>
         <div class="pg-menu-col"><b>Przygotowanie</b>
           <a href="#przed">Przed wyjazdem</a>
           <a href="#najwazniejsze">Najważniejsze</a>
           <a href="#awaryjna">Pomoc w nagłej sytuacji</a>
           <a href="#zwroty">Zwroty</a>
         </div>
-        <div class="pg-menu-col"><b>W drodze</b>
-          <a href="#plan">Plan dnia</a>
-          <a href="#mapa">Mapa</a>
-          <a href="#spiewamy" id="nav-spiewamy" hidden>Gdzie śpiewamy</a>
-        </div>
         <div class="pg-menu-col"><b>Japonia i Korea</b>
           <a href="#planeta">Inna planeta</a>
           <a href="#kompendium">Jak się zachować</a>
-          <a href="#spotkamy">Kogo spotkamy</a>
           <a href="#posluchaj">Posłuchaj Japonii</a>
         </div>
-        <div class="pg-menu-col"><b>Patron i święci</b>
-          <a href="kolbe.html">Św. Maksymilian Kolbe</a>
-          <a href="swieci.html">Święci Japonii i Korei</a>
-          <a href="portal.html" class="pg-menu-portal">Mój portal (dane i dokumenty)</a>
-          <a href="#spiewanki" class="pg-menu-portal">Śpiewanki (parafie, mapa, kto dzwoni)</a>
+        <div class="pg-menu-col"><b>Moje</b>
+          <a href="#spiewanki" class="pg-menu-portal">Śpiewam (parafie, mapa, kto dzwoni)</a>
+          <a href="portal.html" class="pg-menu-portal">Jadę (prywatne: karta, dane, formalności)</a>
+          <a href="#koordynacja" class="pg-menu-portal" id="nav-koord" hidden>Koordynacja (dla osób z rolą)</a>
+          <script>try{if(localStorage.getItem("sdm2027-org")==="1"&&localStorage.getItem("sdm2027-portal-t"))document.getElementById("nav-koord").hidden=false}catch(e){}</script>
         </div>
       </div>
     </nav>
@@ -200,7 +202,7 @@
         <h2>Gdzie śpiewamy</h2>
         <p class="lead">Niedziele i koncerty, na których grupa śpiewa i opowiada o pielgrzymce. Każdy termin możesz dodać do swojego kalendarza.</p>
         <div id="pg-spiew" class="pg-spiew"></div>
-        <p class="pg-spiew-help">Znasz proboszcza albo kogoś ze wspólnoty w parafii, w której moglibyśmy zaśpiewać? <a href="#spiewanki">Otwórz Śpiewanki</a> i zapisz się przy tej parafii.</p>
+        <p class="pg-spiew-help">Znasz proboszcza albo kogoś ze wspólnoty w parafii, w której moglibyśmy zaśpiewać? <a href="#spiewanki">Otwórz Śpiewam</a> i zapisz się przy tej parafii.</p>
       </div>
     </section>
 
@@ -237,7 +239,7 @@
       <div class="wrap">
         <p class="kicker">Gdy coś się dzieje</p>
         <h2>Pomoc w nagłej sytuacji</h2>
-        <p class="lead">Numery działają też bez internetu, jeśli strona była wcześniej otwarta. Swoją kartę uczestnika do druku masz w <a href="portal.html">portalu</a>.</p>
+        <p class="lead">Numery działają też bez internetu, jeśli strona była wcześniej otwarta. Swoją kartę uczestnika do druku masz w zakładce <a href="portal.html">Jadę</a>.</p>
         <div class="em-card" id="em-card"></div>
       </div>
     </section>
@@ -263,7 +265,8 @@
       </div>
     </section>
   </main>
-  <main id="pg-view-spiew" class="pg-view-spiew" hidden aria-label="Śpiewanki"><div class="wrap"><div id="sp-root"></div></div></main>
+  <main id="pg-view-spiew" class="pg-view-spiew" hidden aria-label="Śpiewam"><div class="wrap"><div id="sp-root"></div></div></main>
+  <main id="pg-view-koord" class="pg-view-spiew" hidden aria-label="Koordynacja"><div class="wrap"><div id="ko-root"></div></div></main>
 
   <footer class="pg-foot">
     <div class="wrap">
@@ -298,27 +301,37 @@
   </script>
 <script type="module">import { initTarcza } from "./js/tarcza.js"; initTarcza(document.querySelector(".pg-poster-shield"));</script>
 <script type="module">
-// Widoki jednej strony: strona główna i #spiewanki. Ten sam pasek i menu; logo „ŚDM 2027” wraca do strony głównej.
-const home = document.getElementById("pg-view-home"), sp = document.getElementById("pg-view-spiew"), hero = document.getElementById("top"), foot = document.querySelector(".pg-foot");
-let mounted = false, wasOn = false;
-async function route() {
-  const on = location.hash === "#spiewanki";
-  sp.hidden = !on; home.hidden = on; if (hero) hero.hidden = on; if (foot) foot.hidden = false;
-  document.querySelectorAll(".pg-bar-spiew").forEach((a) => a.classList.toggle("on", on));
-  if (!on) { if (wasOn && location.hash.length > 1) { try { const el = document.querySelector(location.hash); if (el) el.scrollIntoView(); } catch (_) {} } wasOn = false; return; }
-  wasOn = true;
-  window.scrollTo(0, 0);
-  if (mounted) return;
-  mounted = true;
-  const [{ mountSpiewanki }, data] = await Promise.all([import("./js/spiewanki.js"), fetch("data/data.json", { cache: "no-cache" }).then((r) => r.json())]);
+// Widoki jednej strony: strona główna, #spiewanki (Śpiewam) i #koordynacja. Ten sam pasek i menu; logo „ŚDM 2027” wraca do strony głównej.
+const home = document.getElementById("pg-view-home"), hero = document.getElementById("top");
+const VIEWS = { "#spiewanki": document.getElementById("pg-view-spiew"), "#koordynacja": document.getElementById("pg-view-koord") };
+const mounted = {};
+let wasOn = false, ctx = null;
+async function context() {
+  if (ctx) return ctx;
+  const data = await fetch("data/data.json", { cache: "no-cache" }).then((r) => r.json());
   const API = (data.meta && data.meta.portalAppUrl) || "";
   const call = async (action, body) => { const r = await fetch(API, { method: "POST", body: JSON.stringify({ action, ...body }) }); return r.json(); };
   let t = ""; try { t = localStorage.getItem("sdm2027-portal-t") || ""; } catch (_) {}
-  mountSpiewanki(document.getElementById("sp-root"), call, t);
+  return (ctx = { call, t });
+}
+async function route() {
+  const h = location.hash, view = VIEWS[h];
+  Object.values(VIEWS).forEach((v) => { v.hidden = v !== view; });
+  home.hidden = !!view; if (hero) hero.hidden = !!view;
+  document.querySelectorAll(".pg-bar-spiew").forEach((a) => a.classList.toggle("on", h === "#spiewanki"));
+  if (!view) { if (wasOn && h.length > 1) { try { const el = document.querySelector(h); if (el) el.scrollIntoView(); } catch (_) {} } wasOn = false; return; }
+  wasOn = true;
+  window.scrollTo(0, 0);
+  if (mounted[h]) return;
+  mounted[h] = true;
+  const { call, t } = await context();
+  if (h === "#spiewanki") { const { mountSpiewanki } = await import("./js/spiewanki.js"); mountSpiewanki(document.getElementById("sp-root"), call, t); }
+  else { const { mountKoordynacja } = await import("./js/koordynacja.js"); mountKoordynacja(document.getElementById("ko-root"), call, t); }
 }
 window.addEventListener("hashchange", route);
-document.querySelector(".pg-bar-brand").addEventListener("click", (e) => { if (location.hash === "#spiewanki") { e.preventDefault(); history.pushState(null, "", location.pathname); route(); window.scrollTo(0, 0); } });
+document.querySelector(".pg-bar-brand").addEventListener("click", (e) => { if (VIEWS[location.hash]) { e.preventDefault(); history.pushState(null, "", location.pathname); route(); window.scrollTo(0, 0); } });
 route();
 </script>
+
 </body>
 </html>

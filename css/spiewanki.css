@@ -44,3 +44,9 @@
 .zb-pin.has-ev{border-color:#F2C441;border-width:3px}
 .zb-home{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#F2C441;color:#101929;font-weight:900}
 @media (max-width:640px){.sp-form{grid-template-columns:1fr}.sp-map{height:320px}.pg-view-spiew{padding-top:70px}}
+.sp-sel{margin:.2rem 0 1rem}
+.sp-card-sel{position:relative;border:2px solid #F2C441;box-shadow:0 4px 16px rgba(16,25,41,.12);max-width:720px}
+.sp-x{position:absolute;top:.4rem;right:.5rem;border:0;background:#f3eee3;border-radius:50%;width:28px;height:28px;font-size:1.2rem;line-height:1;cursor:pointer}
+.sp-card-sel .sp-head{padding-right:2rem}
+.sp-hint{margin:.2rem 0 .8rem}
+.zb-pin.is-sel{outline:3px solid #F2C441;outline-offset:2px;transform:scale(1.35)}

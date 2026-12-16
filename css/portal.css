@@ -124,3 +124,9 @@ body.portal { background: #FFF8EA; }
 .pt-zgoda{display:block;margin-top:.3rem;font-size:.85rem;font-weight:700;color:#1f6b3a}
 
 .pt-rodz{margin-top:.35rem;padding-top:.3rem;border-top:1px dashed #d8cfbf}
+/* „Jadę”: wyraźny znak, że to część prywatna */
+.pt-priv::before{content:"";display:inline-block;width:.8em;height:.8em;margin-right:.35em;vertical-align:-.05em;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4'%3E%3Cpath d='M6 11h12v9H6zM9 11V8a3 3 0 0 1 6 0v3'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4'%3E%3Cpath d='M6 11h12v9H6zM9 11V8a3 3 0 0 1 6 0v3'/%3E%3C/svg%3E") center/contain no-repeat}
+.pt-priv-note{margin:-.2rem 0 .8rem;color:#4a5263;font-size:.95rem}
+/* Koordynacja na stronie jadących */
+.ko-card{margin-top:18px}
+.ko-card h1{margin:.1rem 0 .4rem;font-size:1.7rem}

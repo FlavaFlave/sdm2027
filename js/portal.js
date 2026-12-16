@@ -1,5 +1,5 @@
 /**
- * Portal uczestnika: logowanie osobistym linkiem (#t=kod), potwierdzenie danych,
+ * „Jadę”: prywatna część uczestnika (dawniej portal). Logowanie osobistym linkiem (#t=kod), potwierdzenie danych,
  * braki, wgrywanie plików. Dane trzyma skrypt Portal.gs w arkuszu organizatorów.
  */
 import { escapeHtml } from "./util.js";
@@ -50,7 +50,7 @@ function token() {
 }
 
 function logout() {
-  try { localStorage.removeItem(KEY); } catch (_) {}
+  try { localStorage.removeItem(KEY); localStorage.removeItem("sdm2027-org"); localStorage.removeItem("sdm2027-org-url"); } catch (_) {}
   outBtn.hidden = true;
   renderLogin();
 }
@@ -62,7 +62,7 @@ window.addEventListener("hashchange", () => { if (/t=[A-Za-z0-9]{20,}/.test(loca
 function renderLogin(msg) {
   app.innerHTML = `
     <section class="pt-card">
-      <p class="kicker">Portal uczestnika</p>
+      <p class="kicker pt-priv">Jadę · prywatne</p>
       <h1>Twój osobisty link</h1>
       <p>Do portalu wchodzi się z linku, który dostajesz mailem. Wpisz adres, który podałeś przy zapisie, a wyślemy Ci go jeszcze raz.</p>
       ${msg ? `<p class="pt-msg">${escapeHtml(msg)}</p>` : ""}
@@ -242,58 +242,6 @@ async function loadFoto() {
   } catch (_) { el.innerHTML = `<span class="muted small">nie udało się wczytać zdjęcia</span>`; }
 }
 
-/* ── lista jadących (tylko organizatorzy) ── */
-function brShort(list) {
-  const m = list.map(shortB).map((x) => x.replace(/^Rodzic lub opiekun prawny: /, "rodzic: ").replace(/ \(.*$/, "").replace(/^Zdrowie, alergie, dieta, stałe leki.*/, "zdrowie").replace(/^Zdjęcie lub skan strony paszportu.*/, "skan paszportu").replace(/^Zdjęcie twarzy.*/, "zdjęcie").replace(/^Imię i nazwisko.*/, "imię jak w paszporcie"));
-  return m.slice(0, 4).join(", ") + (m.length > 4 ? ` i ${m.length - 4} więcej` : "");
-}
-function orgHtml() {
-  const o = STATE._org;
-  if (!o) return `<section class="pt-card"><p class="muted">Wczytuję listę jadących…</p></section>`;
-  if (!o.ok) return `<section class="pt-card"><p>${escapeHtml(o.error || "Nie udało się wczytać listy.")}</p></section>`;
-  const f = STATE._orgF || { q: "", tryb: "lista" };
-  const L = o.list.filter((x) => x.id || x.nazwisko || x.imie);
-  const onList = L.filter((x) => x.naLiscie);
-  const cnt = (fn) => onList.filter(fn).length;
-  const q = f.q.trim().toLowerCase();
-  const pick = L.filter((x) => x.naLiscie)
-    .filter((x) => f.tryb !== "braki" || x.braki.length).filter((x) => f.tryb !== "komplet" || !x.braki.length)
-    .filter((x) => f.tryb !== "paszport" || x.paszportWymiana).filter((x) => f.tryb !== "nielogowani" || !x.ostatnieWejscie)
-    .filter((x) => !q || `${x.imie} ${x.nazwisko} ${x.parafia} ${x.id} ${x.rola} ${x.grupa} ${x.opiekunGrupy}`.toLowerCase().includes(q))
-    .sort((a, b) => (a.nazwisko || "").localeCompare(b.nazwisko || "", "pl"));
-  const chip = (v, t) => `<button type="button" class="pt-chip${f.tryb === v ? " on" : ""}" data-of="${v}">${t}</button>`;
-  const tel = (t) => (t ? `<a href="tel:${escapeHtml(String(t).replace(/\s/g, ""))}">${escapeHtml(t)}</a>` : "");
-  const row = (x) => `<tr>
-      <td><b>${escapeHtml(x.nazwisko || "")}</b> ${escapeHtml(x.imie || "")}<br><span class="muted small">${escapeHtml(x.id)}${x.rola ? " · " + escapeHtml(x.rola) : ""}</span></td>
-      <td>${escapeHtml(x.parafia || "")}${x.nr ? `<br><span class="muted small">wsp. ${escapeHtml(x.nr)}</span>` : ""}</td>
-      <td>${x.niepelnoletni === true ? `<span class="pt-tag">niepełnoletni</span>` : x.niepelnoletni === false ? "dorosły" : `<span class="muted">wiek ${escapeHtml(x.wiek)}</span>`}</td>
-      <td>${x.braki.length ? `<span class="pt-dot">${x.braki.length}</span> <span class="small" title="${escapeHtml(x.braki.map(shortB).join(", "))}">${escapeHtml(brShort(x.braki))}</span>` : `<span class="pt-dot ok">✓</span>`}${x.paszportWymiana ? `<br><span class="pt-red small">paszport do wymiany</span>` : ""}</td>
-      <td>${x.polisa ? escapeHtml(x.polisa) : `<span class="muted">brak</span>`}</td>
-      <td class="small">${x.grupa ? escapeHtml(x.grupa) : `<span class="muted">bez grupy</span>`}${x.opiekunGrupy ? `<br>opiekun: <b>${escapeHtml(x.opiekunGrupy)}</b>` : ""}</td>
-      <td class="small">${x.linkWyslany ? "link: " + escapeHtml(x.linkWyslany) : `<span class="muted">link nie wysłany</span>`}<br>${x.ostatnieWejscie ? "był: " + escapeHtml(x.ostatnieWejscie) : `<span class="muted">nie logował się</span>`}</td>
-      <td class="small">${tel(x.telefon)}${x.email ? `<br>${escapeHtml(x.email)}` : ""}${x.niepelnoletni === true ? `<div class="pt-rodz"><b>rodzic${x.rodzicKto ? ": " + escapeHtml(x.rodzicKto) : ""}</b>${x.rodzicTel || x.rodzicEmail ? `<br>${tel(x.rodzicTel)}${x.rodzicEmail ? `<br>${escapeHtml(x.rodzicEmail)}` : ""}` : `<br><span class="pt-red">brak danych rodzica</span>`}</div>` : ""}</td>
-    </tr>`;
-  return `<section class="pt-card">
-      <div class="pt-gh"><h2>Jadący</h2><span class="muted small">stan z ${escapeHtml(o.kiedy)}</span></div>
-      <p class="muted small">Stan formalności dla organizatorów: kto czego jeszcze nie ma i jak się z nim skontaktować. Niczego nie blokuje. Wpłat i danych wrażliwych (PESEL, paszport, zdrowie, adres) tu nie ma.${o.panel ? ` Pełne dane, edycja, eksporty i ustawienia są w <a href="admin.html">panelu organizatorów</a> (logowanie kontem Google).` : ""}</p>
-      <div class="pt-sum">
-        <div><b>${onList.length}</b><span>jedzie</span></div>
-        <div><b>${cnt((x) => !x.braki.length)}</b><span>komplet</span></div>
-        <div><b>${cnt((x) => x.braki.length)}</b><span>z brakami</span></div>
-        <div><b>${cnt((x) => x.paszportWymiana)}</b><span>paszport do wymiany</span></div>
-        <div><b>${cnt((x) => x.niepelnoletni === true)}</b><span>niepełnoletnich</span></div>
-        <div><b>${cnt((x) => x.ostatnieWejscie)}</b><span>logowało się</span></div>
-        <div><b>${cnt((x) => !x.opiekunGrupy)}</b><span>bez opiekuna grupy</span></div>
-      </div>
-      <div class="pt-filt">
-        <input type="search" placeholder="Szukaj: nazwisko, parafia, grupa, opiekun" value="${escapeHtml(f.q)}" data-oq>
-        <div>${chip("lista", "Wszyscy na liście")}${chip("braki", "Z brakami")}${chip("komplet", "Komplet")}${chip("paszport", "Paszport do wymiany")}${chip("nielogowani", "Nie logowali się")}</div>
-      </div>
-      <p class="muted small">Pokazuję ${pick.length}.</p>
-      <div class="pt-tablewrap"><table class="pt-table"><thead><tr><th>Osoba</th><th>Parafia</th><th>Wiek</th><th>Braki</th><th>Polisa</th><th>Grupa i opiekun</th><th>Portal</th><th>Kontakt</th></tr></thead><tbody>${pick.map(row).join("")}</tbody></table></div>
-    </section>`;
-}
-
 function homeHtml() {
   const m = STATE.moje || { kontakty: [], grupa: {}, wplaty: { lista: [] } };
   const g = m.grupa || {}, w = m.wplaty || { lista: [] };
@@ -305,9 +253,9 @@ function homeHtml() {
   return `
     ${cardHtml()}
     <section class="pt-card pt-home">
-      <div class="pt-gh"><h2>Moja pielgrzymka</h2><span class="pt-badge ok">${days > 0 ? `za ${days} dni` : "w drodze"}</span></div>
+      <div class="pt-gh"><h2>Mój wyjazd</h2><span class="pt-badge ok">${days > 0 ? `za ${days} dni` : "w drodze"}</span></div>
       <p class="muted">1–21 sierpnia 2027 · Japonia i Korea · ŚDM Seul. Plan dnia po dniu jest na <a href="index.html#plan">stronie dla jadących</a>.</p>
-      ${m.rola ? `<p class="pt-rola">Twoja rola: <b>${escapeHtml(m.rola)}</b>${m.orgUrl ? ` · <a href="${escapeHtml(m.orgUrl)}">Strona organizatorów ↗</a>` : ""}</p>` : ""}
+      ${m.rola ? `<p class="pt-rola">Twoja rola: <b>${escapeHtml(m.rola)}</b>${m.organizator ? ` · <a href="index.html#koordynacja">Koordynacja</a>` : ""}</p>` : ""}
       <div class="pt-tiles">
         <div class="pt-tile"><h3>Moja grupa</h3>${g.nazwa || op ? `<p><b>${escapeHtml(g.nazwa || "")}</b></p>${op ? `<p>Opiekun: <b>${escapeHtml(op.kto)}</b><br>${[tel(op.tel), mail(op.email)].filter(Boolean).join(" · ")}</p>` : ""}${g.pokoj ? `<p class="muted small">${escapeHtml(g.pokoj)}</p>` : ""}` : `<p class="muted">Przydział do grup ogłosimy później. Zobaczysz go tutaj.</p>`}</div>
         ${m.wplaty ? `<div class="pt-tile"><h3>${w.wplacono == null ? "Cena pielgrzymki" : "Moje wpłaty"}</h3>${w.wplacono == null ? (w.cena ? `<p>Cena na osobę: <b>${zl(w.cena)}</b></p>` : "") : `<p>Wpłacone: <b>${zl(w.wplacono)}</b>${w.cena ? ` z ${zl(w.cena)}` : ""}</p>${w.cena ? `<div class="pt-progress"><div style="width:${Math.min(100, Math.round((w.wplacono / w.cena) * 100))}%"></div></div><p>${w.zostalo > 0 ? `Zostało: <b>${zl(w.zostalo)}</b>` : `<b>Opłacone w całości.</b>`}</p>` : ""}${w.lista.length ? `<ul class="pt-wpl">${w.lista.map((x) => `<li>${escapeHtml(x.data)}: ${zl(x.kwota)}${x.rata ? ` <span class="muted small">(${escapeHtml(x.rata)})</span>` : ""}</li>`).join("")}</ul>` : `<p class="muted small">Nie widzimy jeszcze żadnej wpłaty. Wpłaty księgujemy ręcznie, więc mogą pojawić się z opóźnieniem.</p>`}`}</div>` : ""}
@@ -356,17 +304,16 @@ function render() {
     ${groups}`;
   app.innerHTML = `
     <section class="pt-hello">
-      <p class="kicker">Portal uczestnika</p>
+      <p class="kicker pt-priv">Jadę · prywatne</p>
       <h1>Cześć${data.imie ? ", " + escapeHtml(data.imie) : ""}!</h1>
+      <p class="pt-priv-note">Tu są tylko Twoje sprawy. Inni jadący ich nie widzą.</p>
       <nav class="pt-tabs" role="tablist">
-        <button type="button" role="tab" data-tab="home" aria-selected="${STATE.tab === "home"}">Moja pielgrzymka</button>
-        ${STATE.moje && STATE.moje.organizator ? `<button type="button" role="tab" data-tab="org" aria-selected="${STATE.tab === "org"}">Jadący</button>` : ""}
+        <button type="button" role="tab" data-tab="home" aria-selected="${STATE.tab === "home"}">Moja karta</button>
         <button type="button" role="tab" data-tab="form" aria-selected="${STATE.tab === "form"}">Formalności${braki.length ? ` <span class="pt-dot" aria-label="brakuje ${braki.length}">${braki.length}</span>` : ` <span class="pt-dot ok">✓</span>`}</button>
       </nav>
     </section>
-    ${STATE.tab === "home" ? homeHtml() : STATE.tab === "org" ? orgHtml() : form}`;
+    ${STATE.tab === "home" ? homeHtml() : form}`;
   outBtn.hidden = false;
-  app.classList.toggle("pt-wide", STATE.tab === "org");
   app.querySelectorAll("[data-tab]").forEach((b) => b.addEventListener("click", () => { STATE.tab = b.dataset.tab; render(); window.scrollTo(0, 0); }));
   const kv = app.querySelector("[data-kartaview]");
   if (kv) kv.addEventListener("click", () => openKarta(kv));
@@ -384,22 +331,6 @@ function render() {
     b.disabled = false; b.textContent = old;
   }));
   if (STATE.tab === "home") loadFoto();
-  if (STATE.tab === "org") {
-    if (!STATE._org) call("orgList", { t: STATE.t }).then((r) => { STATE._org = r; render(); }).catch(() => { STATE._org = { ok: false, error: "Brak połączenia." }; render(); });
-    app.querySelectorAll("[data-of]").forEach((b) => b.addEventListener("click", () => { STATE._orgF = { ...(STATE._orgF || { q: "" }), tryb: b.dataset.of }; render(); }));
-    app.querySelectorAll("[data-kid]").forEach((b) => b.addEventListener("click", async () => {
-      const old = b.textContent; b.disabled = true; b.textContent = "…";
-      try { const r = await call("karta", { t: STATE.t, id: b.dataset.kid }); if (!r.ok) throw new Error(r.error); download(r.name, r.data); }
-      catch (e) { alert("Nie udało się: " + e.message); }
-      b.disabled = false; b.textContent = old;
-    }));
-    const info = app.querySelector("[data-set-info]");
-    const setIt = async (key, value) => { info.textContent = "Zapisuję…"; try { const r = await call("setSetting", { t: STATE.t, key, value }); if (!r.ok) throw new Error(r.error); STATE._org.settings = r.settings; info.textContent = "Zapisane. Uczestnicy zobaczą zmianę po odświeżeniu portalu."; } catch (e) { info.textContent = "Nie udało się: " + e.message; } };
-    app.querySelectorAll("[data-set]").forEach((c) => c.addEventListener("change", () => setIt(c.dataset.set, c.checked)));
-    const cs = app.querySelector("[data-cena-save]"); if (cs) cs.addEventListener("click", () => setIt("cenaOficjalna", app.querySelector("[data-cena]").value));
-    const oq = app.querySelector("[data-oq]");
-    if (oq) oq.addEventListener("input", () => { STATE._orgF = { ...(STATE._orgF || { tryb: "lista" }), q: oq.value }; clearTimeout(STATE._oqT); STATE._oqT = setTimeout(() => { render(); const n = app.querySelector("[data-oq]"); n.focus(); n.setSelectionRange(n.value.length, n.value.length); }, 250); });
-  }
   if (STATE.tab === "form") bind();
 }
 
@@ -597,7 +528,7 @@ async function renderParent(r) {
     ADMIN = (d.meta && d.meta.portalAdministrator) || "organizatorzy pielgrzymki";
   } catch (_) {}
   if (window.PORTAL_API) API = window.PORTAL_API; // tylko do testów
-  if (!API) { app.innerHTML = `<section class="pt-card"><h1>Portal wkrótce</h1><p>Portal uczestnika jeszcze nie działa. Dostaniesz maila z osobistym linkiem, gdy będzie gotowy.</p></section>`; return; }
+  if (!API) { app.innerHTML = `<section class="pt-card"><h1>Wkrótce</h1><p>Ta część jeszcze nie działa. Dostaniesz maila z osobistym linkiem, gdy będzie gotowy.</p></section>`; return; }
   const pr = location.hash.match(/r=([A-Za-z0-9]{20,})/);
   if (pr) return renderParent(pr[1]);
   const t = token();
@@ -607,6 +538,11 @@ async function renderParent(r) {
     const r = await call("me", { t });
     if (!r.ok) { try { localStorage.removeItem(KEY); } catch (_) {} return renderLogin("Ten link jest nieaktualny. Wpisz swój e-mail, a wyślemy nowy."); }
     STATE = { t, ...r };
+    try {
+      const org = !!(r.moje && r.moje.organizator);
+      if (org) { localStorage.setItem("sdm2027-org", "1"); if (r.moje.orgUrl) localStorage.setItem("sdm2027-org-url", r.moje.orgUrl); }
+      else { localStorage.removeItem("sdm2027-org"); localStorage.removeItem("sdm2027-org-url"); }
+    } catch (_) {}
     render();
   } catch (_) {
     app.innerHTML = `<section class="pt-card"><h1>Brak połączenia</h1><p>Nie udało się połączyć z portalem. Sprawdź internet i odśwież stronę.</p></section>`;

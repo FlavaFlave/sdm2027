@@ -1,4 +1,4 @@
-# Mapa strony ŚDM 2027 (stan 16.12.2026)
+# Mapa strony ŚDM 2027 (stan 16.12.2026, paczka 53)
 
 Jedno miejsce, z którego wiadomo, co gdzie jest. Aktualizować przy każdej większej zmianie.
 
@@ -6,8 +6,8 @@ Jedno miejsce, z którego wiadomo, co gdzie jest. Aktualizować przy każdej wi�
 
 | Strona | Dla kogo | Wejście | Co zawiera |
 |---|---|---|---|
-| `index.html` | jadący, rodzice, publicznie | adres strony | plan dzień po dniu, mapa, kompendium, „Gdzie śpiewamy”, zwroty, muzyka. Ma **widoki** w tej samej stronie (ten sam pasek i menu): strona główna oraz **#spiewanki** (mapa parafii, wyszukiwarka, kto się kontaktuje). Logo „ŚDM 2027” wraca do strony głównej. |
-| `portal.html` | każdy uczestnik osobno | osobisty link z maila `#t=…` (kod zostaje w przeglądarce) | Moja pielgrzymka (karta, kontakty, grupa, dokumenty), Formalności (dane, pliki, zgody), Jadący (tylko rola organizator: stan formalności i kontakty). Link rodzica `#r=…`: zgody za niepełnoletniego. |
+| `index.html` | jadący, rodzice, publicznie | adres strony | plan dzień po dniu, mapa, kompendium, „Gdzie śpiewamy”, zwroty, muzyka. Ma **widoki** w tej samej stronie (ten sam pasek i menu): strona główna, **#spiewanki** = „Śpiewam” (mapa parafii, wyszukiwarka, kto się kontaktuje) i **#koordynacja** (stan formalności grupy; dane daje serwer tylko osobom z rolą organizatora, pozycja w menu widoczna tylko u nich). Logo „ŚDM 2027” wraca do strony głównej. |
+| `portal.html` = **„Jadę”** | każdy uczestnik osobno | osobisty link z maila `#t=…` (kod zostaje w przeglądarce) | prywatne, tylko własne sprawy: Moja karta (karta, mój wyjazd, grupa, dokumenty, kontakty), Formalności (dane, pliki, zgody). Link rodzica `#r=…`: zgody za niepełnoletniego. |
 | `admin.html` | Jakub, Artur, Robert, ks. Wojtek | logowanie kontem Google z listy | pełne dane, edycja, status wyjazdu (Jakub i Artur), eksporty, karty zbiorczo, ustawienia, rejestr wglądu |
 | `org-j14atsfq5n.html` | organizatorzy | znajomość adresu; zapis wymaga kodu organizatorów | budżet, raty, wpłaty zbiorcze, checklista, kontakty, Śpiew i parafie, Zbiórka i darczyńcy |
 | `kolbe.html`, `swieci.html`, `tarcza.html` | wszyscy | z menu | treści o patronie, świętych, tarczy |
@@ -27,5 +27,19 @@ Jedno miejsce, z którego wiadomo, co gdzie jest. Aktualizować przy każdej wi�
 
 ## Zasady
 - Dane osobowe tylko w prywatnych arkuszach, nigdy w repozytorium.
-- Jedna strona dla jadących (`index.html`) z widokami; portal to osobiste dane uczestnika, nie miejsce na wspólne narzędzia.
+- Jedna strona dla jadących (`index.html`) z widokami; „Jadę” to wyłącznie własne sprawy uczestnika, także organizatora.
 - Strona organizatorów i widok #spiewanki pracują na tym samym arkuszu Zbiórka, gdy Zapis.gs zostanie wdrożony z ZBIORKA_ID tego arkusza.
+
+## Układ docelowy (DECYZJA 16.12.2026, wariant B)
+
+Menu dla wszystkich: **Pielgrzymka · Przygotowanie · Śpiewam · Kto jedzie · Jadę**. Dla osób z rolą dodatkowo **Koordynacja**, dla 4 osób **Administracja** (osobno, logowanie Google).
+
+| Paczka | Co | Stan |
+|---|---|---|
+| 1 | wspólne menu i nazwy; portal = „Jadę”; stan grupy z portalu do widoku Koordynacja | **53** |
+| 2 | „Kto jedzie”: katalog ludzi ze zgodą na zdjęcie i kontakt; niepełnoletni nigdy z kontaktem | do zrobienia |
+| 3 | zadania w Śpiewam („biorę to”), na istniejącym zapisie Portal.gs | do zrobienia |
+| 4 | Koordynacja na Portal.gs: budżet, checklista, zbiórka; wygaszenie strony organizatorów z „tajnym” adresem; Zapis.gs niepotrzebny | do zrobienia |
+| 5 | wejście awaryjne bez logowania; rozdzielenie listy przygotowań od formalności | do zrobienia |
+
+Zasady: „Kto jedzie” zawsze pokazuje tylko ludzi, nigdy braków. Uprawnienia sprawdza serwer przy każdym żądaniu, ukrycie pozycji menu to tylko wygoda.
