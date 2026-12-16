@@ -1,0 +1,46 @@
+/* Widok „Śpiewanki” na stronie jadących (index.html#spiewanki) */
+.pg-view-spiew{padding:84px 0 48px;background:#FFF8EA;min-height:70vh}
+.pg-view-spiew .wrap{max-width:1240px}
+.sp-box{background:#fff;border:1px solid #e6dcc8;border-radius:16px;padding:1.2rem 1.3rem;margin:0 0 1rem}
+.sp-box h2{font-family:"Cormorant Garamond",serif;font-size:2rem;margin:0}
+.sp-box h3{font-family:"Cormorant Garamond",serif;font-size:1.4rem;margin:1rem 0 .3rem}
+.sp-gh{display:flex;justify-content:space-between;align-items:baseline;gap:1rem}
+.sp-link{background:none;border:0;padding:0;color:#a3303a;font-weight:700;text-decoration:underline;cursor:pointer;font:inherit}
+.sp-login{background:#fff3cd;border-left:4px solid #F2C441;padding:.6rem .8rem;border-radius:6px}
+.sp-sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.6rem;margin:.8rem 0}
+.sp-sum div{border:1px solid #e6dcc8;border-radius:12px;padding:.7rem;text-align:center}
+.sp-sum b{display:block;font-size:1.6rem}
+.sp-sum span{font-size:.85rem;color:#5b5346}
+.sp-filt input[type=search]{width:100%;box-sizing:border-box;border:1.5px solid #d8cfbf;border-radius:999px;padding:.6rem 1rem;font:inherit}
+.sp-filt>div{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.5rem;align-items:center}
+.sp-filt select{font:inherit;border:1.5px solid #d8cfbf;border-radius:999px;padding:.3rem .6rem;background:#fff}
+.sp-chip{display:inline-block;border:1.5px solid #d8cfbf;background:#fff;color:#101929;border-radius:999px;padding:.3rem .8rem;font:inherit;font-size:.9rem;font-weight:700;cursor:pointer;text-decoration:none}
+.sp-chip.on{background:#101929;color:#FFF8EA;border-color:#101929}
+.sp-btn{border:0;background:#101929;color:#FFF8EA;border-radius:999px;padding:.45rem 1rem;font:inherit;font-weight:900;cursor:pointer}
+.sp-btn:disabled,.sp-chip:disabled{opacity:.6}
+.sp-tag{display:inline-block;background:#eaf5ee;color:#1f6b3a;border-radius:999px;padding:0 .45rem;font-size:.75rem;font-weight:700}
+.sp-err{color:#a3303a;font-weight:700}
+.sp-check{display:flex;align-items:center;gap:.4rem;font-size:.9rem}
+.sp-map{height:440px;border-radius:12px;margin:.8rem 0;border:1px solid #e6dcc8;z-index:0}
+.sp-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:.8rem}
+.sp-card{border:1px solid #e6dcc8;border-radius:12px;padding:.8rem .9rem;background:#fff}
+.sp-card p{margin:.35rem 0}
+.sp-head{display:grid;grid-template-columns:auto 1fr auto;gap:.6rem;align-items:start}
+.sp-rank{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#101929;color:#FFF8EA;font-weight:900}
+.sp-status{color:#fff;border-radius:999px;padding:.1rem .55rem;font-size:.78rem;font-weight:700;white-space:nowrap}
+.sp-zgls{display:flex;flex-direction:column;gap:.25rem;margin:.4rem 0}
+.sp-zgl{font-size:.88rem;background:#fff7e6;border-left:3px solid #c6a15b;padding:.2rem .5rem;border-radius:4px}
+.sp-zgl.ja{background:#eaf5ee;border-left-color:#1f6b3a}
+.sp-btns{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;margin:.5rem 0 0}
+.sp-form{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-top:.5rem;padding:.6rem;background:#faf6ee;border-radius:10px}
+.sp-form .wide,.sp-form .sp-btns,.sp-form p{grid-column:1/-1}
+.sp-form label{display:flex;flex-direction:column;gap:.2rem;font-size:.88rem}
+.sp-form .sp-check{flex-direction:row}
+.sp-form input,.sp-form select{font:inherit;border:1px solid #d8cfbf;border-radius:8px;padding:.35rem .5rem}
+.sp-form fieldset{border:0;padding:0;margin:0}
+.sp-cal{list-style:none;padding:0;margin:.4rem 0}
+.sp-cal li{padding:.35rem 0;border-bottom:1px solid #eee5d6}
+.zb-pin{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;color:#fff;font-weight:800;font-size:11px;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.35)}
+.zb-pin.has-ev{border-color:#F2C441;border-width:3px}
+.zb-home{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#F2C441;color:#101929;font-weight:900}
+@media (max-width:640px){.sp-form{grid-template-columns:1fr}.sp-map{height:320px}.pg-view-spiew{padding-top:70px}}

@@ -124,24 +124,3 @@ body.portal { background: #FFF8EA; }
 .pt-zgoda{display:block;margin-top:.3rem;font-size:.85rem;font-weight:700;color:#1f6b3a}
 
 .pt-rodz{margin-top:.35rem;padding-top:.3rem;border-top:1px dashed #d8cfbf}
-/* Śpiewanki */
-.sp-map{height:420px;border-radius:12px;margin:.8rem 0;border:1px solid #e6dcc8;z-index:0}
-.sp-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:.8rem}
-.sp-card{border:1px solid #e6dcc8;border-radius:12px;padding:.8rem .9rem;background:#fff}
-.sp-head{display:grid;grid-template-columns:auto 1fr auto;gap:.6rem;align-items:start}
-.sp-rank{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#101929;color:#fff8ea;font-weight:900}
-.sp-status{color:#fff;border-radius:999px;padding:.1rem .55rem;font-size:.78rem;font-weight:700;white-space:nowrap}
-.sp-zgls{display:flex;flex-direction:column;gap:.25rem;margin:.4rem 0}
-.sp-zgl{font-size:.88rem;background:#fff7e6;border-left:3px solid #c6a15b;padding:.2rem .5rem;border-radius:4px}
-.sp-zgl.ja{background:#eaf5ee;border-left-color:#1f6b3a}
-.sp-btns{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;margin:.5rem 0 0}
-.sp-form{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-top:.5rem;padding:.6rem;background:#faf6ee;border-radius:10px}
-.sp-form .wide,.sp-form .sp-btns,.sp-form p{grid-column:1/-1}
-.sp-form label{display:flex;flex-direction:column;gap:.2rem;font-size:.88rem}
-.sp-form fieldset{border:0;padding:0;margin:0}
-.sp-cal{list-style:none;padding:0;margin:.4rem 0}
-.sp-cal li{padding:.35rem 0;border-bottom:1px solid #eee5d6}
-.zb-pin{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;color:#fff;font-weight:800;font-size:11px;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.35)}
-.zb-pin.has-ev{border-color:#f3c242;border-width:3px}
-.zb-home{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#f3c242;color:#101929;font-weight:900}
-@media (max-width:640px){.sp-form{grid-template-columns:1fr}.sp-map{height:300px}}

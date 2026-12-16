@@ -10,7 +10,7 @@ const hasNdn = (v) => { const s = String(v || "").trim().toLowerCase(); return !
 const plDate = (iso) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || ""); if (!m) return iso || ""; const d = new Date(`${m[1]}-${m[2]}-${m[3]}T12:00:00`); return `${DOW[d.getDay()]} ${Number(m[3])}.${m[2]}.${m[1]}`; };
 const todayIso = () => new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
 
-const S = { root: null, call: null, t: "", base: null, data: null, f: { q: "", diec: "", status: "", tryb: "", sort: "ranking" }, limit: 40, map: null, layer: null, fitted: false, open: null };
+const S = { anon: false, root: null, call: null, t: "", base: null, data: null, f: { q: "", diec: "", status: "", tryb: "", sort: "ranking" }, limit: 40, map: null, layer: null, fitted: false, open: null };
 
 function loadLeaflet() {
   if (window.L) return Promise.resolve();
@@ -47,11 +47,13 @@ function filtered(all) {
 }
 
 function zglHtml(p) {
+  if (S.anon) return "";
   if (!p.zgl.length) return `<span class="muted small">nikt jeszcze się nie zgłosił</span>`;
   const R = S.data.rodzaje || {};
   return p.zgl.map((z) => `<span class="sp-zgl${z.ja ? " ja" : ""}"><b>${escapeHtml(z.kto)}</b>: ${escapeHtml(R[z.rodzaj] || z.rodzaj)}${z.notatka ? ` <i>(${escapeHtml(z.notatka)})</i>` : ""}</span>`).join("");
 }
 function actionsHtml(p) {
+  if (S.anon) return p.lat ? `<p class="sp-btns"><a class="sp-chip" href="https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}" target="_blank" rel="noopener">Dojazd</a></p>` : "";
   const mine = p.zgl.find((z) => z.ja);
   const R = S.data.rodzaje || {};
   if (S.open && S.open.id === p.id) {
@@ -60,23 +62,23 @@ function actionsHtml(p) {
       <label>Godzina Mszy <input type="time" data-f="godzina"></label>
       <label>Rodzaj <select data-f="typ">${(S.data.typy || []).map((t) => `<option>${escapeHtml(t)}</option>`).join("")}</select></label>
       <label class="wide">Uwagi dla organizatorów <input type="text" data-f="notatka" maxlength="300" placeholder="np. proboszcz zgodził się wstępnie, 11:30 suma"></label>
-      <p class="sp-btns"><button type="button" class="pg-btn" data-go="plan" data-id="${escapeHtml(p.id)}">Zaproponuj termin</button> <button type="button" class="pt-linkbtn" data-cancel>anuluj</button></p>
+      <p class="sp-btns"><button type="button" class="sp-btn" data-go="plan" data-id="${escapeHtml(p.id)}">Zaproponuj termin</button> <button type="button" class="sp-link" data-cancel>anuluj</button></p>
       <p class="muted small">Termin trafi do kalendarza śpiewanek jako „planowane”. Potwierdza go organizator.</p></div>`;
     return `<div class="sp-form" data-form="zglos">
-      <fieldset class="wide"><legend>Co możesz zrobić?</legend>${Object.entries(R).map(([k, v], i) => `<label class="pt-check"><input type="radio" name="sp-r" value="${k}"${(mine ? mine.rodzaj === k : i === 0) ? " checked" : ""}> <span>${escapeHtml(v)}</span></label>`).join("")}</fieldset>
+      <fieldset class="wide"><legend>Co możesz zrobić?</legend>${Object.entries(R).map(([k, v], i) => `<label class="sp-check"><input type="radio" name="sp-r" value="${k}"${(mine ? mine.rodzaj === k : i === 0) ? " checked" : ""}> <span>${escapeHtml(v)}</span></label>`).join("")}</fieldset>
       <label class="wide">Krótka notatka <input type="text" data-f="notatka" maxlength="300" value="${escapeHtml(mine ? mine.notatka : "")}" placeholder="np. znam proboszcza z oazy, zadzwonię po świętach"></label>
-      <p class="sp-btns"><button type="button" class="pg-btn" data-go="zglos" data-id="${escapeHtml(p.id)}">Zapisz</button> <button type="button" class="pt-linkbtn" data-cancel>anuluj</button></p></div>`;
+      <p class="sp-btns"><button type="button" class="sp-btn" data-go="zglos" data-id="${escapeHtml(p.id)}">Zapisz</button> <button type="button" class="sp-link" data-cancel>anuluj</button></p></div>`;
   }
   return `<p class="sp-btns">${mine
-    ? `<button type="button" class="pt-chip" data-open="zglos" data-id="${escapeHtml(p.id)}">Zmień mój wpis</button> <button type="button" class="pt-chip" data-go="wypisz" data-id="${escapeHtml(p.id)}">Wypisz mnie</button>`
-    : `<button type="button" class="pg-btn" data-open="zglos" data-id="${escapeHtml(p.id)}">Pomogę z tą parafią</button>`}
-    <button type="button" class="pt-chip" data-open="plan" data-id="${escapeHtml(p.id)}">Zaproponuj termin</button>
-    ${p.lat ? `<a class="pt-chip" href="https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}" target="_blank" rel="noopener">Dojazd</a>` : ""}</p>`;
+    ? `<button type="button" class="sp-chip" data-open="zglos" data-id="${escapeHtml(p.id)}">Zmień mój wpis</button> <button type="button" class="sp-chip" data-go="wypisz" data-id="${escapeHtml(p.id)}">Wypisz mnie</button>`
+    : `<button type="button" class="sp-btn" data-open="zglos" data-id="${escapeHtml(p.id)}">Pomogę z tą parafią</button>`}
+    <button type="button" class="sp-chip" data-open="plan" data-id="${escapeHtml(p.id)}">Zaproponuj termin</button>
+    ${p.lat ? `<a class="sp-chip" href="https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}" target="_blank" rel="noopener">Dojazd</a>` : ""}</p>`;
 }
 function cardHtml(p, evs) {
   return `<article class="sp-card" id="sp-${escapeHtml(p.id)}">
     <div class="sp-head"><span class="sp-rank" title="ranking 1–10">${p.rank || "·"}</span>
-      <div><b>${escapeHtml(p.nazwa)}</b>${p.ndn ? ` <span class="pt-tag">wspólnoty NDN</span>` : ""}<br><span class="muted small">${escapeHtml([p.miejscowosc, p.dekanat ? "dek. " + p.dekanat : "", p.odl != null ? String(p.odl).replace(".", ",") + " km od św. Zygmunta" : ""].filter(Boolean).join(" · "))}</span></div>
+      <div><b>${escapeHtml(p.nazwa)}</b>${p.ndn ? ` <span class="sp-tag">wspólnoty NDN</span>` : ""}<br><span class="muted small">${escapeHtml([p.miejscowosc, p.dekanat ? "dek. " + p.dekanat : "", p.odl != null ? String(p.odl).replace(".", ",") + " km od św. Zygmunta" : ""].filter(Boolean).join(" · "))}</span></div>
       <span class="sp-status" style="background:${STATUS_COLOR[p.status] || "#8a94a6"}">${escapeHtml(p.status)}</span></div>
     <p class="small">${p.proboszcz ? `Proboszcz: ${escapeHtml(p.proboszcz)} · ` : ""}${p.tel ? `☎ <a href="tel:${escapeHtml(p.tel.replace(/[^\d+]/g, ""))}">${escapeHtml(p.tel)}</a>` : ""}${p.email ? ` · <a href="mailto:${escapeHtml(p.email)}">${escapeHtml(p.email)}</a>` : ""}${p.www ? ` · <a href="${escapeHtml(p.www)}" target="_blank" rel="noopener">strona</a>` : ""}</p>
     ${p.msze ? `<p class="small muted">Msze niedzielne: ${escapeHtml(p.msze)}</p>` : ""}
@@ -113,26 +115,27 @@ function drawMap(list, evMap) {
 
 function render() {
   const d = S.data;
-  if (d.off) { S.root.innerHTML = `<section class="pt-card"><h2>Śpiewanki</h2><p>Ta zakładka ruszy, gdy organizatorzy podłączą listę parafii. Zajrzyj tu wkrótce.</p></section>`; return; }
+  if (d.off && !S.anon) { S.root.innerHTML = `<section class="sp-box"><h2>Śpiewanki</h2><p>Ta zakładka ruszy, gdy organizatorzy podłączą listę parafii. Zajrzyj tu wkrótce.</p></section>`; return; }
   const all = parafie(), list = filtered(all), evMap = eventsBy();
   const up = (d.wydarzenia || []).filter((w) => w.data >= todayIso());
   const taken = all.filter((p) => p.zgl.length).length, mine = all.filter((p) => p.zgl.some((z) => z.ja));
-  const chip = (v, t) => `<button type="button" class="pt-chip${S.f.tryb === v ? " on" : ""}" data-tryb="${v}">${t}</button>`;
-  S.root.innerHTML = `<section class="pt-card">
-      <div class="pt-gh"><h2>Śpiewanki</h2><button type="button" class="pt-linkbtn" data-reload>odśwież</button></div>
+  const chip = (v, t) => `<button type="button" class="sp-chip${S.f.tryb === v ? " on" : ""}" data-tryb="${v}">${t}</button>`;
+  S.root.innerHTML = `<section class="sp-box">
+      <div class="sp-gh"><h2>Śpiewanki</h2><button type="button" class="sp-link" data-reload>odśwież</button></div>
+      ${S.anon ? `<p class="sp-login">Żeby zapisać się przy parafii i zobaczyć, kto już się kontaktuje, wejdź raz na stronę przez <b>swój osobisty link z maila</b> (ten od portalu). Potem wystarczy kliknąć „Śpiewanki”.</p>` : ""}
       <p class="muted">Szukamy parafii, w których zaśpiewamy na Mszy i opowiemy o pielgrzymce. Jeśli znasz proboszcza, kogoś ze wspólnoty albo możesz zadzwonić, kliknij „Pomogę z tą parafią”. Inni zobaczą, że ktoś już się tym zajmuje, i nie będą dzwonić drugi raz. Te same dane widzą organizatorzy.</p>
-      <div class="pt-sum"><div><b>${up.length}</b><span>najbliższych terminów</span></div><div><b>${taken}</b><span>parafii z kontaktem</span></div><div><b>${mine.length}</b><span>moich parafii</span></div><div><b>${all.length}</b><span>parafii na liście</span></div></div>
+      <div class="sp-sum"><div><b>${up.length}</b><span>najbliższych terminów</span></div><div><b>${taken}</b><span>parafii z kontaktem</span></div>${S.anon ? "" : `<div><b>${mine.length}</b><span>moich parafii</span></div>`}<div><b>${all.length}</b><span>parafii na liście</span></div></div>
       ${up.length ? `<h3>Kalendarz śpiewanek</h3><ul class="sp-cal">${up.slice(0, 12).map((w) => `<li><b>${escapeHtml(plDate(w.data))}${w.godzina ? ", " + escapeHtml(w.godzina) : ""}</b> · ${escapeHtml(w.parafia)}${w.miejscowosc ? ", " + escapeHtml(w.miejscowosc) : ""} <span class="muted small">${escapeHtml(w.typ)} · ${escapeHtml(w.status)}</span>${w.notatka ? `<br><span class="small">${escapeHtml(w.notatka)}</span>` : ""}</li>`).join("")}</ul>` : ""}
     </section>
-    <section class="pt-card">
-      <div class="pt-filt"><input type="search" placeholder="Szukaj: parafia, miejscowość, dekanat, ulica, proboszcz" value="${escapeHtml(S.f.q)}" data-q>
-        <div>${chip("", "Wszystkie")}${chip("wolne", "Nikt się nie zgłosił")}${chip("kontakt", "Ktoś się kontaktuje")}${chip("moje", "Moje")}
+    <section class="sp-box">
+      <div class="sp-filt"><input type="search" placeholder="Szukaj: parafia, miejscowość, dekanat, ulica, proboszcz" value="${escapeHtml(S.f.q)}" data-q>
+        <div>${chip("", "Wszystkie")}${S.anon ? "" : chip("wolne", "Nikt się nie zgłosił") + chip("kontakt", "Ktoś się kontaktuje") + chip("moje", "Moje")}
           <select data-diec><option value="">obie diecezje</option><option value="warszawska"${S.f.diec === "warszawska" ? " selected" : ""}>warszawska</option><option value="warszawsko-praska"${S.f.diec === "warszawsko-praska" ? " selected" : ""}>warszawsko-praska</option></select>
           <select data-sort><option value="ranking">najwyższy ranking</option><option value="odl"${S.f.sort === "odl" ? " selected" : ""}>najbliżej św. Zygmunta</option><option value="potencjal"${S.f.sort === "potencjal" ? " selected" : ""}>potencjał zbiórki</option></select></div></div>
       <div class="sp-map" id="sp-map"></div>
       <p class="muted small">Pokazuję ${Math.min(list.length, S.limit)} z ${list.length}. Na mapie: złote = ktoś się kontaktuje, ★ = św. Zygmunta, obwódka = jest termin.</p>
       <div class="sp-list">${list.slice(0, S.limit).map((p) => cardHtml(p, evMap[p.id])).join("") || `<p class="muted">Nic nie pasuje do wyszukiwania.</p>`}</div>
-      ${list.length > S.limit ? `<p><button type="button" class="pt-chip" data-more>Pokaż kolejne 40</button></p>` : ""}
+      ${list.length > S.limit ? `<p><button type="button" class="sp-chip" data-more>Pokaż kolejne 40</button></p>` : ""}
     </section>`;
   drawMap(list, evMap);
   bind();
@@ -172,19 +175,21 @@ async function act(b) {
 }
 
 async function load(quiet) {
-  if (!quiet) S.root.innerHTML = `<section class="pt-card"><p class="muted">Wczytuję parafie…</p></section>`;
+  if (!quiet) S.root.innerHTML = `<section class="sp-box"><p class="muted">Wczytuję parafie…</p></section>`;
   try {
     const [base, data] = await Promise.all([
       S.base ? Promise.resolve(S.base) : fetch("data/parafie.json", { cache: "no-cache" }).then((r) => r.json()).then((j) => j.parafie || []),
-      S.call("spiew", { t: S.t }),
+      S.t ? S.call("spiew", { t: S.t }) : Promise.resolve({ ok: true, anon: true, parafie: {}, wydarzenia: [], rodzaje: {}, typy: [] }),
     ]);
     S.base = base;
+    if (!data.ok && /nieznany link/.test(data.error || "")) { S.t = ""; return load(quiet); }
     if (!data.ok) throw new Error(data.error);
+    S.anon = !!data.anon;
     S.data = data;
     if (S.map) { S.map.remove(); S.map = null; S.layer = null; S.fitted = null; }
     await loadLeaflet().catch(() => {});
     render();
-  } catch (e) { S.root.innerHTML = `<section class="pt-card"><p class="pt-pass blad">Nie udało się wczytać śpiewanek: ${escapeHtml(e.message)}</p></section>`; }
+  } catch (e) { S.root.innerHTML = `<section class="sp-box"><p class="sp-err">Nie udało się wczytać śpiewanek: ${escapeHtml(e.message)}</p></section>`; }
 }
 
 export function mountSpiewanki(root, call, t) {

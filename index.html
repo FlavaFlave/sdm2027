@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
   <link rel="stylesheet" href="css/style.css" />
   <link rel="stylesheet" href="css/pielgrzym.css" />
+  <link rel="stylesheet" href="css/spiewanki.css" />
 </head>
 <body class="pg">
   <header class="pg-poster" id="top">
@@ -50,7 +51,7 @@
   <div class="pg-bar">
     <a class="pg-bar-brand" href="#top" aria-label="Na górę strony"><img src="img/tarcza-192.png" alt="" width="34" height="34"><span>ŚDM 2027</span></a>
     <div class="pg-bar-right">
-      <a class="pg-bar-portal pg-bar-spiew" href="portal.html#spiewanki" title="Śpiewanki: parafie, mapa, kto się kontaktuje"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zm11-2a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"/></svg>Śpiewanki</a>
+      <a class="pg-bar-portal pg-bar-spiew" href="#spiewanki" title="Śpiewanki: parafie, mapa, kto się kontaktuje"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zm11-2a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"/></svg>Śpiewanki</a>
       <a class="pg-bar-portal" href="portal.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0"/></svg>Mój portal<span class="pg-bar-dot" id="pg-portal-dot" hidden></span></a>
       <script>try{var b=+localStorage.getItem("sdm2027-portal-b"),t=localStorage.getItem("sdm2027-portal-t");if(t&&b>0){var d=document.getElementById("pg-portal-dot");d.textContent=b;d.hidden=false;d.setAttribute("aria-label","brakuje "+b)}}catch(e){}</script>
       <button type="button" class="pg-bar-burger" id="pg-burger" aria-expanded="false" aria-controls="pg-menu"><span class="pg-burger-ico" aria-hidden="true"><i></i><i></i><i></i></span><span class="pg-burger-txt">Menu</span></button>
@@ -78,13 +79,13 @@
           <a href="kolbe.html">Św. Maksymilian Kolbe</a>
           <a href="swieci.html">Święci Japonii i Korei</a>
           <a href="portal.html" class="pg-menu-portal">Mój portal (dane i dokumenty)</a>
-          <a href="portal.html#spiewanki" class="pg-menu-portal">Śpiewanki (parafie, mapa, kto dzwoni)</a>
+          <a href="#spiewanki" class="pg-menu-portal">Śpiewanki (parafie, mapa, kto dzwoni)</a>
         </div>
       </div>
     </nav>
   </div>
 
-  <main>
+  <main id="pg-view-home">
     <section id="planeta" class="pg-sec alt planeta">
       <div class="wrap">
         <p class="kicker">Zanim cokolwiek spakujesz</p>
@@ -198,7 +199,7 @@
         <h2>Gdzie śpiewamy</h2>
         <p class="lead">Niedziele i koncerty, na których grupa śpiewa i opowiada o pielgrzymce. Każdy termin możesz dodać do swojego kalendarza.</p>
         <div id="pg-spiew" class="pg-spiew"></div>
-        <p class="pg-spiew-help">Znasz proboszcza albo kogoś ze wspólnoty w parafii, w której moglibyśmy zaśpiewać? <a href="portal.html#spiewanki">Wejdź do swojego portalu, zakładka Śpiewanki</a>, i zapisz się przy tej parafii.</p>
+        <p class="pg-spiew-help">Znasz proboszcza albo kogoś ze wspólnoty w parafii, w której moglibyśmy zaśpiewać? <a href="#spiewanki">Otwórz Śpiewanki</a> i zapisz się przy tej parafii.</p>
       </div>
     </section>
 
@@ -261,6 +262,7 @@
       </div>
     </section>
   </main>
+  <main id="pg-view-spiew" class="pg-view-spiew" hidden aria-label="Śpiewanki"><div class="wrap"><div id="sp-root"></div></div></main>
 
   <footer class="pg-foot">
     <div class="wrap">
@@ -294,5 +296,28 @@
    document.addEventListener("click",function(e){if(!m.hidden&&!e.target.closest(".pg-bar")&&!e.target.closest("#tb-more"))set(false);});})();
   </script>
 <script type="module">import { initTarcza } from "./js/tarcza.js"; initTarcza(document.querySelector(".pg-poster-shield"));</script>
+<script type="module">
+// Widoki jednej strony: strona główna i #spiewanki. Ten sam pasek i menu; logo „ŚDM 2027” wraca do strony głównej.
+const home = document.getElementById("pg-view-home"), sp = document.getElementById("pg-view-spiew"), hero = document.getElementById("top"), foot = document.querySelector(".pg-foot");
+let mounted = false, wasOn = false;
+async function route() {
+  const on = location.hash === "#spiewanki";
+  sp.hidden = !on; home.hidden = on; if (hero) hero.hidden = on; if (foot) foot.hidden = false;
+  document.querySelectorAll(".pg-bar-spiew").forEach((a) => a.classList.toggle("on", on));
+  if (!on) { if (wasOn && location.hash.length > 1) { try { const el = document.querySelector(location.hash); if (el) el.scrollIntoView(); } catch (_) {} } wasOn = false; return; }
+  wasOn = true;
+  window.scrollTo(0, 0);
+  if (mounted) return;
+  mounted = true;
+  const [{ mountSpiewanki }, data] = await Promise.all([import("./js/spiewanki.js"), fetch("data/data.json", { cache: "no-cache" }).then((r) => r.json())]);
+  const API = (data.meta && data.meta.portalAppUrl) || "";
+  const call = async (action, body) => { const r = await fetch(API, { method: "POST", body: JSON.stringify({ action, ...body }) }); return r.json(); };
+  let t = ""; try { t = localStorage.getItem("sdm2027-portal-t") || ""; } catch (_) {}
+  mountSpiewanki(document.getElementById("sp-root"), call, t);
+}
+window.addEventListener("hashchange", route);
+document.querySelector(".pg-bar-brand").addEventListener("click", (e) => { if (location.hash === "#spiewanki") { e.preventDefault(); history.pushState(null, "", location.pathname); route(); window.scrollTo(0, 0); } });
+route();
+</script>
 </body>
 </html>
