@@ -311,7 +311,7 @@ function braki_(rec) {
   const pn = passportNote_(rec);
   return FIELDS.filter((f) => f.req === "all" || (f.req === "minor" && minor === true))
     .filter((f) => f.type === "check" ? rec[f.key] !== true : !rec[f.key] || (f.key === "paszport_do" && pn && pn.level === "blad") || (f.key === "pesel" && peselMismatch_(rec)))
-    .map((f) => (f.key === "pesel" && rec[f.key] && peselMismatch_(rec) ? "PESEL nie zgadza się z datą urodzenia: sprawdź oba pola" : f.key === "paszport_do" && rec[f.key] ? "Paszport do wymiany (ważny krócej niż 6 miesięcy od wylotu)" : f.label));
+    .map((f) => (f.key === "pesel" && rec[f.key] && peselMismatch_(rec) ? "PESEL nie zgadza się z datą urodzenia: sprawdź oba pola" : f.key === "paszport_do" && rec[f.key] ? (pn && pn.expired ? "Paszport nieważny (stracił ważność), potrzebny nowy" : "Paszport do wymiany (ważny krócej niż 6 miesięcy od wylotu)") : f.label));
 }
 
 // PESEL poprawny, ale wskazuje inną datę urodzenia niż wpisana.
@@ -323,6 +323,8 @@ function peselMismatch_(rec) {
 function passportNote_(rec) {
   const d = normDate_(rec.paszport_do);
   if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) return null;
+  const dzis = Utilities.formatDate(new Date(), "Europe/Warsaw", "yyyy-MM-dd");
+  if (d < dzis) return { level: "blad", expired: true, text: `Paszport był ważny do ${d}, czyli już stracił ważność. Z nieważnym paszportem nie polecisz. Złóż wniosek o nowy jak najszybciej, a gdy go dostaniesz, wpisz tu jego numer i datę i wgraj nowy skan.` };
   if (d < CONFIG.PASSPORT_MIN) return { level: "blad", text: `Paszport jest ważny do ${d}. Musi być ważny co najmniej 6 miesięcy od wylotu, czyli do 1 lutego 2028. Musisz wymienić paszport przed wyjazdem. Gdy dostaniesz nowy, wpisz tu jego numer i datę i wgraj nowy skan.` };
   return null;
 }

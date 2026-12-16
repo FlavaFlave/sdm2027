@@ -210,7 +210,7 @@ function cardHtml() {
   const bad = STATE.paszport && STATE.paszport.level === "blad";
   const rows = [
     ["Data urodzenia", dash(d.data_ur)],
-    ["Paszport", `${dash(d.paszport_nr)}<br><span class="${bad ? "pt-red" : ""}">ważny do ${dash(d.paszport_do)}${bad ? " · do wymiany" : ""}</span>`],
+    ["Paszport", `${dash(d.paszport_nr)}<br><span class="${bad ? "pt-red" : ""}">${STATE.paszport && STATE.paszport.expired ? "był ważny do" : "ważny do"} ${dash(d.paszport_do)}${bad ? (STATE.paszport.expired ? " · nieważny, potrzebny nowy" : " · do wymiany") : ""}</span>`],
     ["Telefon", dash(d.telefon)],
     ["Kontakt alarmowy", dash(d.kontakt_alarmowy)],
     ["Zdrowie, dieta, leki", dash(d.dieta)],
@@ -344,6 +344,8 @@ function collect(g) {
 
 function passNote(d) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(d || "")) return null;
+  const t = new Date(), dzis = `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, "0")}-${String(t.getDate()).padStart(2, "0")}`;
+  if (d < dzis) return { level: "blad", expired: true, text: `Paszport był ważny do ${d}, czyli już stracił ważność. Z nieważnym paszportem nie polecisz. Złóż wniosek o nowy jak najszybciej, a gdy go dostaniesz, wpisz tu jego numer i datę i wgraj nowy skan.` };
   if (d < "2028-02-01") return { level: "blad", text: `Paszport jest ważny do ${d}. Musi być ważny co najmniej 6 miesięcy od wylotu, czyli do 1 lutego 2028. Musisz wymienić paszport przed wyjazdem. Gdy dostaniesz nowy, wpisz tu jego numer i datę i wgraj nowy skan.` };
   return null;
 }
