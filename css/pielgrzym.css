@@ -358,3 +358,10 @@ body.tz-open { overflow: hidden; }
 .pg-bar-spiew { background: transparent; color: #F2C441; border: 2px solid #F2C441; padding: 7px 14px; }
 @media (max-width: 560px) { .pg-bar-spiew { padding: 7px 10px; font-size: 0; gap: 0; } .pg-bar-spiew svg { width: 20px; height: 20px; } }
 .pg-bar-spiew.on { background: #F2C441; color: #101929; }
+/* Tytuł: pełny cytat Benedykta XVI z podpisem */
+.pg-poster h1.pg-h1-cytat { font-size: clamp(2.3rem, 5.2vw, 4.6rem); line-height: 1.02; margin: 14px 0 10px; }
+.pg-poster h1.pg-h1-cytat em { display: inline; }
+.pg-poster-cite { margin: 0 0 18px; font-size: .95rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.pg-poster-cite a { color: #101929; text-decoration: none; border-bottom: 1.5px solid rgba(16,25,41,.35); }
+.pg-poster-cite a:hover { border-bottom-color: #101929; }
+@media (max-width: 560px) { .pg-poster h1.pg-h1-cytat { font-size: 2.15rem; } .pg-poster-cite { font-size: .78rem; } }
