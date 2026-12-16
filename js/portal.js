@@ -323,6 +323,7 @@ function homeHtml() {
 
 function render() {
   const { data, fields, braki, minor } = STATE;
+  if (!STATE.tab && /spiewanki/.test(location.hash + location.search)) STATE.tab = "spiew";
   if (!STATE.tab) STATE.tab = braki.length ? "form" : "home";
   try { localStorage.setItem("sdm2027-portal-b", String(braki.length)); } catch (_) {}
   const all = fields.filter((f) => f.req === "all" || (f.req === "minor" && minor === true));
@@ -360,13 +361,14 @@ function render() {
       <h1>Cześć${data.imie ? ", " + escapeHtml(data.imie) : ""}!</h1>
       <nav class="pt-tabs" role="tablist">
         <button type="button" role="tab" data-tab="home" aria-selected="${STATE.tab === "home"}">Moja pielgrzymka</button>
+        <button type="button" role="tab" data-tab="spiew" aria-selected="${STATE.tab === "spiew"}">Śpiewanki</button>
         ${STATE.moje && STATE.moje.organizator ? `<button type="button" role="tab" data-tab="org" aria-selected="${STATE.tab === "org"}">Jadący</button>` : ""}
         <button type="button" role="tab" data-tab="form" aria-selected="${STATE.tab === "form"}">Formalności${braki.length ? ` <span class="pt-dot" aria-label="brakuje ${braki.length}">${braki.length}</span>` : ` <span class="pt-dot ok">✓</span>`}</button>
       </nav>
     </section>
-    ${STATE.tab === "home" ? homeHtml() : STATE.tab === "org" ? orgHtml() : form}`;
+    ${STATE.tab === "home" ? homeHtml() : STATE.tab === "org" ? orgHtml() : STATE.tab === "spiew" ? `<div id="sp-root"></div>` : form}`;
   outBtn.hidden = false;
-  app.classList.toggle("pt-wide", STATE.tab === "org");
+  app.classList.toggle("pt-wide", STATE.tab === "org" || STATE.tab === "spiew");
   app.querySelectorAll("[data-tab]").forEach((b) => b.addEventListener("click", () => { STATE.tab = b.dataset.tab; render(); window.scrollTo(0, 0); }));
   const kv = app.querySelector("[data-kartaview]");
   if (kv) kv.addEventListener("click", () => openKarta(kv));
@@ -384,6 +386,7 @@ function render() {
     b.disabled = false; b.textContent = old;
   }));
   if (STATE.tab === "home") loadFoto();
+  if (STATE.tab === "spiew") import("./spiewanki.js").then((m) => m.mountSpiewanki(app.querySelector("#sp-root"), call, STATE.t));
   if (STATE.tab === "org") {
     if (!STATE._org) call("orgList", { t: STATE.t }).then((r) => { STATE._org = r; render(); }).catch(() => { STATE._org = { ok: false, error: "Brak połączenia." }; render(); });
     app.querySelectorAll("[data-of]").forEach((b) => b.addEventListener("click", () => { STATE._orgF = { ...(STATE._orgF || { q: "" }), tryb: b.dataset.of }; render(); }));

@@ -131,6 +131,7 @@ function onOpen() {
     .addItem("Karta wyjazdowa PDF dla zaznaczonych", "menuKarta")
     .addItem("Panel organizatorów: kto ma dostęp", "menuAdmins")
     .addItem("Panel organizatorów: kto decyduje o liście", "menuDeciders")
+    .addItem("Śpiewanki: podłącz arkusz zbiórki", "menuZbiorka")
     .addToUi();
 }
 
@@ -582,6 +583,10 @@ function doPost(e) {
       case "consentPdf": return json_(apiConsentPdf_(q));
       case "karta": return json_(apiKarta_(q));
       case "kartaDane": return json_(apiKartaDane_(q));
+      case "spiew": return json_(apiSpiew_(q));
+      case "spiewZglos": return json_(apiSpiewZglos_(q));
+      case "spiewWypisz": return json_(apiSpiewWypisz_(q));
+      case "spiewPlan": return json_(apiSpiewPlan_(q));
       case "dok": return json_(apiDok_(q));
       case "foto": return json_(apiFoto_(q));
       case "orgList": return json_(apiOrgList_(q));
@@ -1670,4 +1675,165 @@ function adminExport_(kind) {
   } else return { ok: false, error: "nieznany eksport" };
   const bom = "﻿";
   return { ok: true, name: `${name}-${Utilities.formatDate(new Date(), "Europe/Warsaw", "yyyy-MM-dd")}.csv`, mime: "text/csv", data: Utilities.base64Encode(Utilities.newBlob(bom + csv_([head, ...rows])).getBytes()) };
+}
+
+
+/* ═════════════ ŚPIEWANKI: parafie wspólne z arkuszem zbiórki (strona organizatorów) ═════════════
+ * Dane leżą w arkuszu „ŚDM 2027 — Zbiórka”, który obsługuje Zapis.gs (strona organizatorów).
+ * Ten skrypt czyta i zapisuje tylko: zakładkę Parafie (status + kto się kontaktuje) i Wydarzenia (proponowane terminy).
+ * Jadący nie widzą kwot, tacy, darczyńców ani obecności. Identyfikator arkusza: właściwość ZBIORKA_ID (menu).
+ */
+const SPIEW_RODZAJE = {
+  dzwonie: "skontaktuję się",
+  znam: "znam ich (proboszcza, wspólnotę)",
+  przekaze: "mam kontakt, mogę przekazać",
+};
+const SPIEW_STATUSY = ["kandydat", "do zapytania", "zapytana", "zgoda", "odmowa", "po wydarzeniu"];
+const SPIEW_TYPY = ["Msza ze śpiewem", "Koncert", "Świadectwo", "Wystawa AR (Kolbe)", "Wyjazd (inna diecezja)"];
+const SPIEW_PAR_COLS = ["ID", "Nazwa", "Miejscowość", "Diecezja", "Status", "Wspólnoty neokatechumenalne", "Zgłoszenia jadących", "Kto się kontaktuje", "Zmieniono"];
+
+function zbSs_() {
+  const id = PropertiesService.getScriptProperties().getProperty("ZBIORKA_ID");
+  if (!id) return null;
+  try { return SpreadsheetApp.openById(id); } catch (_) { return null; }
+}
+function zbTab_(ss, name, need) {
+  const sh = ss.getSheetByName(name);
+  if (!sh) return null;
+  let heads = sh.getRange(1, 1, 1, Math.max(1, sh.getLastColumn())).getDisplayValues()[0].map((x) => String(x).trim());
+  (need || []).forEach((c) => { if (!heads.includes(c)) { sh.getRange(1, heads.length + 1).setValue(c).setFontWeight("bold"); heads.push(c); } });
+  const n = sh.getLastRow() - 1;
+  const values = n > 0 ? sh.getRange(2, 1, n, heads.length).getDisplayValues() : [];
+  return { sh, heads, values, c: (k) => heads.indexOf(k) };
+}
+function spiewEntries_(raw) { try { const a = JSON.parse(String(raw || "[]")); return Array.isArray(a) ? a : []; } catch (_) { return []; } }
+function spiewShort_(full) { const p = String(full || "").trim().split(/\s+/); return p.length > 1 ? `${p[0]} ${p[p.length - 1].charAt(0)}.` : p[0] || ""; }
+function spiewSummary_(list) {
+  return list.map((e) => `${e.kto}: ${SPIEW_RODZAJE[e.rodzaj] || e.rodzaj}${e.notatka ? " (" + e.notatka + ")" : ""}, ${String(e.kiedy || "").slice(0, 10)}`).join("; ");
+}
+function spiewMe_(q) {
+  const p = findByToken_(q.t);
+  if (!p) return null;
+  const id = asText_(get_(p.r, p.col, TECH.id));
+  if (!jedzie_(p.r, p.col)) return { err: "Śpiewanki są dla osób ze statusem „jedzie”." };
+  return { p, id, kto: `${asText_(get_(p.r, p.col, "imię"))} ${asText_(get_(p.r, p.col, "nazwisko"))}`.trim() };
+}
+
+function apiSpiew_(q) {
+  const me = spiewMe_(q);
+  if (!me) return { ok: false, error: "nieznany link" };
+  if (me.err) return { ok: false, error: me.err };
+  const ss = zbSs_();
+  if (!ss) return { ok: true, off: true, rodzaje: SPIEW_RODZAJE, typy: SPIEW_TYPY };
+  const P = zbTab_(ss, "Parafie", []), W = zbTab_(ss, "Wydarzenia", []);
+  const parafie = {};
+  if (P) P.values.forEach((r) => {
+    const id = String(r[P.c("ID")] || "").trim(); if (!id) return;
+    const zgl = spiewEntries_(P.c("Zgłoszenia jadących") >= 0 ? r[P.c("Zgłoszenia jadących")] : "");
+    parafie[id] = {
+      status: r[P.c("Status")] || "", ndn: P.c("Wspólnoty neokatechumenalne") >= 0 ? r[P.c("Wspólnoty neokatechumenalne")] : "",
+      nazwa: r[P.c("Nazwa")] || "", miejscowosc: P.c("Miejscowość") >= 0 ? r[P.c("Miejscowość")] : "",
+      zgl: zgl.map((e) => ({ kto: e.id === me.id ? "Ty" : spiewShort_(e.kto), rodzaj: e.rodzaj, notatka: e.notatka || "", kiedy: String(e.kiedy || "").slice(0, 10), ja: e.id === me.id })),
+    };
+  });
+  const wyd = W ? W.values.filter((r) => r[W.c("Status")] !== "odwołane" && r[W.c("Data")]).map((r) => ({
+    data: normDate_(r[W.c("Data")]), godzina: r[W.c("Godzina")] || "", parafiaId: r[W.c("Parafia ID")] || "", parafia: r[W.c("Parafia")] || "",
+    miejscowosc: r[W.c("Miejscowość")] || "", typ: r[W.c("Typ")] || "", status: r[W.c("Status")] || "", notatka: W.c("Notatka dla jadących") >= 0 ? r[W.c("Notatka dla jadących")] || "" : "",
+  })).sort((a, b) => String(a.data).localeCompare(String(b.data))) : [];
+  return { ok: true, me: { id: me.id, kto: me.kto }, parafie, wydarzenia: wyd, rodzaje: SPIEW_RODZAJE, typy: SPIEW_TYPY };
+}
+
+function spiewWrite_(q, fn) {
+  const me = spiewMe_(q);
+  if (!me) return { ok: false, error: "nieznany link" };
+  if (me.err) return { ok: false, error: me.err };
+  const ss = zbSs_();
+  if (!ss) return { ok: false, error: "Śpiewanki nie są jeszcze podłączone. Napisz do organizatorów." };
+  const lock = LockService.getScriptLock();
+  if (!lock.tryLock(15000)) return { ok: false, error: "Ktoś właśnie zapisuje. Spróbuj za chwilę." };
+  try { return fn(me, ss); } finally { lock.releaseLock(); }
+}
+function spiewParRow_(P, q) {
+  const id = String(q.id || "").trim().slice(0, 120);
+  if (!id) return -1;
+  let i = P.values.findIndex((r) => String(r[P.c("ID")]).trim() === id);
+  if (i >= 0) return i + 2;
+  // parafia z bazy (data/parafie.json), której jeszcze nie ma w arkuszu: dopisujemy wiersz nakładki
+  const row = P.heads.map(() => "");
+  const set = (k, v) => { if (P.c(k) >= 0) row[P.c(k)] = String(v || "").slice(0, 200); };
+  set("ID", id); set("Nazwa", q.nazwa); set("Miejscowość", q.miejscowosc); set("Diecezja", q.diecezja); set("Status", "kandydat"); set("Źródło", "baza parafii");
+  P.sh.appendRow(row);
+  P.values.push(row);
+  return P.sh.getLastRow();
+}
+
+function apiSpiewZglos_(q) {
+  const rodzaj = String(q.rodzaj || "");
+  if (!SPIEW_RODZAJE[rodzaj]) return { ok: false, error: "nieznany rodzaj" };
+  return spiewWrite_(q, (me, ss) => {
+    const P = zbTab_(ss, "Parafie", SPIEW_PAR_COLS);
+    if (!P) return { ok: false, error: "brak zakładki Parafie w arkuszu zbiórki" };
+    const row = spiewParRow_(P, q);
+    if (row < 0) return { ok: false, error: "brak parafii" };
+    const cur = P.sh.getRange(row, 1, 1, P.heads.length).getDisplayValues()[0];
+    const list = spiewEntries_(cur[P.c("Zgłoszenia jadących")]).filter((e) => e.id !== me.id);
+    const kiedy = Utilities.formatDate(new Date(), "Europe/Warsaw", "yyyy-MM-dd HH:mm");
+    list.push({ id: me.id, kto: me.kto, rodzaj, notatka: String(q.notatka || "").trim().slice(0, 300), kiedy });
+    P.sh.getRange(row, P.c("Zgłoszenia jadących") + 1).setValue(JSON.stringify(list));
+    P.sh.getRange(row, P.c("Kto się kontaktuje") + 1).setValue(spiewSummary_(list));
+    if (rodzaj === "dzwonie" && (!cur[P.c("Status")] || cur[P.c("Status")] === "kandydat")) P.sh.getRange(row, P.c("Status") + 1).setValue("do zapytania");
+    P.sh.getRange(row, P.c("Zmieniono") + 1).setValue(`${kiedy} (portal: ${me.kto})`);
+    return { ok: true };
+  });
+}
+
+function apiSpiewWypisz_(q) {
+  return spiewWrite_(q, (me, ss) => {
+    const P = zbTab_(ss, "Parafie", SPIEW_PAR_COLS);
+    const i = P ? P.values.findIndex((r) => String(r[P.c("ID")]).trim() === String(q.id || "").trim()) : -1;
+    if (i < 0) return { ok: true };
+    const row = i + 2;
+    const list = spiewEntries_(P.values[i][P.c("Zgłoszenia jadących")]).filter((e) => e.id !== me.id);
+    P.sh.getRange(row, P.c("Zgłoszenia jadących") + 1).setValue(list.length ? JSON.stringify(list) : "");
+    P.sh.getRange(row, P.c("Kto się kontaktuje") + 1).setValue(spiewSummary_(list));
+    P.sh.getRange(row, P.c("Zmieniono") + 1).setValue(`${Utilities.formatDate(new Date(), "Europe/Warsaw", "yyyy-MM-dd HH:mm")} (portal: ${me.kto} wypisał(a) się)`);
+    return { ok: true };
+  });
+}
+
+function apiSpiewPlan_(q) {
+  const data = normDate_(q.data);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(data)) return { ok: false, error: "Podaj datę." };
+  if (data < Utilities.formatDate(new Date(), "Europe/Warsaw", "yyyy-MM-dd")) return { ok: false, error: "Ta data już minęła." };
+  const godzina = String(q.godzina || "").replace(/[^\d:.]/g, "").slice(0, 5);
+  const typ = SPIEW_TYPY.includes(q.typ) ? q.typ : SPIEW_TYPY[0];
+  return spiewWrite_(q, (me, ss) => {
+    const W = zbTab_(ss, "Wydarzenia", []);
+    if (!W) return { ok: false, error: "brak zakładki Wydarzenia w arkuszu zbiórki" };
+    const kiedy = Utilities.formatDate(new Date(), "Europe/Warsaw", "yyyy-MM-dd HH:mm");
+    const row = W.heads.map(() => "");
+    const set = (k, v) => { if (W.c(k) >= 0) row[W.c(k)] = String(v == null ? "" : v).slice(0, 300); };
+    set("ID", "W-" + Date.now().toString(36) + Math.floor(Math.random() * 46656).toString(36));
+    set("Data", data); set("Godzina", godzina); set("Parafia ID", q.id); set("Parafia", q.nazwa); set("Miejscowość", q.miejscowosc);
+    set("Diecezja", q.diecezja || "warszawska"); set("Typ", typ); set("Status", "planowane");
+    set("Uwagi", `Propozycja z portalu: ${me.kto} (${me.id})${q.notatka ? ". " + String(q.notatka).trim() : ""}`);
+    set("Zmieniono", `${kiedy} (portal: ${me.kto})`);
+    W.sh.getRange(W.sh.getLastRow() + 1, 1, 1, row.length).setNumberFormat("@").setValues([row]);
+    return { ok: true };
+  });
+}
+
+function menuZbiorka() {
+  const ui = SpreadsheetApp.getUi();
+  const cur = PropertiesService.getScriptProperties().getProperty("ZBIORKA_ID") || "";
+  const r = ui.prompt("Śpiewanki: arkusz zbiórki",
+    "Wklej adres (albo sam identyfikator) arkusza „ŚDM 2027 — Zbiórka”, z którego korzysta strona organizatorów (zakładka Śpiew i parafie).\n\nObecnie: " + (cur || "(niepodłączony)"), ui.ButtonSet.OK_CANCEL);
+  if (r.getSelectedButton() !== ui.Button.OK) return;
+  const t = r.getResponseText().trim(), m = t.match(/\/d\/([a-zA-Z0-9_-]{20,})/), id = m ? m[1] : t;
+  let ss;
+  try { ss = SpreadsheetApp.openById(id); } catch (e) { ui.alert("Nie mogę otworzyć tego arkusza: " + e.message); return; }
+  if (!ss.getSheetByName("Parafie") || !ss.getSheetByName("Wydarzenia")) { ui.alert("W tym arkuszu nie ma zakładek Parafie i Wydarzenia. To na pewno arkusz zbiórki?"); return; }
+  PropertiesService.getScriptProperties().setProperty("ZBIORKA_ID", id);
+  zbTab_(ss, "Parafie", SPIEW_PAR_COLS);
+  ui.alert("Podłączone: " + ss.getName() + "\nJadący widzą teraz w portalu zakładkę Śpiewanki.");
 }

@@ -152,3 +152,9 @@ Organizatorzy widzą stan formalności, grupę i opiekuna, telefon i e-mail osob
 ## Status wyjazdu (zamiast „na liście Artura”)
 Kolumna „status wyjazdu”: jedzie / lista rezerwowa / waha się / rezygnacja; puste = do ustalenia. Po wdrożeniu kolumna „na liście Artura (TAK/NIE)” sama zmienia się w „status wyjazdu” (TAK → jedzie, NIE (rezerwa u Artura) → lista rezerwowa, inne NIE → do ustalenia).
 Tylko „jedzie” liczy się do statystyk, eksportów, maili i zakładki „Jadący” w portalu. Status ustawiają i osoby spoza „jedzie” widzą tylko decydujący o liście: menu „Panel organizatorów: kto decyduje o liście” (e-maile, zapis we właściwościach skryptu). Zmiana statusu trafia do historii zmian osoby i do „Rejestru wglądu”. Nowe osoby z zakładki Import dostają „jedzie”.
+
+## Śpiewanki (portal jadących) wspólne ze stroną organizatorów
+Zakładka „Śpiewanki” w portalu: mapa i lista parafii (data/parafie.json), wyszukiwarka, filtry, kalendarz śpiewanek. Jadący (status „jedzie”) może przy parafii wpisać: „skontaktuję się”, „znam ich (proboszcza, wspólnotę)” albo „mam kontakt, mogę przekazać”, z notatką; może się wypisać i zaproponować termin (trafia do kalendarza śpiewanek jako „planowane”).
+Dane: arkusz „ŚDM 2027 — Zbiórka” (ten sam, którego używa strona organizatorów, zakładka Śpiew i parafie). Zakładka Parafie dostaje kolumny „Zgłoszenia jadących” (zapis maszynowy) i „Kto się kontaktuje” (czytelny). Propozycje terminów lądują w zakładce Wydarzenia.
+Podłączenie: menu „Śpiewanki: podłącz arkusz zbiórki”, wklej adres arkusza zbiórki. Jadący nie widzą kwot, tacy, darczyńców, obecności ani uwag organizatorów; nazwiska innych widzą jako „Jan K.”.
+Na stronie organizatorów: kolumna „Kto się kontaktuje” w liście parafii i w okienku parafii pole „Mój wpis” (organizator też może się zapisać).

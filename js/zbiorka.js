@@ -42,7 +42,12 @@ const st = { mode: "local", rola: "org", loaded: false, tabs: {}, month: null, c
   base: [], baseMeta: {}, pf: { q: "", status: "", diec: "", ndn: false, min: 0, sort: "ranking" }, parLimit: 60 };
 const STATUS_COLOR = { kandydat: "#4a6a8f", "do zapytania": "#5d6d88", zapytana: "#c6a15b", zgoda: "#2f7d4f", odmowa: "#a3303a", "po wydarzeniu": "#1f4e79" };
 const HOME = { nazwa: "Parafia św. Zygmunta (baza grupy)", lat: 52.279486, lng: 20.946477 };
-const OVERLAY = ["ID", "Nazwa", "Miejscowość", "Status", "Kontakt", "Uwagi", "Wspólnoty neokatechumenalne", "Zmieniono"];
+const OVERLAY = ["ID", "Nazwa", "Miejscowość", "Status", "Kontakt", "Uwagi", "Wspólnoty neokatechumenalne", "Zgłoszenia jadących", "Kto się kontaktuje", "Zmieniono"];
+// Kto się kontaktuje z parafią: wpisy jadących (z portalu) i organizatorów (stąd). Wspólne z zakładką Śpiewanki w portalu.
+const RODZAJE_K = { dzwonie: "skontaktuję się", znam: "znam ich (proboszcza, wspólnotę)", przekaze: "mam kontakt, mogę przekazać" };
+function zglOf(p) { try { const a = JSON.parse(p["Zgłoszenia jadących"] || "[]"); return Array.isArray(a) ? a : []; } catch (_) { return []; } }
+function zglSummary(list) { return list.map((e) => `${e.kto}: ${RODZAJE_K[e.rodzaj] || e.rodzaj}${e.notatka ? " (" + e.notatka + ")" : ""}, ${String(e.kiedy || "").slice(0, 10)}`).join("; "); }
+function zglHtml(p) { const l = zglOf(p); return l.length ? l.map((e) => `<span class="zb-zgl"><b>${escapeHtml(e.kto)}</b>: ${escapeHtml(RODZAJE_K[e.rodzaj] || e.rodzaj)}${e.notatka ? ` <i>(${escapeHtml(e.notatka)})</i>` : ""}</span>`).join("") : ""; }
 
 /* ---------- dane ---------- */
 function emptyTabs() { const t = {}; Object.keys(TABS).forEach((k) => (t[k] = [])); return t; }
@@ -148,7 +153,7 @@ export function allParafie() {
   const ov = {}; (st.tabs.Parafie || []).forEach((r) => (ov[r.ID] = r));
   const list = st.base.map((b) => {
     const p = fromBase(b); const o = ov[b.id];
-    if (o) ["Status", "Kontakt", "Uwagi", "Wspólnoty neokatechumenalne", "Zmieniono"].forEach((k) => { if (o[k]) p[k] = o[k]; });
+    if (o) ["Status", "Kontakt", "Uwagi", "Wspólnoty neokatechumenalne", "Zgłoszenia jadących", "Kto się kontaktuje", "Zmieniono"].forEach((k) => { if (o[k]) p[k] = o[k]; });
     return p;
   });
   const baseIds = new Set(st.base.map((b) => b.id));
@@ -354,11 +359,28 @@ function editParafia(p = {}) {
     return modal("Parafia", info + [
       field({ k: "Status", type: "select", opts: STATUS_P }, p.Status || "kandydat"),
       field({ k: "Wspólnoty neokatechumenalne", hint: "TAK / liczba wspólnot / NIE — daje +3 w rankingu" }, p["Wspólnoty neokatechumenalne"]),
+      `<div class="wide zb-parinfo"><p><strong>Kto się kontaktuje</strong> (wpisy jadących z portalu i organizatorów):</p>${zglHtml(p) || `<p class="muted">nikt jeszcze się nie zgłosił</p>`}</div>`,
+      field({ k: "_moj", label: `Mój wpis (${getCred().autor || "organizator"})`, type: "select", opts: [["", "bez zmian"], ...Object.entries(RODZAJE_K), ["wypisz", "wypisz mnie"]] }, ""),
+      field({ k: "_notatka", label: "Notatka do mojego wpisu" }, (zglOf(p).find((e) => e.id === "ORG:" + (getCred().autor || "")) || {}).notatka || ""),
       field({ k: "Kontakt", wide: true, hint: "z kim rozmawialiśmy, kiedy oddzwonić" }, p.Kontakt),
       field({ k: "Uwagi", type: "textarea", wide: true, rows: 3, hint: "np. zgoda na zbiórkę przy wyjściu, która Msza, sala na wystawę AR" }, p.Uwagi),
     ].join(""), {
       wide: true,
-      onSave: (f) => saveRow("Parafie", overlayRow(p, f)),
+      onSave: (f) => {
+        const moj = f._moj, nota = f._notatka; delete f._moj; delete f._notatka;
+        if (moj) {
+          const autor = getCred().autor || "organizator", id = "ORG:" + autor;
+          const list = zglOf(p).filter((e) => e.id !== id);
+          if (moj !== "wypisz") {
+            const d = new Date(), kiedy = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")} ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+            list.push({ id, kto: autor, rodzaj: moj, notatka: nota, kiedy });
+            if (moj === "dzwonie" && (f.Status || "kandydat") === "kandydat") f.Status = "do zapytania";
+          }
+          f["Zgłoszenia jadących"] = list.length ? JSON.stringify(list) : "";
+          f["Kto się kontaktuje"] = zglSummary(list);
+        }
+        return saveRow("Parafie", overlayRow(p, f));
+      },
     });
   }
   modal(p.ID ? "Parafia" : "Nowa parafia (spoza listy)", [
@@ -670,6 +692,7 @@ function parPopup(p, evs) {
     ${p.Proboszcz ? `<p class="small">Proboszcz: ${escapeHtml(p.Proboszcz)}</p>` : ""}
     ${p["Msze niedzielne"] ? `<p class="small">Msze: ${escapeHtml(p["Msze niedzielne"])}</p>` : ""}
     ${p.Telefon ? `<p class="small">☎ <a href="tel:${escapeHtml(p.Telefon.replace(/[^\d+]/g, ""))}">${escapeHtml(p.Telefon)}</a></p>` : ""}
+    ${zglOf(p).length ? `<p class="small"><b>Kontakt:</b> ${zglOf(p).map((e) => escapeHtml(e.kto + " (" + (RODZAJE_K[e.rodzaj] || e.rodzaj) + ")")).join(", ")}</p>` : ""}
     ${evs && evs.length ? `<p class="small"><b>U nas:</b> ${evs.map((w) => escapeHtml(plDate(w.Data) + " " + (w.Typ || ""))).join(", ")}</p>` : ""}
     <p class="zb-actions"><button type="button" class="btn btn-gold" data-parev="${escapeHtml(p.ID)}">Zaplanuj</button><button type="button" class="btn" data-par="${escapeHtml(p.ID)}">Szczegóły</button>${nav ? `<a class="btn" href="${nav}" target="_blank" rel="noopener">Nawiguj</a>` : ""}</p></div>`;
 }
@@ -715,14 +738,14 @@ function renderParList() {
   $("#zb-par-count").textContent = `${list.length} z ${all.length}`;
   drawMap(list, evMap);
   box.innerHTML = `<div class="table-scroll"><table class="sheet-table zb-table">
-      <thead><tr><th class="num" title="Ranking wspólny 1–10 (+3 za wspólnoty neokatechumenalne)">Ranking</th><th>Parafia</th><th class="num" title="[szacunek] 60% liczba Mszy + 40% ceny m² w okolicy">Potencjał</th><th>Msze niedzielne</th><th>Status</th><th>Kontakt / uwagi</th><th>U nas</th><th></th></tr></thead>
+      <thead><tr><th class="num" title="Ranking wspólny 1–10 (+3 za wspólnoty neokatechumenalne)">Ranking</th><th>Parafia</th><th class="num" title="[szacunek] 60% liczba Mszy + 40% ceny m² w okolicy">Potencjał</th><th>Msze niedzielne</th><th>Status</th><th>Kto się kontaktuje / uwagi</th><th>U nas</th><th></th></tr></thead>
       <tbody>${list.slice(0, st.parLimit).map((p) => `<tr>
         <td class="num"><strong>${p.rank}</strong>${p.ndn ? `<br><span class="chip">NDN</span>` : ""}</td>
         <td><strong>${escapeHtml(p.Nazwa)}</strong><br><span class="muted small">${escapeHtml(p["Miejscowość"] || "")} · ${escapeHtml(p.Dekanat || "")}${p.Diecezja !== "warszawska" ? " · " + escapeHtml(p.Diecezja) : ""}${p.odl != null ? ` · ${escapeHtml(String(p.odl).replace(".", ","))} km` : ""}</span>${p.Proboszcz ? `<br><span class="small">${escapeHtml(p.Proboszcz)}</span>` : ""}${p.Telefon ? `<br><span class="small">☎ ${escapeHtml(p.Telefon)}</span>` : ""}</td>
         <td class="num">${p.potencjal ?? "—"}${p.cena ? `<br><span class="muted small">${Math.round(p.cena / 100) / 10} tys./m²</span>` : ""}</td>
         <td class="small zb-msze">${escapeHtml(p["Msze niedzielne"] || "")}</td>
         <td><span class="chip" style="background:${STATUS_COLOR[p.Status] || "#8a94a6"};color:#fff">${escapeHtml(p.Status || "")}</span></td>
-        <td class="small">${escapeHtml([p.Kontakt, p.Uwagi].filter(Boolean).join(" · "))}</td>
+        <td class="small">${zglHtml(p)}${escapeHtml([p.Kontakt, p.Uwagi].filter(Boolean).join(" · "))}</td>
         <td class="small">${(evMap[p.ID] || []).map((w) => escapeHtml(plDate(w.Data))).join(", ")}</td>
         <td class="nowrap"><button type="button" class="btn-link" data-par="${escapeHtml(p.ID)}">szczegóły</button> · <button type="button" class="btn-link" data-parev="${escapeHtml(p.ID)}">zaplanuj</button></td></tr>`).join("") || `<tr><td colspan="8" class="muted">Brak parafii dla tego filtra.</td></tr>`}</tbody>
     </table></div>
