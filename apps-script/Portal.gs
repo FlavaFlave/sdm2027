@@ -1692,10 +1692,41 @@ const SPIEW_STATUSY = ["kandydat", "do zapytania", "zapytana", "zgoda", "odmowa"
 const SPIEW_TYPY = ["Msza ze śpiewem", "Koncert", "Świadectwo", "Wystawa AR (Kolbe)", "Wyjazd (inna diecezja)"];
 const SPIEW_PAR_COLS = ["ID", "Nazwa", "Miejscowość", "Diecezja", "Status", "Wspólnoty neokatechumenalne", "Zgłoszenia jadących", "Kto się kontaktuje", "Zmieniono"];
 
+// Te same zakładki i kolumny co w Zapis.gs (ZB_COLS), żeby strona organizatorów mogła później używać tego samego arkusza
+// (w projekcie Zapis.gs: właściwość ZBIORKA_ID = identyfikator tego arkusza).
+const ZB_COLS_P = {
+  "Osoby": ["ID", "Imię i nazwisko", "Jedzie do Seulu", "Śpiewa", "ID uczestnika", "Uwagi", "Zmieniono"],
+  "Wydarzenia": ["ID", "Data", "Godzina", "Parafia ID", "Parafia", "Miejscowość", "Diecezja", "Typ", "Status", "Pomocnicy", "Pomoc z parafii",
+    "Notatka dla jadących", "Uwagi", "Obecni", "Kwota", "Podział", "Zmieniono", "Osób na Mszy"],
+  "Parafie": ["ID", "Nazwa", "Miejscowość", "Dekanat", "Diecezja", "Adres", "Telefon", "E-mail", "WWW", "Msze niedzielne",
+    "Wspólnoty neokatechumenalne", "Status", "Kontakt", "Uwagi", "Źródło", "Zmieniono", "Ranking", "Uzasadnienie", "Zgłoszenia jadących", "Kto się kontaktuje"],
+  "Darczyńcy": ["ID", "Nazwa", "Typ", "Kontakt", "Prowadzi", "Etap", "Potencjał", "Następny krok", "Termin", "Uwagi", "Zmieniono"],
+  "Datki": ["ID", "Data", "Darczyńca ID", "Darczyńca", "Kwota", "Status", "Przeznaczenie", "Odbiorcy", "Uwagi", "Zmieniono"],
+  "Kontakty": ["ID", "Rodzaj", "Nazwa", "Status", "Kto", "Notatka", "Zmieniono"],
+};
+// Arkusz zbiórki: podłączony z menu albo, jeśli go nie ma, zakładany automatycznie przy pierwszym użyciu Śpiewanek.
 function zbSs_() {
-  const id = PropertiesService.getScriptProperties().getProperty("ZBIORKA_ID");
-  if (!id) return null;
-  try { return SpreadsheetApp.openById(id); } catch (_) { return null; }
+  const pr = PropertiesService.getScriptProperties();
+  const id = pr.getProperty("ZBIORKA_ID");
+  if (id) { try { return SpreadsheetApp.openById(id); } catch (_) { /* zakładamy nowy niżej */ } }
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    const again = pr.getProperty("ZBIORKA_ID");
+    if (again && again !== id) { try { return SpreadsheetApp.openById(again); } catch (_) {} }
+    const ss = SpreadsheetApp.create("ŚDM 2027 — Zbiórka (dane osobowe, NIE udostępniać)");
+    Object.keys(ZB_COLS_P).forEach((name) => {
+      const sh = ss.insertSheet(name);
+      sh.getRange("A:Z").setNumberFormat("@");
+      sh.getRange(1, 1, 1, ZB_COLS_P[name].length).setValues([ZB_COLS_P[name]]).setFontWeight("bold");
+      sh.setFrozenRows(1);
+    });
+    const def = ss.getSheetByName("Arkusz1") || ss.getSheetByName("Sheet1");
+    if (def) ss.deleteSheet(def);
+    try { DriveApp.getFolderById("1jTALr6IGrv8o9KByTqQB5LvYFYYicMkz").addFile(DriveApp.getFileById(ss.getId())); DriveApp.getRootFolder().removeFile(DriveApp.getFileById(ss.getId())); } catch (_) {}
+    pr.setProperty("ZBIORKA_ID", ss.getId());
+    return ss;
+  } finally { lock.releaseLock(); }
 }
 function zbTab_(ss, name, need) {
   const sh = ss.getSheetByName(name);
@@ -1748,7 +1779,7 @@ function spiewWrite_(q, fn) {
   if (!me) return { ok: false, error: "nieznany link" };
   if (me.err) return { ok: false, error: me.err };
   const ss = zbSs_();
-  if (!ss) return { ok: false, error: "Śpiewanki nie są jeszcze podłączone. Napisz do organizatorów." };
+  if (!ss) return { ok: false, error: "Nie mogę otworzyć arkusza śpiewanek. Napisz do organizatorów." };
   const lock = LockService.getScriptLock();
   if (!lock.tryLock(15000)) return { ok: false, error: "Ktoś właśnie zapisuje. Spróbuj za chwilę." };
   try { return fn(me, ss); } finally { lock.releaseLock(); }

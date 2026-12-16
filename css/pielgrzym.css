@@ -355,3 +355,5 @@ body.tz-open { overflow: hidden; }
   .tz-dot { width: 26px; height: 26px; font-size: 12px; }
   .tz-list { columns: 1; }
 }
+.pg-bar-spiew { background: transparent; color: #F2C441; border: 2px solid #F2C441; padding: 7px 14px; }
+@media (max-width: 560px) { .pg-bar-spiew { padding: 7px 10px; font-size: 0; gap: 0; } .pg-bar-spiew svg { width: 20px; height: 20px; } }
