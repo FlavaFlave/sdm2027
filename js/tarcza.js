@@ -122,7 +122,7 @@ export function initTarcza(trigger) {
           <div class="tz-desc" aria-live="polite"></div>
           <ol class="tz-list">${TARCZA.map((x) => `<li><button type="button" data-n="${x.n}">${esc(x.k || x.t)}</button></li>`).join("")}</ol>
           <p class="tz-more"><a href="tarcza.html">Cały opis tarczy: trzy daty, kolory, hasło ›</a></p>
-          <p class="tz-foot">1549 · 1784 · 2027. Nie do wygody. <em>Do wielkości.</em></p>
+          <p class="tz-foot">1549 · 1784 · 2027. <em>Do wielkich rzeczy, do świętości.</em></p>
         </div></div>`;
       document.body.appendChild(box);
       box.addEventListener("click", (e) => {

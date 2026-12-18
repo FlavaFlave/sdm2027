@@ -478,7 +478,8 @@
           "od": "19:00"
         }
       },
-      "sens": "Dzień św. Maksymiliana Kolbego i 26 męczenników Nagasaki."
+      "sens": "Dzień św. Maksymiliana Kolbego i 26 męczenników Nagasaki.",
+      "kolbe": "Święto św. Maksymiliana · Msza w jego klasztorze"
     },
     {
       "data": "2027-08-15",
@@ -546,7 +547,8 @@
           "od": "19:00"
         }
       },
-      "sens": "Męczennicy Unzen i popołudnie odpoczynku."
+      "sens": "Męczennicy Unzen i popołudnie odpoczynku.",
+      "kolbe": "Śladami św. Maksymiliana · siostry z jego misji"
     },
     {
       "data": "2027-08-17",
@@ -1194,7 +1196,8 @@
         "historia": "Port założyli w 1571 r. Portugalczycy i jezuici; przez kilka lat miasto było nawet w zarządzie jezuitów. Tu w 1597 r. stracono 26 męczenników, tu przez 250 lat przetrwali ukryci chrześcijanie, tu pracował św. Maksymilian Kolbe i tu 9.08.1945 spadła bomba atomowa.",
         "dlaczego": "Najważniejsza część pielgrzymki w Japonii: męczeństwo, wierność, Maryja, Kolbe i modlitwa o pokój.",
         "robimy": "13–16.08 wypady do Sotome, Ōury, Hongochi, Nishizaki, Urakami, Unzen. 16.08 po południu czas wolny."
-      }
+      },
+      "kolbe": "Tu pracował św. Maksymilian, 1930–1936"
     },
     {
       "id": "shitsu",
@@ -1253,7 +1256,8 @@
         "historia": "Kolbe przypłynął do Nagasaki w 1930 r. i bez znajomości języka zaczął wydawać po japońsku „Rycerza Niepokalanej”. W 1931 r. zbudował klasztor w miejscu, które miejscowi odradzali — po drugiej stronie góry. Dzięki temu w 1945 r. bomba atomowa go nie zniszczyła. Grotę z Lourdes zbudowali bracia za klasztorem w 1932 r. Kolbe wrócił do Polski w 1936 r., a 14.08.1941 oddał życie za współwięźnia w Auschwitz.",
         "dlaczego": "14 sierpnia to dzień śmierci i wspomnienie św. Maksymiliana. Polski święty, który dla Niepokalanej przepłynął pół świata — i program jego życia, Regulamin życia Kolbego, możemy przyjąć jako ramę całej pielgrzymki.",
         "robimy": "Msza w kaplicy Kolbego, muzeum, modlitwa w grocie z Lourdes, rozważanie Regulaminu życia."
-      }
+      },
+      "kolbe": "Klasztor założony przez św. Maksymiliana"
     },
     {
       "id": "nishizaka",
@@ -1764,7 +1768,8 @@
       "opis": "Dom generalny zgromadzenia założonego przez następcę św. Maksymiliana Kolbego. Kaplica św. Maksymiliana, groby polskich misjonarzy z misji Kolbego, trzy polskie siostry. Miejsce na wzgórzu. Polecone przez Dorotę Hałasę (XII 2026). Położenie na mapie przybliżone.",
       "zwiedzamy": "Eucharystia w kaplicy i spotkanie z siostrami o powołaniu (do uzgodnienia).",
       "zdjecie_url": "",
-      "zdjecie_zrodlo": ""
+      "zdjecie_zrodlo": "",
+      "kolbe": "Śladami św. Maksymiliana"
     }
   ],
   "warianty": {

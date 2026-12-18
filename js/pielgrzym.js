@@ -265,6 +265,7 @@ function renderDays(days, places) {
       <span class="${t.cls}" ${t.style}>${t.inner}<span class="date-badge"><b>${escapeHtml((d.data_pl || "").replace(".2027", ""))}</b><span>${escapeHtml(d.dzien || "")}</span></span></span>
       <span class="pg-day-body">${t.title ? `<span class="tile-kicker">${escapeHtml(t.title)}</span>` : ""}
         <strong>${escapeHtml(d.miejsce || "")}</strong>
+        ${d.kolbe ? `<span class="kb-tag">${escapeHtml(d.kolbe)}</span>` : ""}
         ${d.sens ? `<span class="sens">${escapeHtml(d.sens)}</span>` : ""}
         <span class="more">Czytaj więcej →</span></span></button>`;
   }).join("");

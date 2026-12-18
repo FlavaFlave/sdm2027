@@ -60,7 +60,7 @@ function popHtml(p, visits, canOpen) {
   const when = visits && visits.length ? `<p class="when">${visits.map((v) => "Dzień " + v.n + " · " + v.pl).join(" · ")}</p>` : "";
   const btns = canOpen && visits && visits.length
     ? `<p class="pop-days">${visits.map((v) => `<button type="button" class="pop-day" data-day="${v.data}">Czytaj o dniu ${v.pl} →</button>`).join("")}</p>` : "";
-  return `<div class="pop">${img}<div class="pad">${when}<h4>${escapeHtml(p.nazwa)}</h4><p>${escapeHtml(p.opis || "")}</p>${p.zwiedzamy ? `<p><strong>Co zwiedzamy:</strong> ${escapeHtml(p.zwiedzamy)}</p>` : ""}${btns}${cred}</div></div>`;
+  return `<div class="pop">${img}<div class="pad">${when}<h4>${escapeHtml(p.nazwa)}</h4>${p.kolbe ? `<p class="kb-tag"><a href="kolbe.html">${escapeHtml(p.kolbe)} →</a></p>` : ""}<p>${escapeHtml(p.opis || "")}</p>${p.zwiedzamy ? `<p><strong>Co zwiedzamy:</strong> ${escapeHtml(p.zwiedzamy)}</p>` : ""}${btns}${cred}</div></div>`;
 }
 
 export function getMaps() { return maps; }

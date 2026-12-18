@@ -50,7 +50,7 @@ function zglHtml(p) {
   if (S.anon) return "";
   if (!p.zgl.length) return `<span class="muted small">nikt jeszcze się nie zgłosił</span>`;
   const R = S.data.rodzaje || {};
-  return p.zgl.map((z) => `<span class="sp-zgl${z.ja ? " ja" : ""}"><b>${escapeHtml(z.kto)}</b>: ${escapeHtml(R[z.rodzaj] || z.rodzaj)}${z.notatka ? ` <i>(${escapeHtml(z.notatka)})</i>` : ""}</span>`).join("");
+  return p.zgl.map((z) => `<span class="sp-zgl${z.ja ? " ja" : ""}"><b>${escapeHtml(z.kto)}${z.ja ? " (Ty)" : ""}</b>: ${escapeHtml(R[z.rodzaj] || z.rodzaj)}${z.notatka ? ` <i>(${escapeHtml(z.notatka)})</i>` : ""}</span>`).join("");
 }
 function actionsHtml(p, sel) {
   if (S.anon) return p.lat ? `<p class="sp-btns"><a class="sp-chip" href="https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}" target="_blank" rel="noopener">Dojazd</a></p>` : "";

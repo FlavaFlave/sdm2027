@@ -1766,7 +1766,7 @@ function apiSpiew_(q) {
     parafie[id] = {
       status: r[P.c("Status")] || "", ndn: P.c("Wspólnoty neokatechumenalne") >= 0 ? r[P.c("Wspólnoty neokatechumenalne")] : "",
       nazwa: r[P.c("Nazwa")] || "", miejscowosc: P.c("Miejscowość") >= 0 ? r[P.c("Miejscowość")] : "",
-      zgl: zgl.map((e) => ({ kto: e.id === me.id ? "Ty" : spiewShort_(e.kto), rodzaj: e.rodzaj, notatka: e.notatka || "", kiedy: String(e.kiedy || "").slice(0, 10), ja: e.id === me.id })),
+      zgl: zgl.map((e) => ({ kto: String(e.kto || "").trim(), rodzaj: e.rodzaj, notatka: e.notatka || "", kiedy: String(e.kiedy || "").slice(0, 10), ja: e.id === me.id })),
     };
   });
   const wyd = W ? W.values.filter((r) => r[W.c("Status")] !== "odwołane" && r[W.c("Data")]).map((r) => ({

@@ -365,3 +365,6 @@ body.tz-open { overflow: hidden; }
 .pg-poster-cite a { color: #101929; text-decoration: none; border-bottom: 1.5px solid rgba(16,25,41,.35); }
 .pg-poster-cite a:hover { border-bottom-color: #101929; }
 @media (max-width: 560px) { .pg-poster h1.pg-h1-cytat { font-size: 2.15rem; } .pg-poster-cite { font-size: .78rem; } }
+/* Ślady św. Maksymiliana w planie i na mapie */
+.kb-tag { display: inline-block; margin: 2px 0 4px; padding: 2px 9px; border: 1.5px solid #c9a24a; border-radius: 8px; font-size: .74rem; font-weight: 700; letter-spacing: .02em; color: #7a5a14; background: #fbf3df; line-height: 1.45; }
+.kb-tag a { color: inherit; text-decoration: none; }

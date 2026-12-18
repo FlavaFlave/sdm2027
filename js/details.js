@@ -56,6 +56,7 @@ export function openDay(date) {
       </div>
     </header>
     <div class="dm-body">
+      ${day.kolbe ? `<p class="kb-tag"><a href="kolbe.html">${escapeHtml(day.kolbe)} →</a></p>` : ""}
       ${day.sens ? `<p class="dm-sens">${escapeHtml(day.sens)}</p>` : ""}
       <h3>Program dnia</h3>
       <p>${escapeHtml(day.program || "")}</p>
