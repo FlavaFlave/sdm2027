@@ -23,6 +23,8 @@ function current() {
   if (/portal\.html$/.test(p)) return "moje";
   if (/(kolbe|swieci|tarcza)\.html$/.test(p)) return "more";
   if (!isIndex) return "";
+  const tab = document.body.dataset.tab;
+  if (tab) return tab === "spiew" && AUG ? "more" : tab;
   const h = location.hash;
   if (h === "#spiewanki") return AUG ? "more" : "spiew";
   if (h === "#koordynacja") return "more";
@@ -68,6 +70,7 @@ function build() {
   b.append(more, dock);
   mark();
   window.addEventListener("hashchange", mark);
+  document.addEventListener("sdm:view", mark);
   document.querySelectorAll("[data-more]").forEach((x) => x.addEventListener("click", () => (more.hidden ? openMore(x) : closeMore())));
 }
 
@@ -88,7 +91,7 @@ function mark() {
     if (a.dataset.k === k) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
   });
   document.querySelectorAll("[data-more]").forEach((x) => (k === "more" && document.getElementById("sdm-more").hidden ? x.setAttribute("aria-current", "page") : x.removeAttribute("aria-current")));
-  document.body.classList.toggle("sdm-home", isIndex && k === "start");
+  document.body.classList.toggle("sdm-home", isIndex && k === "start" && !document.body.classList.contains("st-member"));
 }
 
 function moreHtml() {
@@ -99,20 +102,19 @@ function moreHtml() {
   const soundOn = ls("sdm2027-dzwiek") !== "off";
   return `<div class="sdm-more-in">
     <div class="sdm-more-head"><h2 class="sdm-title" id="sdm-more-t">Więcej</h2><button type="button" class="sdm-icon-btn" data-close aria-label="Zamknij">${ico("sdm-close")}</button></div>
-    ${g("Pielgrzymka", [
-      row(P + "#awaryjna", "Pomoc w nagłej sytuacji", "sdm-help", "", "sdm-row--alert"),
-      row(P + "#przed", "Przygotowanie", "sdm-file", "Pakowanie, dokumenty i zwyczaje"),
+    ${row(P + "#awaryjna", "Pomoc w nagłej sytuacji", "sdm-help", "", "sdm-row--alert")}
+    ${g("Przed wyjazdem", [
+      row(P + "#przygotowanie", "Przygotowanie", "sdm-file", "Pakowanie, zwyczaje i zwroty"),
+      row(P + "#najwazniejsze", "Najważniejsze zasady", ""),
+      row(P + "#przed", "Pakowanie", "", "Lista do odhaczenia"),
+      row(P + "#zwroty", "Zwroty", ""),
+    ])}
+    ${g("Nasza pielgrzymka", [
       AUG ? row(P + "#spiewanki", "Śpiewanki", "sdm-music") : "",
-      row("kolbe.html", "Śladami św. Maksymiliana", "", "Patron naszej pielgrzymki"),
+      row("kolbe.html", "Śladami św. Maksymiliana", ""),
       row("swieci.html", "Święci Japonii i Korei", ""),
       row("tarcza.html", "Znaczenie tarczy", ""),
-      row(P + "#spotkamy", "Kogo spotkamy", ""),
-    ])}
-    ${g("Japonia i Korea", [
-      row(P + "#najwazniejsze", "Najważniejsze przed wyjazdem", ""),
-      row(P + "#planeta", "Inna planeta", ""),
-      row(P + "#kompendium", "Jak się zachować", ""),
-      row(P + "#zwroty", "Zwroty", ""),
+      row(P + "#spotkamy", "Kogo spotkamy w Seulu", ""),
       row(P + "#posluchaj", "Posłuchaj Japonii", "sdm-audio"),
     ])}
     ${g("Organizacja", org ? [
@@ -120,8 +122,8 @@ function moreHtml() {
       orgUrl ? row(orgUrl, "Budżet, checklista i zbiórka", "", "Dawna strona organizatorów") : "",
       row("admin.html", "Administracja", "sdm-lock", "Logowanie kontem Google, 4 osoby"),
     ] : [])}
-    ${g("Twoje urządzenie", [
-      amb ? `<button type="button" class="sdm-row" data-sound>${ico("sdm-audio")}<span>Dźwięki Japonii</span><span class="sdm-val">${soundOn ? "Włączone" : "Wyłączone"}</span></button>` : "",
+    ${g("Ustawienia", [
+      amb ? `<button type="button" class="sdm-row" data-sound>${ico("sdm-audio")}<span>Dźwięki w tle</span><span class="sdm-val">${soundOn ? "Włączone" : "Wyłączone"}</span></button>` : "",
       T ? `<button type="button" class="sdm-row" data-out>${ico("sdm-logout")}<span>Wyloguj / To nie ja<span class="sdm-help">Usuwa Twój link z tego urządzenia</span></span></button>` : "",
     ])}
   </div>`;
@@ -145,7 +147,7 @@ function openMore(from) {
   });
   const o = m.querySelector("[data-out]");
   if (o) o.addEventListener("click", () => {
-    ["sdm2027-portal-t", "sdm2027-org", "sdm2027-org-url"].forEach((k) => { try { localStorage.removeItem(k); } catch (_) {} });
+    ["sdm2027-portal-t", "sdm2027-org", "sdm2027-org-url", "sdm2027-imie", "sdm2027-portal-b"].forEach((k) => { try { localStorage.removeItem(k); } catch (_) {} });
     location.href = isIndex ? location.pathname : "./";
   });
   m.querySelector("[data-close]").focus();

@@ -50,7 +50,7 @@ function token() {
 }
 
 function logout() {
-  try { localStorage.removeItem(KEY); localStorage.removeItem("sdm2027-org"); localStorage.removeItem("sdm2027-org-url"); } catch (_) {}
+  try { localStorage.removeItem(KEY); ["sdm2027-org", "sdm2027-org-url", "sdm2027-imie", "sdm2027-portal-b"].forEach((k) => localStorage.removeItem(k)); } catch (_) {}
   outBtn.hidden = true;
   renderLogin();
 }
@@ -540,6 +540,7 @@ async function renderParent(r) {
     const r = await call("me", { t });
     if (!r.ok) { try { localStorage.removeItem(KEY); } catch (_) {} return renderLogin("Ten link jest nieaktualny. Wpisz swój e-mail, a wyślemy nowy."); }
     STATE = { t, ...r };
+    try { if (r.data && r.data.imie) localStorage.setItem("sdm2027-imie", String(r.data.imie).split(" ")[0]); } catch (_) {}
     try {
       const org = !!(r.moje && r.moje.organizator);
       if (org) { localStorage.setItem("sdm2027-org", "1"); if (r.moje.orgUrl) localStorage.setItem("sdm2027-org-url", r.moje.orgUrl); }

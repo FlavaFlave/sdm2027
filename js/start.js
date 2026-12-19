@@ -1,0 +1,128 @@
+// Strona jadących: krótki Start i osobne widoki pod własnymi adresami (#plan, #przygotowanie, #przed, #kompendium, …).
+// Każdy dotychczasowy dział (section.pg-sec) jest teraz widokiem: ten sam plik, ta sama treść, działa Wstecz i linki.
+// Widoki z modułów: #spiewanki (Śpiewanki) i #koordynacja (osoby z rolą; dane wydaje serwer).
+const $ = (s, r = document) => r.querySelector(s);
+const home = $("#pg-view-home"), poster = $("#top"), start = $("#pg-start");
+const MODULES = { "#spiewanki": $("#pg-view-spiew"), "#koordynacja": $("#pg-view-koord") };
+const SECS = [...home.querySelectorAll(":scope > section.pg-sec")];
+const PREP = ["najwazniejsze", "przed", "kompendium", "zwroty", "planeta"];
+const PLAN = ["plan", "mapa"];
+const ls = (k) => { try { return localStorage.getItem(k) || ""; } catch (_) { return ""; } };
+const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const ico = (id) => `<svg class="sdm-icon" aria-hidden="true"><use href="img/ikony.svg#${id}"></use></svg>`;
+
+/* ── nawigacja między widokami ── */
+const back = document.createElement("nav");
+back.className = "st-back"; back.setAttribute("aria-label", "Powrót");
+home.prepend(back);
+const tabs = document.createElement("nav");
+tabs.className = "sdm-tabs st-plantabs sdm-wrap"; tabs.setAttribute("aria-label", "Widok planu");
+tabs.innerHTML = `<a href="#plan" data-t="plan">Dzień po dniu</a><a href="#mapa" data-t="mapa">Mapa trasy</a>`;
+home.insertBefore(tabs, back.nextSibling);
+
+const scrolls = {};
+let viaHistory = false, lastKey = null;
+window.addEventListener("popstate", () => { viaHistory = true; });
+
+function keyOf(h) {
+  if (!h || h === "#" || h === "#top") return "start";
+  if (MODULES[h]) return h;
+  let el = null; try { el = document.getElementById(decodeURIComponent(h.slice(1))); } catch (_) {}
+  if (!el || !home.contains(el) || start.contains(el)) return "start";
+  const sec = el.closest("section.pg-sec");
+  return sec ? "#" + sec.id : "start";
+}
+
+let ctx = null;
+async function context() {
+  if (ctx) return ctx;
+  const data = await fetch("data/data.json", { cache: "no-cache" }).then((r) => r.json());
+  const API = (data.meta && data.meta.portalAppUrl) || "";
+  const call = async (action, body) => { const r = await fetch(API, { method: "POST", body: JSON.stringify({ action, ...body }) }); return r.json(); };
+  return (ctx = { call, t: ls("sdm2027-portal-t") });
+}
+const mounted = {};
+
+async function route() {
+  const h = location.hash, key = keyOf(h), fromHist = viaHistory; viaHistory = false;
+  if (lastKey !== null) scrolls[lastKey] = window.scrollY;
+  const mod = MODULES[key];
+  Object.values(MODULES).forEach((v) => { v.hidden = v !== mod; });
+  home.hidden = !!mod;
+  const isStart = key === "start";
+  poster.hidden = !isStart || !!document.body.classList.contains("st-member");
+  start.hidden = !isStart;
+  SECS.forEach((s) => s.classList.toggle("r-off", isStart || mod || "#" + s.id !== key));
+  const id = key.slice(1);
+  tabs.hidden = !PLAN.includes(id);
+  tabs.querySelectorAll("a").forEach((a) => (a.dataset.t === id ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")));
+  const to = PREP.includes(id) ? ["#przygotowanie", "Przygotowanie"] : ["#top", "Start"];
+  back.hidden = isStart || !!mod;
+  back.innerHTML = `<a class="sdm-wrap" href="${to[0]}">${ico("sdm-back")}<span>${to[1]}</span></a>`;
+  document.body.dataset.tab = mod ? (key === "#spiewanki" ? "spiew" : "more") : PLAN.includes(id) ? "plan" : "start";
+  document.dispatchEvent(new Event("sdm:view"));
+  // mapy Leaflet w ukrytych działach trzeba przeliczyć po pokazaniu
+  if (!isStart && !mod) setTimeout(() => window.dispatchEvent(new Event("resize")), 30);
+  // przewinięcie: powrót przyciskiem Wstecz wraca w to samo miejsce
+  if (fromHist && scrolls[key] != null) window.scrollTo(0, scrolls[key]);
+  else if (isStart && h === "#top") window.scrollTo(0, 0);
+  else if (!isStart && !mod && h && "#" + id !== h) { const el = document.getElementById(decodeURIComponent(h.slice(1))); if (el) el.scrollIntoView(); }
+  else window.scrollTo(0, 0);
+  lastKey = key;
+  if (mod && !mounted[key]) {
+    mounted[key] = true;
+    const { call, t } = await context();
+    if (key === "#spiewanki") { const { mountSpiewanki } = await import("./spiewanki.js"); mountSpiewanki($("#sp-root"), call, t); }
+    else { const { mountKoordynacja } = await import("./koordynacja.js"); mountKoordynacja($("#ko-root"), call, t); }
+  }
+}
+window.addEventListener("hashchange", route);
+
+/* ── Start rozpoznanego uczestnika (bez zapytań do serwera: dane z ostatniej wizyty w Moich sprawach) ── */
+function member() {
+  const t = ls("sdm2027-portal-t");
+  if (!t) return;
+  document.body.classList.add("st-member");
+  const imie = ls("sdm2027-imie"), braki = ls("sdm2027-portal-b"), org = ls("sdm2027-org") === "1";
+  $("#st-hello").textContent = imie ? `Cześć, ${imie}!` : "Cześć!";
+  const n = braki === "" ? null : +braki;
+  const forms = n == null
+    ? `<a class="sdm-panel st-task" href="portal.html"><span><span class="sdm-kicker">Twoje formalności</span><b>Sprawdź, czego jeszcze brakuje</b></span>${ico("sdm-arrow")}</a>`
+    : n > 0
+      ? `<div class="sdm-panel st-task"><span class="sdm-kicker">Twoje formalności</span><b>${n === 1 ? "Brakuje jeszcze 1 rzeczy" : `Brakuje jeszcze ${n} rzeczy`}</b><span class="sdm-help">Stan z Twojej ostatniej wizyty w Moich sprawach.</span><a class="sdm-btn sdm-btn--block sdm-btn--next" href="portal.html">Uzupełnij ${ico("sdm-arrow")}</a></div>`
+      : `<a class="sdm-row" href="portal.html">${ico("sdm-check")}<span>Formalności kompletne<span class="sdm-help">Wszystkie wymagane pozycje dostarczone</span></span>${ico("sdm-more")}</a>`;
+  const koord = org ? `<a class="sdm-row" href="#koordynacja">${ico("sdm-lock")}<span>Koordynacja<span class="sdm-help">Stan grupy i sprawy organizacyjne</span></span>${ico("sdm-more")}</a>` : "";
+  $("#st-me-body").innerHTML = forms + koord;
+  $("#st-me").hidden = false;
+  start.prepend($("#st-me")); // uczestnik widzi najpierw swoje sprawy, potem patrona i resztę
+}
+
+/* ── Historia tygodnia: data/historie.json, harmonogram od daty „od”; tylko istniejące, sprawdzone treści ── */
+async function historia() {
+  try {
+    const list = await fetch("data/historie.json", { cache: "no-cache" }).then((r) => r.json());
+    const d = new Date(), today = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    const ok = (list.historie || []).filter((x) => x.tytul && x.link);
+    if (!ok.length) return;
+    const now = ok.filter((x) => !x.od || x.od <= today).sort((a, b) => String(b.od || "").localeCompare(String(a.od || "")))[0] || ok[0];
+    const f = $("#st-feature");
+    f.href = now.link;
+    $("#st-feature-k").textContent = now.etykieta || "Historia tygodnia";
+    $("#st-feature-t").textContent = now.tytul;
+    $("#st-feature-d").textContent = now.opis || "";
+  } catch (_) {}
+}
+
+/* ── najbliższe śpiewanki z kalendarza na stronie (jeśli jest) ── */
+function nextSing() {
+  const box = $("#pg-spiew");
+  if (!box) return;
+  const show = () => { const li = box.querySelector("li, .sp-ev, .pg-spiew-item"); if (li && li.textContent.trim()) { const n = $("#st-next"); n.textContent = "Najbliżej: " + li.textContent.trim().replace(/\s+/g, " ").slice(0, 140); n.hidden = false; } };
+  new MutationObserver(show).observe(box, { childList: true, subtree: true });
+  show();
+}
+
+member();
+historia();
+nextSing();
+route();

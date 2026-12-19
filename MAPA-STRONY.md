@@ -1,4 +1,4 @@
-# Mapa strony ŚDM 2027 (stan 19.12.2026, paczka 59b)
+# Mapa strony ŚDM 2027 (stan 19.12.2026, paczka 59c)
 
 Jedno miejsce, z którego wiadomo, co gdzie jest. Aktualizować przy każdej większej zmianie.
 
@@ -38,7 +38,7 @@ Nazwy rzeczownikowe: **Pielgrzymka · Przygotowanie · Śpiewanki · Kto jedzie 
 |---|---|---|
 | 59 | nazwy, dolny pasek, Śpiewanki z wyszukiwarką na górze, podpis patrona, „To nie ja / wyloguj” w menu | **zrobione** |
 | 59b | system wizualny (css/sdm-ui.css, img/ikony.svg), kroje lokalne Source Serif 4 + Lato (css/fonts.css, fonts/), wspólna rama js/shell.js: nagłówek, dolny pasek, górna nawigacja od 1024 px, ekran „Więcej”; na stronach index, portal, kolbe, swieci, tarcza | **zrobione** |
-| 59c | krótki Start, osobne widoki Plan i Przygotowanie, pas patrona, dźwięk jako wiersz | do zrobienia |
+| 59c | krótki Start (otwarcie, pas patrona, „Co warto wiedzieć?”, „Poznaj pielgrzymkę” z Historią tygodnia z data/historie.json, „Razem przygotowujemy wyjazd”, stopka); Start rozpoznanego uczestnika (powitanie, formalności, Koordynacja dla osób z rolą); każdy dział jest widokiem pod własnym adresem (#plan, #mapa, #przygotowanie, #przed, #kompendium, #zwroty, #najwazniejsze, #planeta, #spotkamy, #posluchaj, #awaryjna) z powrotem i przywracaniem przewinięcia (js/start.js); przycisk dźwięku w nagłówku | **zrobione** |
 | 60 | odzyskiwanie linku e-mailem i wymiana linku w Administracji już istniały (formularz „Wyślij mi link”, przyciski „Wyślij link” i „Nowy kod”); poprawione treści maili na „Moje sprawy” | **zrobione** (Portal.gs) |
 | 61 | strona organizatorów we wspólnej ramie, tożsamość z linku zamiast wspólnego kodu | do zrobienia |
 | 62 | plan w zakładce arkusza: status (potwierdzone / planowane / do potwierdzenia) dla wszystkich, szczegóły dla organizatorów, edycja 4 osoby | do zrobienia |

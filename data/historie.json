@@ -1,0 +1,12 @@
+{
+  "_uwaga": "Historia tygodnia na Starcie. Pokazuje się wpis z najpóźniejszą datą „od”, która już minęła. Tylko istniejące, sprawdzone treści serwisu: tytuł i opis jako zaproszenie, link do materiału. Nowych faktów tu nie dopisujemy.",
+  "historie": [
+    { "od": "2026-12-14", "etykieta": "Poznaj pielgrzymkę", "tytul": "Co kryje nasza tarcza?", "opis": "Poznaj znaczenie symboli naszej pielgrzymki", "link": "tarcza.html" },
+    { "od": "2026-12-28", "etykieta": "Historia tygodnia", "tytul": "Co oznaczają dwie korony?", "opis": "Biała i czerwona: wybór małego Rajmunda Kolbego", "link": "kolbe.html#korony" },
+    { "od": "2027-01-04", "etykieta": "Historia tygodnia", "tytul": "Japonia to inna planeta", "opis": "Dlaczego Japonii uczymy się od zera", "link": "#planeta" },
+    { "od": "2027-01-11", "etykieta": "Historia tygodnia", "tytul": "Kolbe w Japonii", "opis": "Sześć lat w Nagasaki i klasztor, który odwiedzimy 14 sierpnia", "link": "kolbe.html#japonia" },
+    { "od": "2027-01-18", "etykieta": "Historia tygodnia", "tytul": "Jak brzmi Japonia?", "opis": "Nagrania ze stacji, świątyń i ulic", "link": "#posluchaj" },
+    { "od": "2027-01-25", "etykieta": "Historia tygodnia", "tytul": "Święci Japonii i Korei", "opis": "Męczennicy i świadkowie wiary z miejsc na naszej trasie", "link": "swieci.html" },
+    { "od": "2027-02-01", "etykieta": "Historia tygodnia", "tytul": "Kogo spotkamy w Seulu?", "opis": "Światowe Dni Młodzieży: „Odwagi! Ja zwyciężyłem świat!”", "link": "#spotkamy" }
+  ]
+}
