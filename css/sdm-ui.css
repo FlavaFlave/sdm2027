@@ -367,3 +367,9 @@ html.sdm-embed .hero .pg-link{display:none}
 .ja-sheet-in .ja-ph{margin:0 auto}
 .sdm-ui .pg-view-spiew{padding-top:8px}
 .ko-dekl{background:#fff;border:1px solid var(--line,#ddd);border-radius:12px;padding:12px 14px;line-height:1.55}
+/* Administracja: finanse */
+.ad-past td{background:#faf6ec}
+.ad-etap{display:inline-block;border-radius:999px;padding:2px 9px;font-size:.82rem;font-weight:700;background:#eee}
+.ad-etap-calosc{background:#e3f0dc;color:#2d5a23}.ad-etap-termin{background:#e8f0f7;color:#1e3a66}.ad-etap-zalegla{background:#f8e1df;color:#7a1420}.ad-etap-nic{background:#f3efe6;color:#6b6457}
+.ad-cenarob{width:8em;font:inherit;padding:4px 8px;border:1px solid var(--line,#ccc);border-radius:8px}
+.ad-obce{margin-top:12px}

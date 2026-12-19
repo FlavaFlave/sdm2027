@@ -46,13 +46,20 @@ const zl = (n) => (n || 0).toLocaleString("pl-PL", { maximumFractionDigits: 0 })
 
 function shell(inner) {
   const t = (k, l) => `<button type="button" role="tab" data-tab="${k}" aria-selected="${S.tab === k}">${l}</button>`;
-  app.innerHTML = `<nav class="pt-tabs ad-tabs">${t("lista", "Jadący")}${t("eksport", "Eksporty i ustawienia")}</nav>${inner}`;
-  app.querySelectorAll("[data-tab]").forEach((b) => b.addEventListener("click", () => { S.tab = b.dataset.tab; S.person = null; render(); }));
+  app.innerHTML = `<nav class="pt-tabs ad-tabs">${t("lista", "Jadący")}${ME.decyduje ? t("rezerwa", "Lista rezerwowa") : ""}${t("kontakty", "Kontakty")}${t("finanse", "Finanse")}${t("eksport", "Eksporty i ustawienia")}</nav>${inner}`;
+  app.querySelectorAll("[data-tab]").forEach((b) => b.addEventListener("click", () => {
+    const k = b.dataset.tab; if (k === S.tab && !S.person) return;
+    S.tab = k; S.person = null; S.sort = null;
+    S.f.tryb = k === "rezerwa" ? "st:lista rezerwowa" : "lista";
+    render(); window.scrollTo(0, 0);
+  }));
 }
 
 function render() {
   if (S.person) return renderPerson();
   if (S.tab === "eksport") return renderExport();
+  if (S.tab === "kontakty") return renderKontakty();
+  if (S.tab === "finanse") return renderFinanse();
   return renderList();
 }
 
@@ -114,16 +121,20 @@ function renderList() {
     .filter((x) => f.tryb !== "paszport" || x.paszportWymiana).filter((x) => f.tryb !== "nielogowani" || !x.ostatnieWejscie).filter((x) => f.tryb !== "dzieci" || x.niepelnoletni === true)
     .filter((x) => !q || `${x.imie} ${x.nazwisko} ${x.parafia} ${x.id} ${x.rola} ${x.email}`.toLowerCase().includes(q)).sort(sorter());
   const chip = (v, t) => `<button type="button" class="pt-chip${f.tryb === v ? " on" : ""}" data-of="${v}">${t}</button>`;
+  const rez = S.tab === "rezerwa";
+  const chips = rez
+    ? [["lista rezerwowa", "Rezerwa"], ["waha się", "Waha się"], ["", "Do ustalenia"], ["rezygnacja", "Rezygnacja"]].map(([v, t]) => chip("st:" + v, `${t} (${L.filter((x) => st(x) === v).length})`)).join("")
+    : `${chip("lista", "Jadą")}${chip("braki", "Z brakami")}${chip("komplet", "Komplet")}${chip("paszport", "Paszport do wymiany")}${chip("dzieci", "Niepełnoletni")}${chip("nielogowani", "Nie logowali się")}`;
   shell(`<section class="pt-card">
-    <div class="pt-gh"><h2>Jadący</h2><span class="muted small">stan z ${esc(o.kiedy)} · <button type="button" class="pt-linkbtn" data-reload>odśwież</button></span></div>
-    <div class="pt-sum">
+    <div class="pt-gh"><h2>${rez ? "Lista rezerwowa i pozostałe statusy" : "Jadący"}</h2><span class="muted small">stan z ${esc(o.kiedy)} · <button type="button" class="pt-linkbtn" data-reload>odśwież</button></span></div>
+    ${rez ? `<p class="muted">Osoby bez statusu „jedzie”. Status zmieniasz listą przy nazwisku; „jedzie” przenosi osobę do zakładki Jadący.</p>` : `<div class="pt-sum">
       <div><b>${on.length}</b><span>jedzie</span></div><div><b>${cnt((x) => !x.braki.length)}</b><span>komplet</span></div>
       <div><b>${cnt((x) => x.braki.length)}</b><span>z brakami</span></div><div><b>${cnt((x) => x.paszportWymiana)}</b><span>paszport do wymiany</span></div>
       <div><b>${cnt((x) => x.niepelnoletni === true)}</b><span>niepełnoletnich</span></div><div><b>${cnt((x) => x.ostatnieWejscie)}</b><span>logowało się</span></div>
       <div><b>${zl(on.reduce((a, x) => a + (x.wplacono || 0), 0))}</b><span>zł wpłat</span></div>
-    </div>
+    </div>`}
     <div class="pt-filt"><input type="search" placeholder="Szukaj: nazwisko, parafia, id, e-mail" value="${esc(f.q)}" data-oq>
-      <div>${chip("lista", "Jadą")}${chip("braki", "Z brakami")}${chip("komplet", "Komplet")}${chip("paszport", "Paszport do wymiany")}${chip("dzieci", "Niepełnoletni")}${chip("nielogowani", "Nie logowali się")}${ME.decyduje ? `<span class="ad-stchips">${[["", "Do ustalenia"], ["lista rezerwowa", "Rezerwa"], ["waha się", "Waha się"], ["rezygnacja", "Rezygnacja"]].map(([v, t]) => chip("st:" + v, `${t} (${L.filter((x) => st(x) === v).length})`)).join("")}</span>` : ""}</div></div>
+      <div>${chips}</div></div>
     <p class="muted small">${S.sort ? `<button type="button" class="pt-chip" data-sortreset>Resetuj sortowanie</button> ` : ""}Pokazuję ${pick.length}. Kliknij osobę, żeby zobaczyć i poprawić jej dane.${f.tryb.startsWith("st:") ? " Te osoby nie mają statusu „jedzie”: nie liczą się w statystykach, eksportach i mailach i nie widać ich w portalu. Widzą je tylko decydujący o liście." : ""}</p>
     <div class="pt-tablewrap"><table class="pt-table ad-table"><thead><tr>${COLS.map(([k, t]) => `<th><button type="button" class="ad-sort${S.sort && S.sort.k === k ? " on" : ""}" data-sort="${k}" aria-sort="${S.sort && S.sort.k === k ? (S.sort.dir > 0 ? "ascending" : "descending") : "none"}">${t}<span>${S.sort && S.sort.k === k ? (S.sort.dir > 0 ? " ▲" : " ▼") : " ↕"}</span></button></th>`).join("")}</tr></thead><tbody>
     ${pick.map((x) => `<tr data-pid="${esc(x.id)}" tabindex="0">
@@ -143,6 +154,134 @@ function renderList() {
   app.querySelectorAll("[data-of]").forEach((b) => b.addEventListener("click", () => { S.f.tryb = b.dataset.of; render(); }));
   const oq = app.querySelector("[data-oq]");
   oq.addEventListener("input", () => { S.f.q = oq.value; clearTimeout(S._t); S._t = setTimeout(() => { render(); const n = app.querySelector("[data-oq]"); n.focus(); n.setSelectionRange(n.value.length, n.value.length); }, 250); });
+  app.querySelectorAll("[data-pid]").forEach((tr) => { const go = () => openPerson(tr.dataset.pid); tr.addEventListener("click", go); tr.addEventListener("keydown", (e) => { if (e.key === "Enter") go(); }); });
+}
+
+/* ── Kontakty: jadący (telefon, e-mail, rodzic) i kadra z zakładki „Kontakty” ── */
+function copyText(txt, btn) {
+  const done = () => { const o = btn.textContent; btn.textContent = "Skopiowane"; setTimeout(() => (btn.textContent = o), 1500); };
+  if (navigator.clipboard) navigator.clipboard.writeText(txt).then(done, () => prompt("Skopiuj:", txt)); else prompt("Skopiuj:", txt);
+}
+function renderKontakty() {
+  const o = S.list;
+  if (!o) { shell(`<section class="pt-card"><p class="muted">Wczytuję…</p></section>`); return; }
+  if (S.kadra === undefined) { S.kadra = null; api("kontakty").then((r) => { S.kadra = r.ok ? r.kadra : []; if (S.tab === "kontakty") render(); }).catch(() => { S.kadra = []; }); }
+  const q = (S.kq || "").trim().toLowerCase();
+  const on = o.list.filter((x) => x.naLiscie).sort(byName).filter((x) => !q || `${x.imie} ${x.nazwisko} ${x.parafia} ${x.email} ${x.telefon} ${x.rodzic || ""}`.toLowerCase().includes(q));
+  const maile = [...new Set(on.map((x) => x.email).filter(Boolean))];
+  const rodz = [...new Set(on.filter((x) => x.niepelnoletni === true).map((x) => (String(x.rodzic || "").match(/[^\s,]+@[^\s,]+/) || [""])[0]).filter(Boolean))];
+  const kadra = S.kadra;
+  shell(`<section class="pt-card">
+    <div class="pt-gh"><h2>Kontakty do jadących</h2><span class="muted small">${on.length} osób</span></div>
+    <div class="pt-filt"><input type="search" placeholder="Szukaj: nazwisko, parafia, telefon" value="${esc(S.kq || "")}" data-kq>
+      <div><button type="button" class="pt-chip" data-copy="m">Kopiuj e-maile jadących (${maile.length})</button> <button type="button" class="pt-chip" data-copy="r">Kopiuj e-maile rodziców (${rodz.length})</button></div></div>
+    <div class="pt-tablewrap"><table class="pt-table"><thead><tr><th>Osoba</th><th>Telefon</th><th>E-mail</th><th>Rodzic (niepełnoletni)</th><th>Parafia</th></tr></thead><tbody>
+    ${on.map((x) => `<tr><td><b>${esc(x.nazwisko)}</b> ${esc(x.imie)}${x.rola ? `<br><span class="muted small">${esc(x.rola)}</span>` : ""}</td>
+      <td>${x.telefon ? `<a href="tel:${esc(x.telefon.replace(/\s/g, ""))}">${esc(x.telefon)}</a>` : `<span class="muted">brak</span>`}</td>
+      <td>${x.email ? `<a href="mailto:${esc(x.email)}">${esc(x.email)}</a>` : `<span class="muted">brak</span>`}</td>
+      <td class="small">${x.niepelnoletni === true ? esc(x.rodzic || "brak danych rodzica") : ""}</td>
+      <td class="small">${esc(x.parafia)}</td></tr>`).join("")}
+    </tbody></table></div></section>
+    <section class="pt-card"><div class="pt-gh"><h2>Kadra, przewodnicy, opiekunowie</h2></div>
+    ${kadra == null ? `<p class="muted">Wczytuję…</p>` : kadra.length ? `<div class="pt-tablewrap"><table class="pt-table"><thead><tr><th>Rola</th><th>Kto</th><th>Telefon</th><th>E-mail</th><th>Kiedy</th><th>Widzą jadący</th></tr></thead><tbody>
+      ${kadra.map((k) => `<tr><td>${esc(k.rola)}</td><td><b>${esc(k.kto)}</b></td><td>${esc(k.telefon)}</td><td>${esc(k.email)}</td><td class="small">${esc(k.kiedy)}</td><td>${k.publiczny ? "tak" : "nie"}</td></tr>`).join("")}</tbody></table></div>`
+      : `<p class="muted">Zakładka „Kontakty” w arkuszu jest pusta. Wpisz tam kadrę, przewodników i opiekunów grup.</p>`}</section>`);
+  const kq = app.querySelector("[data-kq]");
+  kq.addEventListener("input", () => { S.kq = kq.value; clearTimeout(S._t); S._t = setTimeout(() => { render(); const n = app.querySelector("[data-kq]"); n.focus(); n.setSelectionRange(n.value.length, n.value.length); }, 250); });
+  app.querySelectorAll("[data-copy]").forEach((b) => b.addEventListener("click", () => copyText((b.dataset.copy === "m" ? maile : rodz).join(", "), b)));
+}
+
+/* ── Finanse: wpłaty (zakładka „Wpłaty”), harmonogram rat, zbiórka (śpiewanki i darczyńcy) ── */
+async function loadFinanse() {
+  S.fin = { loading: true };
+  try {
+    const [f, org] = await Promise.all([
+      api("finanse"),
+      fetch(orgJson(), { cache: "no-cache" }).then((r) => r.json()).catch(() => null),
+    ]);
+    S.fin = { ...f, raty: org && org.wplaty && org.wplaty.raty ? org.wplaty.raty : [], konto: org && org.wplaty ? org.wplaty.konto : null };
+  } catch (e) { S.fin = { ok: false, error: e.message }; }
+  if (S.tab === "finanse") render();
+}
+function orgJson() {
+  let u = ""; try { u = localStorage.getItem("sdm2027-org-url") || ""; } catch (_) {}
+  const m = u.match(/(org-[\w-]+)\.html/);
+  return `data/${m ? m[1] : "org-j14atsfq5n"}.json`;
+}
+function renderFinanse() {
+  const o = S.list, F = S.fin;
+  if (!F) { loadFinanse(); }
+  if (!o || !F || F.loading) { shell(`<section class="pt-card"><p class="muted">Wczytuję finanse…</p></section>`); return; }
+  if (!F.ok) { shell(`<section class="pt-card"><p class="pt-pass blad">${esc(F.error || "Nie udało się wczytać.")}</p></section>`); return; }
+  const dzis = new Date().toISOString().slice(0, 10);
+  const cena = F.cena || Number(S.cenaRob || 0) || 0;
+  const raty = (F.raty || []).map((r) => ({ ...r, kw: Number(r.kwota_os_zamrozona) || (cena ? Math.round((cena * (Number(r.udzial) || 0)) / 100) : 0) }));
+  let cum = 0; raty.forEach((r) => { cum += r.kw; r.cum = cum; });
+  const naleznaDzis = raty.filter((r) => r.termin && r.termin <= dzis).reduce((a, r) => a + r.kw, 0);
+  const nastepna = raty.find((r) => r.termin && r.termin > dzis);
+  const on = o.list.filter((x) => x.naLiscie);
+  const ids = new Set(on.map((x) => String(x.id).toUpperCase()));
+  const per = {}; F.wplaty.forEach((w) => { if (ids.has(w.id)) per[w.id] = (per[w.id] || 0) + w.kwota; });
+  const obce = F.wplaty.filter((w) => !ids.has(w.id));
+  const ludzie = on.map((x) => {
+    const w = per[String(x.id).toUpperCase()] || 0;
+    const etap = !w ? "nic" : cena && w >= cena ? "calosc" : !cena ? "wplacil" : w >= naleznaDzis ? "termin" : "zalegla";
+    return { ...x, w, etap, zal: cena ? Math.max(0, naleznaDzis - w) : 0 };
+  });
+  const sum = (a, k) => a.reduce((s, x) => s + (x[k] || 0), 0);
+  const wplJad = sum(ludzie, "w"), wplObce = sum(obce, "kwota");
+  const ile = (e) => ludzie.filter((x) => x.etap === e).length;
+  const Z = F.zbiorka || {};
+  const ev = Z.wydarzenia || [], dt = Z.datki || [];
+  const zbSpiew = sum(ev, "kwota"), zbDat = sum(dt, "kwota");
+  const datStat = {}; dt.forEach((d) => { const k = d.status || "bez statusu"; datStat[k] = (datStat[k] || 0) + d.kwota; });
+  const potrzeba = cena ? cena * on.length : 0;
+  const ET = { calosc: "całość", termin: "w terminie", zalegla: "zaległość", nic: "nic nie wpłacił", wplacil: "wpłacił" };
+  const kol = S.fk || "zal";
+  const srt = { zal: (a, b) => b.zal - a.zal || byName(a, b), w: (a, b) => b.w - a.w || byName(a, b), osoba: byName }[kol] || byName;
+  const pick = ludzie.filter((x) => !S.fe || x.etap === S.fe).sort(srt);
+  shell(`<section class="pt-card">
+    <div class="pt-gh"><h2>Finanse</h2><span class="muted small">stan z ${esc(F.kiedy)} · <button type="button" class="pt-linkbtn" data-freload>odśwież</button></span></div>
+    ${F.cena ? `<p>Cena oficjalna: <b>${zl(F.cena)} zł</b> na osobę (Eksporty i ustawienia).</p>`
+      : `<p class="pt-pass uwaga">Nie ma jeszcze ceny oficjalnej. Kwoty rat i zaległości liczą się od ceny roboczej wpisanej tutaj (nie zapisuje się): <input type="text" inputmode="numeric" class="ad-cenarob" data-cenarob value="${esc(S.cenaRob || "")}" placeholder="np. 13370"> zł</p>`}
+    <div class="pt-sum">
+      <div><b>${zl(wplJad)}</b><span>zł wpłat od jadących</span></div>
+      ${potrzeba ? `<div><b>${zl(potrzeba)}</b><span>zł do zebrania (${on.length} × ${zl(cena)})</span></div><div><b>${Math.round((wplJad / potrzeba) * 100)}%</b><span>zebrane z wpłat</span></div>` : ""}
+      ${cena ? `<div><b>${zl(naleznaDzis)}</b><span>zł należne od osoby na dziś</span></div><div><b>${zl(sum(ludzie, "zal"))}</b><span>zł zaległości łącznie</span></div>` : ""}
+      <div><b>${zl(zbSpiew + zbDat)}</b><span>zł ze zbiórki</span></div>
+      ${wplObce ? `<div><b>${zl(wplObce)}</b><span>zł wpłat nieprzypisanych</span></div>` : ""}
+    </div>
+    ${nastepna ? `<p>Następna rata: <b>${esc(nastepna.rata)}</b> do ${esc(nastepna.termin)}${nastepna.kw ? `, ${zl(nastepna.kw)} zł na osobę` : ""} (${esc(nastepna.przeznaczenie || "")}).</p>` : ""}
+  </section>
+  <section class="pt-card"><div class="pt-gh"><h2>Harmonogram rat</h2></div>
+    <div class="pt-tablewrap"><table class="pt-table"><thead><tr><th>Rata</th><th>Termin</th><th>Udział</th><th>Na osobę</th><th>Narastająco</th><th>Przeznaczenie</th><th>Wpłaciło w całości do tej raty</th></tr></thead><tbody>
+    ${raty.map((r) => `<tr${r.termin && r.termin <= dzis ? ` class="ad-past"` : ""}><td><b>${esc(r.rata)}</b></td><td>${esc(r.termin)}</td><td>${esc(r.udzial)}%</td><td>${r.kw ? zl(r.kw) + " zł" : "–"}${r.kwota_os_zamrozona ? ` <span class="pt-tag">zamrożona</span>` : ""}</td><td>${r.cum ? zl(r.cum) + " zł" : "–"}</td><td class="small">${esc(r.przeznaczenie || "")}</td><td>${r.cum ? `${ludzie.filter((x) => x.w >= r.cum).length} z ${on.length}` : "–"}</td></tr>`).join("") || `<tr><td colspan="7" class="muted">Brak harmonogramu.</td></tr>`}
+    </tbody></table></div>
+    ${F.konto ? `<p class="muted small">Konto: ${esc(F.konto.nazwa || "")}, ${esc(F.konto.iban || "")}. Tytuł: ${esc(F.konto.tytul || "")}</p>` : ""}
+  </section>
+  <section class="pt-card"><div class="pt-gh"><h2>Kto ile wpłacił</h2></div>
+    <div class="pt-filt"><div>${[["", `Wszyscy (${ludzie.length})`], ["zalegla", `Zaległość (${ile("zalegla")})`], ["nic", `Nic nie wpłacili (${ile("nic")})`], ["termin", `W terminie (${ile("termin")})`], ["calosc", `Całość (${ile("calosc")})`]].concat(cena ? [] : [["wplacil", `Wpłacili (${ile("wplacil")})`]]).map(([v, t]) => `<button type="button" class="pt-chip${(S.fe || "") === v ? " on" : ""}" data-fe="${v}">${t}</button>`).join("")}</div>
+      <div class="small">Sortuj: ${[["zal", "zaległość"], ["w", "wpłacono"], ["osoba", "nazwisko"]].map(([k, t]) => `<button type="button" class="pt-chip${kol === k ? " on" : ""}" data-fk="${k}">${t}</button>`).join("")}</div></div>
+    <div class="pt-tablewrap"><table class="pt-table"><thead><tr><th>Osoba</th><th>Wpłacono</th><th>Etap</th>${cena ? "<th>Zaległość na dziś</th><th>Zostało do ceny</th>" : ""}<th>Telefon</th></tr></thead><tbody>
+    ${pick.map((x) => `<tr data-pid="${esc(x.id)}" tabindex="0"><td><b>${esc(x.nazwisko)}</b> ${esc(x.imie)}<br><span class="muted small">${esc(x.id)}</span></td><td>${zl(x.w)} zł</td><td><span class="ad-etap ad-etap-${x.etap}">${ET[x.etap]}</span></td>${cena ? `<td>${x.zal ? `<b class="pt-red">${zl(x.zal)} zł</b>` : "–"}</td><td>${zl(Math.max(0, cena - x.w))} zł</td>` : ""}<td class="small">${esc(x.telefon || "")}</td></tr>`).join("")}
+    </tbody></table></div>
+    ${obce.length ? `<details class="ad-obce"><summary>Wpłaty nieprzypisane do jadących (${obce.length}, ${zl(wplObce)} zł)</summary><ul>${obce.map((w) => `<li>${esc(w.data)} · ${zl(w.kwota)} zł · ${esc(w.id || "bez id")} · ${esc(w.opis)}</li>`).join("")}</ul><p class="muted small">Wpisz w zakładce „Wpłaty” id uczestnika (np. P-014), żeby wpłata policzyła się tej osobie.</p></details>` : ""}
+  </section>
+  <section class="pt-card"><div class="pt-gh"><h2>Zbiórka</h2></div>
+    ${Z.error ? `<p class="pt-pass blad">${esc(Z.error)}</p>` : `<div class="pt-sum">
+      <div><b>${zl(zbSpiew)}</b><span>zł ze śpiewanek (${ev.filter((e) => e.kwota).length} z ${ev.length} wydarzeń z kwotą)</span></div>
+      <div><b>${zl(zbDat)}</b><span>zł od darczyńców (${dt.length} wpisów)</span></div>
+      ${Object.entries(datStat).map(([k, v]) => `<div><b>${zl(v)}</b><span>zł: ${esc(k)}</span></div>`).join("")}
+    </div>
+    ${ev.filter((e) => e.kwota).length ? `<div class="pt-tablewrap"><table class="pt-table"><thead><tr><th>Data</th><th>Parafia</th><th>Typ</th><th>Status</th><th>Kwota</th></tr></thead><tbody>${ev.filter((e) => e.kwota).sort((a, b) => String(b.data).localeCompare(String(a.data))).map((e) => `<tr><td>${esc(e.data)}</td><td>${esc(e.parafia)}</td><td>${esc(e.typ)}</td><td>${esc(e.status)}</td><td>${zl(e.kwota)} zł</td></tr>`).join("")}</tbody></table></div>` : `<p class="muted">Żadne wydarzenie nie ma jeszcze wpisanej kwoty. Kwoty wpisuje się na stronie organizatorów, w zakładce Zbiórka.</p>`}`}
+    ${potrzeba ? `<p>Razem wpłaty i zbiórka: <b>${zl(wplJad + zbSpiew + zbDat)} zł</b> z ${zl(potrzeba)} zł (${Math.round(((wplJad + zbSpiew + zbDat) / potrzeba) * 100)}%).</p>` : ""}
+    <p class="muted small">Pełny model kosztów (budżet pozycja po pozycji) przenoszę tutaj w następnej paczce, razem ze schowaniem danych strony organizatorów.</p>
+  </section>`);
+  app.querySelector("[data-freload]").addEventListener("click", () => { S.fin = null; render(); });
+  const cr = app.querySelector("[data-cenarob]");
+  if (cr) cr.addEventListener("change", () => { S.cenaRob = cr.value.replace(/[^\d]/g, ""); render(); });
+  app.querySelectorAll("[data-fe]").forEach((b) => b.addEventListener("click", () => { S.fe = b.dataset.fe; render(); }));
+  app.querySelectorAll("[data-fk]").forEach((b) => b.addEventListener("click", () => { S.fk = b.dataset.fk; render(); }));
   app.querySelectorAll("[data-pid]").forEach((tr) => { const go = () => openPerson(tr.dataset.pid); tr.addEventListener("click", go); tr.addEventListener("keydown", (e) => { if (e.key === "Enter") go(); }); });
 }
 
