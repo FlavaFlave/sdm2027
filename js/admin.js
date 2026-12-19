@@ -308,6 +308,7 @@ async function loadSettings() {
   box.innerHTML = `<b>Co widzą uczestnicy w portalu:</b>
     <label class="pt-check"><input type="checkbox" data-set="pokazWplaty"${st.pokazWplaty ? " checked" : ""}> <span>swoje wpłaty</span></label>
     <label class="pt-check"><input type="checkbox" data-set="pokazCene"${st.pokazCene ? " checked" : ""}> <span>oficjalną cenę i ile zostało</span></label>
+    <label class="pt-check"><input type="checkbox" data-set="pokazJadacych"${st.pokazJadacych ? " checked" : ""}> <span>„Poznaj jadących” (włącz dopiero po akceptacji zgód przez ks. Prostkę)</span></label>
     <label class="pt-setcena">Oficjalna cena na osobę (zł): <input type="text" inputmode="numeric" data-cena value="${esc(st.cenaOficjalna || "")}" placeholder="dopiero po DECYZJI"> <button type="button" class="pt-chip" data-cena-save>Zapisz</button></label>
     <span class="muted small" data-set-info></span>`;
   const info = box.querySelector("[data-set-info]");

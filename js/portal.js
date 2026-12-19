@@ -31,6 +31,7 @@ const GROUPS = [
   ["inne", "Ubrania pielgrzymki", ""],
   ["pliki", "Pliki", "Zdjęcie możesz zrobić telefonem. Plik zapisze się w prywatnym folderze organizatorów."],
   ["zgody", "Zgody", ""],
+  ["ludzie", "Poznaj jadących (nieobowiązkowe)", "Na stronie pielgrzymki będzie zakładka z innymi jadącymi: zdjęcie, imię, nazwisko, parafia i kilka słów. Widzą ją wyłącznie osoby, które jadą, po wejściu swoim osobistym linkiem. Pokażemy Cię tylko, jeśli zaznaczysz zgodę poniżej. Zdjęcie bierzemy z sekcji „Pliki”."],
 ];
 
 async function call(action, body) {
@@ -157,6 +158,16 @@ function minorFrom(dateStr) {
   return age < 18;
 }
 
+// Niepełnoletni (albo jeszcze bez daty urodzenia): zgody „Poznaj jadących” zaznacza rodzic; opis i linki wpisuje sam uczestnik.
+function ludzieMinor(fs, data, minor) {
+  const p = STATE.parent || {};
+  const checks = fs.filter((f) => f.type === "check").map((f) => `<p class="wide muted small">${data[f.key] ? "✓ " : "○ "}${escapeHtml(f.key === "zgoda_jadacy" ? "Widoczność dla innych jadących" : "Zdjęcia w albumie grupy")}: ${data[f.key] ? "rodzic się zgodził" : "czeka na zgodę rodzica"}</p>`).join("");
+  const note = minor == null
+    ? `<p class="wide">Najpierw wpisz i zapisz datę urodzenia w sekcji „Twoje dane”.</p>`
+    : `<p class="wide">W dniu wylotu będziesz mieć mniej niż 18 lat, więc te dwie zgody zaznacza rodzic w swoim linku z maila (ten sam co przy pozostałych zgodach).${p.done && (p.opt || []).length < 2 ? ` <button class="pg-btn" type="button" data-parent>Wyślij rodzicowi link jeszcze raz</button>` : ""}</p><p class="pt-info wide" data-parent-info hidden></p>`;
+  return note + checks + fs.filter((f) => f.type !== "check").map((f) => fieldHtml(f, data[f.key], minor)).join("");
+}
+
 function parentBox() {
   const p = STATE.parent || {};
   const st = p.done
@@ -271,20 +282,24 @@ function homeHtml() {
 
 function render() {
   const { data, fields, braki, minor } = STATE;
-  if (!STATE.tab) STATE.tab = braki.length ? "form" : "home";
+  const goLudzie = !STATE.tab && /ludzie/.test(location.hash);
+  if (!STATE.tab) STATE.tab = goLudzie || braki.length ? "form" : "home";
+  if (goLudzie) setTimeout(() => { const el = app.querySelector('[data-g="ludzie"]'); if (el) el.scrollIntoView({ block: "start" }); }, 50);
   try { localStorage.setItem("sdm2027-portal-b", String(braki.length)); } catch (_) {}
   const all = fields.filter((f) => f.req === "all" || (f.req === "minor" && minor === true));
   const done = all.length - braki.length;
   const pct = Math.round((done / Math.max(1, all.length)) * 100);
   const groups = GROUPS.map(([g, title, lead]) => {
     const fs = fields.filter((f) => f.group === g);
-    const inner = g === "zgody" && minor === true ? parentBox()
+    const inner = g === "ludzie" && minor !== false ? ludzieMinor(fs, data, minor)
+      : g === "zgody" && minor === true ? parentBox()
       : g === "zgody" && minor == null ? `<p class="wide">Najpierw wpisz i zapisz datę urodzenia w sekcji „Twoje dane”. Jeśli 1 sierpnia 2027 będziesz mieć 18 lat, zgody zaznaczasz sam. Jeśli nie, wyślemy prośbę o zgodę do rodzica.</p>`
       : fs.map((f) => fieldHtml(f, data[f.key], minor)).join("");
     if (!inner.trim()) return "";
     const missing = fs.filter((f) => braki.includes(f.label)).length;
+    const badge = g === "ludzie" ? (data.zgoda_jadacy ? `<span class="pt-badge ok">widoczny</span>` : `<span class="pt-badge">niewidoczny</span>`) : missing ? `<span class="pt-badge">brakuje ${missing}</span>` : `<span class="pt-badge ok">gotowe</span>`;
     return `<section class="pt-card" data-g="${g}">
-      <div class="pt-gh"><h2>${escapeHtml(title)}</h2>${missing ? `<span class="pt-badge">brakuje ${missing}</span>` : `<span class="pt-badge ok">gotowe</span>`}</div>
+      <div class="pt-gh"><h2>${escapeHtml(title)}</h2>${badge}</div>
       ${lead ? `<p class="muted">${escapeHtml(lead)}</p>` : ""}
       <div class="pt-grid">${inner}</div>
       ${g === "paszport" ? `<p class="pt-pass ${STATE.paszport ? STATE.paszport.level : ""}" data-passnote${STATE.paszport ? "" : " hidden"}>${STATE.paszport ? escapeHtml(STATE.paszport.text) : ""}</p>` : ""}
@@ -404,7 +419,7 @@ function bind() {
   });
   const pb = app.querySelector("[data-parent]");
   if (pb) pb.addEventListener("click", async () => {
-    const info = app.querySelector("[data-parent-info]"); pb.disabled = true;
+    const info = pb.closest(".pt-card").querySelector("[data-parent-info]"); pb.disabled = true;
     try {
       const r = await call("parentAsk", { t: STATE.t });
       info.textContent = r.ok ? r.info : r.error;
@@ -489,7 +504,7 @@ async function renderParent(r) {
     <section class="pt-card">
       <h2>Zgody na dane osobowe</h2>
       ${clauseHtml(false).replace(" open>", ">")}
-      <div class="pt-grid">${Object.keys(d.consents).map((k) => `<label class="pt-check wide"><input type="checkbox" data-c="${k}"${d.consents[k] ? " checked" : ""}> <span>${escapeHtml(d.labels[k])} <i>(w imieniu dziecka: ${kid})</i>${d.consents[k] ? zgodaLine(d.zgody && d.zgody[k], "rodzic") : ""}</span></label>`).join("")}</div>
+      <div class="pt-grid">${Object.keys(d.consents).map((k) => `${k === "zgoda_jadacy" ? `<p class="wide"><b>Nieobowiązkowe: „Poznaj jadących”.</b> Zakładka, w której jadący widzą się nawzajem (zdjęcie, imię, nazwisko, parafia, kilka słów). Widzą ją wyłącznie osoby jadące, po wejściu swoim osobistym linkiem.</p>` : ""}<label class="pt-check wide"><input type="checkbox" data-c="${k}"${d.consents[k] ? " checked" : ""}> <span>${escapeHtml(d.labels[k])} <i>(w imieniu dziecka: ${kid})</i>${d.consents[k] ? zgodaLine(d.zgody && d.zgody[k], "rodzic") : ""}</span></label>`).join("")}</div>
       <p class="pt-save"><button class="pg-btn" type="button" id="pc-save">Zapisz zgody</button> <span class="pt-saved" id="pc-info"></span></p>
     </section>
     <section class="pt-card">

@@ -1,8 +1,8 @@
 /* Offline dla strony jadących: sieć najpierw, a bez internetu — ostatnia zapisana wersja. */
-const CACHE = "sdm2027-pielgrzym-v86";
+const CACHE = "sdm2027-pielgrzym-v89";
 const CORE = [
   "./", "index.html", "css/style.css", "css/pielgrzym.css",
-  "js/pielgrzym.js", "js/util.js", "js/cost.js", "js/details.js", "js/checks.js", "js/tiles.js", "js/icons.js", "js/maps.js", "js/ambient.js", "js/soundcloud.js", "js/tarcza.js", "js/spiewanki.js", "css/spiewanki.css", "js/koordynacja.js", "js/shell.js", "js/start.js", "data/historie.json", "css/sdm-ui.css", "css/fonts.css", "img/ikony.svg", "fonts/lato-latin-400-normal.woff2", "fonts/lato-latin-700-normal.woff2", "fonts/source-serif-4-latin-700-normal.woff2", "img/tarcza.png", "kolbe.html", "swieci.html", "tarcza.html",
+  "js/pielgrzym.js", "js/util.js", "js/cost.js", "js/details.js", "js/checks.js", "js/tiles.js", "js/icons.js", "js/maps.js", "js/ambient.js", "js/soundcloud.js", "js/tarcza.js", "js/spiewanki.js", "css/spiewanki.css", "js/koordynacja.js", "js/jadacy.js", "js/shell.js", "js/start.js", "data/historie.json", "css/sdm-ui.css", "css/fonts.css", "img/ikony.svg", "fonts/lato-latin-400-normal.woff2", "fonts/lato-latin-700-normal.woff2", "fonts/source-serif-4-latin-700-normal.woff2", "img/tarcza.png", "kolbe.html", "swieci.html", "tarcza.html",
   "data/data.json", "data/kompendium.json", "img/ikona.svg", "img/ikona-192.png", "img/favicon-32.png", "img/tarcza-192.png", "manifest.webmanifest",
 ];
 self.addEventListener("install", (e) => {

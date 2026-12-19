@@ -3,7 +3,7 @@
 // Widoki z modułów: #spiewanki (Śpiewanki) i #koordynacja (osoby z rolą; dane wydaje serwer).
 const $ = (s, r = document) => r.querySelector(s);
 const home = $("#pg-view-home"), poster = $("#top"), start = $("#pg-start");
-const MODULES = { "#spiewanki": $("#pg-view-spiew"), "#koordynacja": $("#pg-view-koord"), "#organizacja": $("#pg-view-org") };
+const MODULES = { "#spiewanki": $("#pg-view-spiew"), "#jadacy": $("#pg-view-jadacy"), "#koordynacja": $("#pg-view-koord"), "#organizacja": $("#pg-view-org") };
 const SECS = [...home.querySelectorAll(":scope > section.pg-sec")];
 const ls = (k) => { try { return localStorage.getItem(k) || ""; } catch (_) { return ""; } };
 const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -11,7 +11,7 @@ const ico = (id) => `<svg class="sdm-icon" aria-hidden="true"><use href="img/iko
 
 /* ── nawigacja między widokami: każde miejsce ma swoje zakładki ── */
 const GROUPS = {
-  plan: [["plan", "Dzień po dniu"], ["mapa", "Mapa"], ["spotkamy", "Kogo spotkamy"], ["ludzie", "Patron i święci"], ["posluchaj", "Posłuchaj Japonii"]],
+  plan: [["plan", "Dzień po dniu"], ["mapa", "Mapa"], ["jadacy", "Kto jedzie"], ["spotkamy", "Kogo spotkamy"], ["ludzie", "Patron i święci"], ["posluchaj", "Posłuchaj Japonii"]],
   prep: [["przygotowanie", "Wszystko"], ["najwazniejsze", "Zasady"], ["przed", "Pakowanie"], ["kompendium", "Zachowanie"], ["zwroty", "Zwroty"], ["planeta", "Inna planeta"], ["awaryjna", "Pomoc"]],
   org: [["organizacja", "Plan, koszty i decyzje"], ["koordynacja", "Stan grupy"], ["admin.html", "Administracja"]],
 };
@@ -82,6 +82,7 @@ async function route() {
     mounted[key] = true;
     const { call, t } = await context();
     if (key === "#organizacja") { mountOrg(); return; }
+    if (key === "#jadacy") { const { mountJadacy } = await import("./jadacy.js"); mountJadacy($("#ja-root"), call, t); return; }
     if (key === "#spiewanki") { const { mountSpiewanki } = await import("./spiewanki.js"); mountSpiewanki($("#sp-root"), call, t); }
     else { const { mountKoordynacja } = await import("./koordynacja.js"); mountKoordynacja($("#ko-root"), call, t); }
   }
@@ -125,11 +126,10 @@ async function historia() {
     const ok = (list.historie || []).filter((x) => x.tytul && x.link);
     if (!ok.length) return;
     const now = ok.filter((x) => !x.od || x.od <= today).sort((a, b) => String(b.od || "").localeCompare(String(a.od || "")))[0] || ok[0];
-    const f = $("#st-feature");
-    f.href = now.link;
-    $("#st-feature-k").textContent = now.etykieta || "Historia tygodnia";
-    $("#st-feature-t").textContent = now.tytul;
-    $("#st-feature-d").textContent = now.opis || "";
+    // Historia tygodnia w kafelku (wielka karta na Starcie należy do „Poznaj jadących”)
+    $("#st-hist").href = now.link;
+    $("#st-hist-t").textContent = now.tytul;
+    $("#st-hist-d").textContent = (now.etykieta || "Historia tygodnia") + (now.opis ? ": " + now.opis : "");
   } catch (_) {}
 }
 

@@ -43,7 +43,7 @@ function build() {
   const top = document.createElement("nav");
   top.className = "sdm-topnav";
   top.setAttribute("aria-label", "Nawigacja główna");
-  top.innerHTML = `<a class="sdm-brand" href="${P}#top"><img src="img/tarcza-192.png" alt="" width="36" height="48"><span>ŚDM Seul 2027</span></a>` + NAV.map(link).join("") + (isOrg() ? link(ORG).replace("<a ", '<a class="sdm-top-org" ') : "");
+  top.innerHTML = `<a class="sdm-brand" href="${P}#top" data-k="start" title="Start"><img src="img/tarcza-192.png" alt="" width="36" height="48"><span>ŚDM Seul 2027</span></a>` + NAV.filter((n) => n.k !== "start").map(link).join("") + (isOrg() ? link(ORG).replace("<a ", '<a class="sdm-top-org" ') : "");
   const dock = document.createElement("nav");
   dock.className = "sdm-dock";
   dock.setAttribute("aria-label", "Nawigacja główna");
@@ -52,6 +52,15 @@ function build() {
   more.className = "sdm-more"; more.id = "sdm-more"; more.hidden = true;
   more.setAttribute("role", "dialog"); more.setAttribute("aria-modal", "true"); more.setAttribute("aria-labelledby", "sdm-more-t");
   b.prepend(top); b.prepend(mast);
+  // Organizacja jako jedno miejsce: na stronie Administracji i samodzielnej stronie organizatorów te same zakładki co w #organizacja.
+  if (current() === "org") {
+    const isAdm = /admin\.html$/.test(location.pathname);
+    const t = document.createElement("nav");
+    t.className = "st-tabs"; t.setAttribute("aria-label", "Zakładki");
+    const tl = [[P + "#organizacja", "Plan, koszty i decyzje", !isAdm], [P + "#koordynacja", "Stan grupy", false], ["admin.html", "Administracja", isAdm]];
+    t.innerHTML = `<div class="sdm-wrap sdm-tabs">${tl.map(([h, l, on]) => `<a href="${h}"${on ? ' aria-current="page"' : ""}>${l}</a>`).join("")}</div>`;
+    top.after(t);
+  }
   // Przycisk dźwięku: w nagłówku, w górnej nawigacji i w rogu tarczy na Starcie (nie pływa nad treścią).
   if (document.getElementById("amb-toggle")) {
     const snd = () => `<button type="button" class="sdm-sound" data-sound-t aria-pressed="false">${SOUND_SVG}<span class="sdm-sound-l">Dźwięk</span></button>`;
