@@ -29,7 +29,8 @@ export function mountJadacy(root, call, t) {
     if (o.off) return card(`<p class="sdm-text"><b>Wkrótce.</b> Zakładka ruszy, gdy duszpasterz zatwierdzi treść zgód. Już teraz możesz w <a href="portal.html#ludzie">Moich sprawach</a>, w sekcji „Poznaj jadących”, zdecydować, czy chcesz być widoczny, i dopisać kilka słów o sobie.</p>${me(o)}`);
     const q = S.q.trim().toLowerCase();
     const list = o.list.filter((p) => !q || `${p.imie} ${p.nazwisko} ${p.parafia} ${p.rola}`.toLowerCase().includes(q));
-    return card(`<p class="sdm-text">${o.list.length} ${o.list.length === 1 ? "osoba pokazała" : "osób pokazało"} się innym jadącym. Kliknij kafelek, żeby zobaczyć więcej.</p>${me(o)}
+    const demo = o.pokaz ? `<p class="ja-me"><span><b>Tryb pokazu.</b> Zakładka nie jest jeszcze włączona dla wszystkich: widzą ją tylko organizatorzy i osoby testujące.</span></p>` : "";
+    return card(`${demo}<p class="sdm-text">${o.list.length} ${o.list.length === 1 ? "osoba pokazała" : "osób pokazało"} się innym jadącym. Kliknij kafelek, żeby zobaczyć więcej.</p>${me(o)}
       <label class="ja-search"><span class="sdm-help">Szukaj po imieniu, nazwisku albo parafii</span><input type="search" id="ja-q" value="${escapeHtml(S.q)}" autocomplete="off"></label>`)
       + `<div class="ja-grid">${list.map(tile).join("") || `<p class="sdm-help">Nikogo nie znaleziono.</p>`}</div>`;
   }

@@ -366,3 +366,4 @@ html.sdm-embed .hero .pg-link{display:none}
 .ja-links a,.ja-links li{display:inline-block;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);text-decoration:none;font-weight:700;font-size:.92rem}
 .ja-sheet-in .ja-ph{margin:0 auto}
 .sdm-ui .pg-view-spiew{padding-top:8px}
+.ko-dekl{background:#fff;border:1px solid var(--line,#ddd);border-radius:12px;padding:12px 14px;line-height:1.55}

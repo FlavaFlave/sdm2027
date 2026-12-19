@@ -623,7 +623,15 @@ function initTabs(onShow) {
   };
   $("#tabs").addEventListener("click", (e) => {
     const btn = e.target.closest(".tab");
-    if (btn) show(btn.dataset.tab, true);
+    if (!btn) return;
+    show(btn.dataset.tab, true);
+    // nowa zakładka zaczyna się od góry: jeśli byłeś niżej, wracasz do paska zakładek
+    requestAnimationFrame(() => {
+      const panel = document.getElementById(btn.dataset.tab), bar = $("#tabs");
+      if (!panel) return;
+      const target = panel.getBoundingClientRect().top + window.scrollY - bar.getBoundingClientRect().bottom - 8;
+      if (window.scrollY > target) window.scrollTo(0, Math.max(0, target));
+    });
   });
   return show;
 }

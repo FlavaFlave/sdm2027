@@ -53,7 +53,7 @@ function build() {
   more.setAttribute("role", "dialog"); more.setAttribute("aria-modal", "true"); more.setAttribute("aria-labelledby", "sdm-more-t");
   b.prepend(top); b.prepend(mast);
   // Organizacja jako jedno miejsce: na stronie Administracji i samodzielnej stronie organizatorów te same zakładki co w #organizacja.
-  if (current() === "org") {
+  if (/admin\.html$|\/org-[\w-]+\.html$/.test(location.pathname)) {
     const isAdm = /admin\.html$/.test(location.pathname);
     const t = document.createElement("nav");
     t.className = "st-tabs"; t.setAttribute("aria-label", "Zakładki");

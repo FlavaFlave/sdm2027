@@ -24,6 +24,10 @@ export function mountKoordynacja(root, call, t) {
     const o = S.o;
     if (!t) return head(`<h1>Koordynacja</h1><p>Wejdź najpierw do zakładki <a href="portal.html">Moje sprawy</a> swoim osobistym linkiem z maila. Ta część otwiera się tylko osobom, którym organizatorzy przydzielili rolę.</p>`);
     if (!o) return head(`<h1>Koordynacja</h1><p class="muted">Wczytuję stan grupy…</p>`);
+    if (!o.ok && o.need === "deklaracja") return head(`<h1>Deklaracja poufności</h1><p>Zanim zobaczysz dane kontaktowe uczestników, potwierdź raz tę deklarację. Zapisze się z datą.</p>
+      <p class="ko-dekl">${escapeHtml(o.tekst || "")}</p>
+      <label class="pt-check"><input type="checkbox" data-dekl> <span>Akceptuję deklarację poufności</span></label>
+      <p><button class="pg-btn" type="button" data-dekl-ok disabled>Potwierdzam</button> <span class="muted small" data-dekl-info></span></p>`);
     if (!o.ok) return head(`<h1>Koordynacja</h1><p>${escapeHtml(o.error || "Nie udało się wczytać.")}</p>`);
     const f = S.f, q = f.q.trim().toLowerCase();
     const onList = o.list.filter((x) => (x.id || x.nazwisko || x.imie) && x.naLiscie);
@@ -67,15 +71,25 @@ export function mountKoordynacja(root, call, t) {
 
   function render() {
     root.innerHTML = html();
+    const dk = root.querySelector("[data-dekl]"), dkb = root.querySelector("[data-dekl-ok]");
+    if (dk) dk.addEventListener("change", () => { dkb.disabled = !dk.checked; });
+    if (dkb) dkb.addEventListener("click", async () => {
+      dkb.disabled = true; const info = root.querySelector("[data-dekl-info]"); info.textContent = "Zapisuję…";
+      try { const r = await call("orgDeklaracja", { t, akceptuje: true }); if (!r.ok) { info.textContent = r.error; dkb.disabled = false; return; } S.o = null; render(); load(); }
+      catch (_) { info.textContent = "Brak połączenia. Spróbuj za chwilę."; dkb.disabled = false; }
+    });
     root.querySelectorAll("[data-of]").forEach((b) => b.addEventListener("click", () => { S.f.tryb = b.dataset.of; render(); }));
     const oq = root.querySelector("[data-oq]");
     if (oq) oq.addEventListener("input", () => { S.f.q = oq.value; clearTimeout(S.timer); S.timer = setTimeout(() => { render(); const n = root.querySelector("[data-oq]"); n.focus(); n.setSelectionRange(n.value.length, n.value.length); }, 250); });
   }
 
+  function load() {
+    call("orgList", { t }).then((r) => {
+      S.o = r;
+      if (!r.ok && /tylko dla organizatorów|nieznany link/.test(r.error || "")) { try { localStorage.removeItem("sdm2027-org"); } catch (_) {} }
+      render();
+    }).catch(() => { S.o = { ok: false, error: "Brak połączenia. Sprawdź internet i odśwież stronę." }; render(); });
+  }
   render();
-  if (t) call("orgList", { t }).then((r) => {
-    S.o = r;
-    if (!r.ok) { try { localStorage.removeItem("sdm2027-org"); } catch (_) {} }
-    render();
-  }).catch(() => { S.o = { ok: false, error: "Brak połączenia. Sprawdź internet i odśwież stronę." }; render(); });
+  if (t) load();
 }
