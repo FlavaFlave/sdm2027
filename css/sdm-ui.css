@@ -373,3 +373,21 @@ html.sdm-embed .hero .pg-link{display:none}
 .ad-etap-calosc{background:#e3f0dc;color:#2d5a23}.ad-etap-termin{background:#e8f0f7;color:#1e3a66}.ad-etap-zalegla{background:#f8e1df;color:#7a1420}.ad-etap-nic{background:#f3efe6;color:#6b6457}
 .ad-cenarob{width:8em;font:inherit;padding:4px 8px;border:1px solid var(--line,#ccc);border-radius:8px}
 .ad-obce{margin-top:12px}
+/* Strona organizatorów: nowy układ, osadzenie i Zadania */
+html.org-embed #tabs,html.org-embed .tabs{display:none}
+html.org-embed body:not([data-orgtab="przeglad"]) .hero{display:none}
+html.org-only .hero,html.org-only #tabs,html.org-only .tabs,html.org-only footer{display:none}
+.subpanel+.subpanel{border-top:1px solid rgba(16,25,41,.12);margin-top:28px;padding-top:8px}
+details.task{border:1px solid rgba(16,25,41,.14);border-radius:12px;background:#fff;margin:8px 0;padding:0}
+details.task>summary{list-style:none;display:grid;grid-template-columns:14px 1fr auto auto auto;gap:6px 12px;align-items:center;padding:12px 14px;cursor:pointer}
+details.task>summary::-webkit-details-marker{display:none}
+.task-dot{width:10px;height:10px;border-radius:50%;background:#c9c1b0}
+details.task.is-late .task-dot{background:#7a1420}details.task.is-soon .task-dot{background:#d9a21b}details.task.is-done .task-dot{background:#4b8a3c}
+details.task.is-done .task-t{text-decoration:line-through;color:#7d776b}
+.task-t{font-weight:700}.task-who,.task-when{font-size:.88rem;color:#5b5548;white-space:nowrap}
+.task-body{padding:0 16px 14px 40px}
+details.task[open]>summary{border-bottom:1px solid rgba(16,25,41,.08)}
+@media(max-width:640px){details.task>summary{grid-template-columns:14px 1fr auto}.task-who,.task-when{grid-column:2/3;white-space:normal}.task-body{padding-left:16px}}
+details.task.check-item{display:block;grid-template-columns:none}
+.ad-budzet{width:100%;height:min(1600px,85vh);border:1px solid var(--line,#ddd);border-radius:12px;background:#fff}
+#checklista #check-stats,#checklista #check-aggregates,#checklista #check-filters{display:none}

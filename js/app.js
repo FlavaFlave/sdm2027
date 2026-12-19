@@ -603,10 +603,40 @@ function renderCredits(places, meta) {
   $("#data-source-label").textContent = meta.source || "";
 }
 
+/* ── Nowy układ (DECYZJA 19.12): 6 zakładek zamiast 12. Budżet i wpłaty są w Administracji (?only=budzet),
+ * Uczestnicy w „Stanie grupy”. Stare adresy (#tab=japonia itd.) prowadzą do nowych zakładek. ── */
+const ONLY = new URLSearchParams(location.search).get("only") || "";
+const EMBED = window.top !== window;
+const TAB_ALIAS = { japonia: "trasa", korea: "trasa", kalendarz: "miejsce", kontakty: "miejsce", logistyka: "miejsce", zbiorka: "zbiorka-i-spiew", spiew: "zbiorka-i-spiew", uczestnicy: "przeglad", budzet: "przeglad" };
+(function restructure() {
+  const MERGE = [["trasa", ["japonia", "korea"]], ["miejsce", ["kalendarz", "kontakty", "logistyka"]], ["zbiorka-i-spiew", ["zbiorka", "spiew"]]];
+  MERGE.forEach(([id, parts]) => {
+    const first = document.getElementById(parts[0]);
+    if (!first || document.getElementById(id)) return;
+    const w = document.createElement("section");
+    w.id = id; w.className = "panel"; w.hidden = true;
+    first.before(w);
+    parts.forEach((pid) => { const el = document.getElementById(pid); if (!el) return; el.classList.remove("panel", "is-active"); el.classList.add("subpanel"); el.removeAttribute("hidden"); w.appendChild(el); });
+  });
+  const bar = document.getElementById("tabs");
+  if (bar) {
+    const old = [...bar.querySelectorAll(".tab")], anchor = old[0];
+    const html = [["przeglad", "Przegląd"], ["trasa", "Trasa"], ["miejsce", "Na miejscu"], ["decyzje", "Decyzje"], ["checklista", "Zadania"], ["zbiorka-i-spiew", "Zbiórka"]]
+      .map(([k, l], i) => `<button type="button" class="tab${i ? "" : " is-active"}" data-tab="${k}">${l}</button>`).join("");
+    if (anchor) anchor.insertAdjacentHTML("beforebegin", html);
+    old.forEach((b) => b.remove());
+  }
+  if (ONLY) document.documentElement.classList.add("org-only");
+  if (EMBED) document.documentElement.classList.add("org-embed");
+})();
+
 function initTabs(onShow) {
   const tabs = $$(".tab");
   const show = (id, write) => {
+    if (ONLY) id = ONLY;
+    else if (TAB_ALIAS[id]) id = TAB_ALIAS[id];
     if (!id || !document.getElementById(id)) id = "przeglad";
+    document.body.dataset.orgtab = id;
     tabs.forEach((t) => t.classList.toggle("is-active", t.dataset.tab === id));
     $$(".panel").forEach((p) => {
       const on = p.id === id;
@@ -907,10 +937,9 @@ async function main() {
     tab = id;
     if (write !== false) writeHash(tab, { choices, fujiOsob, people });
     requestAnimationFrame(() => {
-      if (id === "japonia") focusMap("map-jp", lastMapPlaces.jp);
-      else if (id === "korea") focusMap("map-kr", lastMapPlaces.kr);
+      if (id === "trasa") { focusMap("map-jp", lastMapPlaces.jp); focusMap("map-kr", lastMapPlaces.kr); }
       else if (id === "przeglad") focusMap("map-all", lastMapPlaces.all);
-      else if (id === "kontakty") focusMap("map-kt", lastMapPlaces.all);
+      else if (id === "miejsce") focusMap("map-kt", lastMapPlaces.all);
     });
   });
 

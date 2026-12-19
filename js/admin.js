@@ -203,6 +203,10 @@ async function loadFinanse() {
   } catch (e) { S.fin = { ok: false, error: e.message }; }
   if (S.tab === "finanse") render();
 }
+function orgUrl() {
+  let u = ""; try { u = localStorage.getItem("sdm2027-org-url") || ""; } catch (_) {}
+  return /org-[\w-]+\.html/.test(u) ? u.replace(/[?#].*$/, "") : "org-j14atsfq5n.html";
+}
 function orgJson() {
   let u = ""; try { u = localStorage.getItem("sdm2027-org-url") || ""; } catch (_) {}
   const m = u.match(/(org-[\w-]+)\.html/);
@@ -275,7 +279,9 @@ function renderFinanse() {
     </div>
     ${ev.filter((e) => e.kwota).length ? `<div class="pt-tablewrap"><table class="pt-table"><thead><tr><th>Data</th><th>Parafia</th><th>Typ</th><th>Status</th><th>Kwota</th></tr></thead><tbody>${ev.filter((e) => e.kwota).sort((a, b) => String(b.data).localeCompare(String(a.data))).map((e) => `<tr><td>${esc(e.data)}</td><td>${esc(e.parafia)}</td><td>${esc(e.typ)}</td><td>${esc(e.status)}</td><td>${zl(e.kwota)} zł</td></tr>`).join("")}</tbody></table></div>` : `<p class="muted">Żadne wydarzenie nie ma jeszcze wpisanej kwoty. Kwoty wpisuje się na stronie organizatorów, w zakładce Zbiórka.</p>`}`}
     ${potrzeba ? `<p>Razem wpłaty i zbiórka: <b>${zl(wplJad + zbSpiew + zbDat)} zł</b> z ${zl(potrzeba)} zł (${Math.round(((wplJad + zbSpiew + zbDat) / potrzeba) * 100)}%).</p>` : ""}
-    <p class="muted small">Pełny model kosztów (budżet pozycja po pozycji) przenoszę tutaj w następnej paczce, razem ze schowaniem danych strony organizatorów.</p>
+  </section>
+  <section class="pt-card"><div class="pt-gh"><h2>Budżet: model kosztów i wpłaty</h2><span class="muted small">przeniesione ze strony organizatorów</span></div>
+    <iframe class="ad-budzet" title="Budżet i wpłaty" src="${esc(orgUrl())}?embed=1&only=budzet" loading="lazy"></iframe>
   </section>`);
   app.querySelector("[data-freload]").addEventListener("click", () => { S.fin = null; render(); });
   const cr = app.querySelector("[data-cenarob]");

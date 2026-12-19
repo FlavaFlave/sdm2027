@@ -13,7 +13,7 @@ const ico = (id) => `<svg class="sdm-icon" aria-hidden="true"><use href="img/iko
 const GROUPS = {
   plan: [["plan", "Dzień po dniu"], ["mapa", "Mapa"], ["jadacy", "Kto jedzie"], ["spotkamy", "Kogo spotkamy"], ["ludzie", "Patron i święci"], ["posluchaj", "Posłuchaj Japonii"]],
   prep: [["przygotowanie", "Wszystko"], ["najwazniejsze", "Zasady"], ["przed", "Pakowanie"], ["kompendium", "Zachowanie"], ["zwroty", "Zwroty"], ["planeta", "Inna planeta"], ["awaryjna", "Pomoc"]],
-  org: [["organizacja", "Plan, koszty i decyzje"], ["koordynacja", "Stan grupy"], ["admin.html", "Administracja"]],
+  org: [["organizacja", "Przegląd"], ["organizacja-trasa", "Trasa"], ["organizacja-miejsce", "Na miejscu"], ["organizacja-decyzje", "Decyzje"], ["organizacja-zadania", "Zadania"], ["organizacja-zbiorka", "Zbiórka"], ["koordynacja", "Stan grupy"], ["admin.html", "Administracja"]],
 };
 const groupOf = (id) => Object.keys(GROUPS).find((g) => GROUPS[g].some(([k]) => k === id)) || "";
 const back = document.createElement("nav");
@@ -36,6 +36,7 @@ window.addEventListener("popstate", () => { viaHistory = true; });
 
 function keyOf(h) {
   if (!h || h === "#" || h === "#top") return "start";
+  if (/^#organizacja(-[\w-]+)?$/.test(h)) return "#organizacja";
   if (MODULES[h]) return h;
   let el = null; try { el = document.getElementById(decodeURIComponent(h.slice(1))); } catch (_) {}
   if (!el || !home.contains(el) || start.contains(el)) return "start";
@@ -63,7 +64,7 @@ async function route() {
   poster.hidden = !isStart || (document.body.classList.contains("st-member") && !WIDE.matches);
   start.hidden = !isStart;
   SECS.forEach((s) => s.classList.toggle("r-off", isStart || mod || "#" + s.id !== key));
-  const id = key.slice(1), grp = isStart ? "" : groupOf(id);
+  const id = key === "#organizacja" ? (h.slice(1) || "organizacja") : key.slice(1), grp = isStart ? "" : groupOf(id);
   drawTabs(grp, id);
   back.hidden = isStart || !!mod || !!grp;
   back.innerHTML = `<a class="sdm-wrap" href="#top">${ico("sdm-back")}<span>Start</span></a>`;
@@ -78,10 +79,11 @@ async function route() {
   else if (!isStart && !mod && h && "#" + id !== h) { const el = document.getElementById(decodeURIComponent(h.slice(1))); if (el) el.scrollIntoView(); }
   else window.scrollTo(0, 0);
   lastKey = key;
+  if (key === "#organizacja" && mounted[key]) { orgTab(id); return; }
   if (mod && !mounted[key]) {
     mounted[key] = true;
     const { call, t } = await context();
-    if (key === "#organizacja") { mountOrg(); return; }
+    if (key === "#organizacja") { mountOrg(id); return; }
     if (key === "#jadacy") { const { mountJadacy } = await import("./jadacy.js"); mountJadacy($("#ja-root"), call, t); return; }
     if (key === "#spiewanki") { const { mountSpiewanki } = await import("./spiewanki.js"); mountSpiewanki($("#sp-root"), call, t); }
     else { const { mountKoordynacja } = await import("./koordynacja.js"); mountKoordynacja($("#ko-root"), call, t); }
@@ -90,13 +92,23 @@ async function route() {
 window.addEventListener("hashchange", route);
 
 /* ── Plan, koszty i decyzje: dotychczasowa strona organizatorów jako widok tej strony (osadzona, z własnymi zakładkami) ── */
-function mountOrg() {
+const ORG_PANEL = { organizacja: "przeglad", "organizacja-trasa": "trasa", "organizacja-miejsce": "miejsce", "organizacja-decyzje": "decyzje", "organizacja-zadania": "checklista", "organizacja-zbiorka": "zbiorka-i-spiew" };
+function orgTab(id) {
+  const f = $("#org-root iframe"), panel = ORG_PANEL[id] || "przeglad";
+  if (!f) return;
+  try {
+    const w = f.contentWindow, b = w.document.querySelector(`.tab[data-tab="${panel}"]`);
+    if (b) { b.click(); w.scrollTo(0, 0); return; }
+  } catch (_) {}
+  f.src = f.src.replace(/#.*$/, "") + "#tab=" + panel;
+}
+function mountOrg(id) {
   const root = $("#org-root"), url = ls("sdm2027-org-url");
   if (!url || ls("sdm2027-org") !== "1") {
     root.innerHTML = `<div class="sdm-wrap st-block"><h2 class="sdm-title">Plan, koszty i decyzje</h2><p class="sdm-text">Ta część jest dla organizatorów. Wejdź raz do <a href="portal.html">Moich spraw</a> swoim osobistym linkiem z maila, a pojawi się tutaj.</p></div>`;
     return;
   }
-  root.innerHTML = `<iframe class="st-orgframe" title="Plan, koszty i decyzje" src="${esc(url)}${url.includes("?") ? "&" : "?"}embed=1"></iframe>`;
+  root.innerHTML = `<iframe class="st-orgframe" title="Organizacja" src="${esc(url)}${url.includes("?") ? "&" : "?"}embed=1#tab=${ORG_PANEL[id] || "przeglad"}"></iframe>`;
 }
 
 /* ── Start rozpoznanego uczestnika (bez zapytań do serwera: dane z ostatniej wizyty w Moich sprawach) ── */

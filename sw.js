@@ -1,5 +1,5 @@
 /* Offline dla strony jadących: sieć najpierw, a bez internetu — ostatnia zapisana wersja. */
-const CACHE = "sdm2027-pielgrzym-v91";
+const CACHE = "sdm2027-pielgrzym-v92";
 const CORE = [
   "./", "index.html", "css/style.css", "css/pielgrzym.css",
   "js/pielgrzym.js", "js/util.js", "js/cost.js", "js/details.js", "js/checks.js", "js/tiles.js", "js/icons.js", "js/maps.js", "js/ambient.js", "js/soundcloud.js", "js/tarcza.js", "js/spiewanki.js", "css/spiewanki.css", "js/koordynacja.js", "js/jadacy.js", "js/shell.js", "js/start.js", "data/historie.json", "css/sdm-ui.css", "css/fonts.css", "img/ikony.svg", "fonts/lato-latin-400-normal.woff2", "fonts/lato-latin-700-normal.woff2", "fonts/source-serif-4-latin-700-normal.woff2", "img/tarcza.png", "kolbe.html", "swieci.html", "tarcza.html",

@@ -175,12 +175,17 @@ export function renderChecklist(items, meta) {
 
   const board = $("#check-list-board");
   if (!board) return;
+  // Zadania: grupy wg pilności (po terminie, najbliższe 3 tygodnie, później, bez terminu, zrobione), w środku wg terminu.
+  const bucket = (it) => { const done = !!(it.zrobione || it.status === "zrobione" || it.status === "nie dotyczy"); if (done) return "Zrobione"; const u = urgency(it, today); return u === "late" ? "Po terminie" : u === "soon" ? "Najbliższe 3 tygodnie" : it.termin ? "Później" : "Bez terminu"; };
+  const ORDER = ["Po terminie", "Najbliższe 3 tygodnie", "Później", "Bez terminu", "Zrobione"];
   const groups = [];
   const seen = new Map();
-  vis.forEach((it) => {
-    if (!seen.has(it.kat)) { seen.set(it.kat, []); groups.push(it.kat); }
-    seen.get(it.kat).push(it);
+  [...vis].sort((a, b) => String(a.termin || "9999").localeCompare(String(b.termin || "9999"))).forEach((it) => {
+    const k = bucket(it);
+    if (!seen.has(k)) seen.set(k, []);
+    seen.get(k).push(it);
   });
+  ORDER.forEach((k) => { if (seen.has(k)) groups.push(k); });
   board.innerHTML = groups.map((kat) => {
     const cards = seen.get(kat).map((it) => {
       const urg = urgency(it, today);
@@ -198,10 +203,12 @@ export function renderChecklist(items, meta) {
         ? `<ul class="comment-log">${String(it.komentarz).split(/\n+/).filter(Boolean).map((c) => `<li>${escapeHtml(c)}</li>`).join("")}</ul>`
         : "";
       const zmieniono = it.zmieniono ? `<p class="changed">Ostatnia zmiana: ${escapeHtml(it.zmieniono)}</p>` : "";
-      return `<article class="${cls}">
-        <div class="when"><b>${escapeHtml(formatDatePL(it.termin))}</b>${escapeHtml(it.termin_etykieta || "")}</div>
-        <div>
+      const pelne = String(it.zadanie || "").replace(/\s*\([^)]*\)/g, "").trim(); const krotko = pelne.length > 80 ? pelne.slice(0, 80).replace(/\s+\S*$/, "") + "…" : pelne;
+      return `<details class="${cls} task">
+        <summary><span class="task-dot" aria-hidden="true"></span><span class="task-t">${escapeHtml(krotko)}</span><span class="task-who">${escapeHtml(osoba)}</span><span class="task-when">${escapeHtml(it.termin ? formatDatePL(it.termin) : "bez terminu")}</span>${badge(it, urg)}</summary>
+        <div class="task-body">
           <h4>${escapeHtml(it.zadanie)}</h4>
+          ${it.termin_etykieta ? `<p class="muted small">Termin: ${escapeHtml(it.termin_etykieta)}</p>` : ""}
           ${it.uwagi ? `<p class="note">${escapeHtml(it.uwagi)}</p>` : ""}
           ${agg}
           <div class="check-edit" data-id="${escapeHtml(it.id)}">
@@ -218,10 +225,9 @@ export function renderChecklist(items, meta) {
           </div>
           ${zmieniono}${it.lokalnie ? `<p class="changed">Zmiana zapisana tylko w tej przeglądarce.</p>` : ""}
         </div>
-        <div class="side">${badge(it, urg)}${soon}</div>
-      </article>`;
+      </details>`;
     }).join("");
-    return `<div class="check-group"><h3>${escapeHtml(kat)}</h3>${cards}</div>`;
+    return `<div class="check-group task-group"><h3>${escapeHtml(kat)} <span class="muted">(${seen.get(kat).length})</span></h3>${cards}</div>`;
   }).join("") || `<p class="muted">Brak pozycji w tym filtrze.</p>`;
   if (!board.dataset.bound) {
     board.dataset.bound = "1";

@@ -57,7 +57,7 @@ function build() {
     const isAdm = /admin\.html$/.test(location.pathname);
     const t = document.createElement("nav");
     t.className = "st-tabs"; t.setAttribute("aria-label", "Zakładki");
-    const tl = [[P + "#organizacja", "Plan, koszty i decyzje", !isAdm], [P + "#koordynacja", "Stan grupy", false], ["admin.html", "Administracja", isAdm]];
+    const tl = [[P + "#organizacja", "Przegląd", !isAdm], [P + "#organizacja-trasa", "Trasa", false], [P + "#organizacja-miejsce", "Na miejscu", false], [P + "#organizacja-decyzje", "Decyzje", false], [P + "#organizacja-zadania", "Zadania", false], [P + "#organizacja-zbiorka", "Zbiórka", false], [P + "#koordynacja", "Stan grupy", false], ["admin.html", "Administracja", isAdm]];
     t.innerHTML = `<div class="sdm-wrap sdm-tabs">${tl.map(([h, l, on]) => `<a href="${h}"${on ? ' aria-current="page"' : ""}>${l}</a>`).join("")}</div>`;
     top.after(t);
   }
