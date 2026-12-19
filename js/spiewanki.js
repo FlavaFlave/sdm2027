@@ -136,15 +136,12 @@ function render() {
   const up = (d.wydarzenia || []).filter((w) => w.data >= todayIso());
   const taken = all.filter((p) => p.zgl.length).length, mine = all.filter((p) => p.zgl.some((z) => z.ja));
   const chip = (v, t) => `<button type="button" class="sp-chip${S.f.tryb === v ? " on" : ""}" data-tryb="${v}">${t}</button>`;
+  const next = up[0];
   S.root.innerHTML = `<section class="sp-box">
       <div class="sp-gh"><h2>Śpiewanki</h2><button type="button" class="sp-link" data-reload>odśwież</button></div>
-      ${S.anon ? `<p class="sp-login">Żeby zapisać się przy parafii i zobaczyć, kto już się kontaktuje, wejdź raz na stronę przez <b>swój osobisty link z maila</b> (ten od portalu). Potem wystarczy kliknąć „Śpiewanki”.</p>` : ""}
-      <p class="muted">Szukamy parafii, w których zaśpiewamy na Mszy i opowiemy o pielgrzymce. Jeśli znasz proboszcza, kogoś ze wspólnoty albo możesz zadzwonić, kliknij „Pomogę z tą parafią”. Inni zobaczą, że ktoś już się tym zajmuje, i nie będą dzwonić drugi raz. Te same dane widzą organizatorzy.</p>
-      <div class="sp-sum"><div><b>${up.length}</b><span>najbliższych terminów</span></div><div><b>${taken}</b><span>parafii z kontaktem</span></div>${S.anon ? "" : `<div><b>${mine.length}</b><span>moich parafii</span></div>`}<div><b>${all.length}</b><span>parafii na liście</span></div></div>
-      ${up.length ? `<h3>Kalendarz śpiewanek</h3><ul class="sp-cal">${up.slice(0, 12).map((w) => `<li><b>${escapeHtml(plDate(w.data))}${w.godzina ? ", " + escapeHtml(w.godzina) : ""}</b> · ${escapeHtml(w.parafia)}${w.miejscowosc ? ", " + escapeHtml(w.miejscowosc) : ""} <span class="muted small">${escapeHtml(w.typ)} · ${escapeHtml(w.status)}</span>${w.notatka ? `<br><span class="small">${escapeHtml(w.notatka)}</span>` : ""}</li>`).join("")}</ul>` : ""}
-    </section>
-    <section class="sp-box">
-      <div class="sp-filt"><input type="search" placeholder="Szukaj: parafia, miejscowość, dekanat, ulica, proboszcz" value="${escapeHtml(S.f.q)}" data-q>
+      ${S.anon ? `<p class="sp-login">Żeby zapisać się przy parafii i zobaczyć, kto już się kontaktuje, wejdź raz na stronę przez <b>swój osobisty link z maila</b> (ten od Moich spraw). Potem wystarczy kliknąć „Śpiewanki”.</p>` : ""}
+      ${next ? `<p class="sp-next">Najbliżej: <b>${escapeHtml(plDate(next.data))}${next.godzina ? ", " + escapeHtml(next.godzina) : ""}</b> · ${escapeHtml(next.parafia)}${next.miejscowosc ? ", " + escapeHtml(next.miejscowosc) : ""}</p>` : ""}
+      <div class="sp-filt"><input type="search" placeholder="Znajdź parafię: nazwa, miejscowość, dekanat, ulica, proboszcz" value="${escapeHtml(S.f.q)}" data-q>
         <div>${chip("", "Wszystkie")}${S.anon ? "" : chip("wolne", "Nikt się nie zgłosił") + chip("kontakt", "Ktoś się kontaktuje") + chip("moje", "Moje")}
           <select data-diec><option value="">obie diecezje</option><option value="warszawska"${S.f.diec === "warszawska" ? " selected" : ""}>warszawska</option><option value="warszawsko-praska"${S.f.diec === "warszawsko-praska" ? " selected" : ""}>warszawsko-praska</option></select>
           <select data-sort><option value="ranking">najwyższy ranking</option><option value="odl"${S.f.sort === "odl" ? " selected" : ""}>najbliżej św. Zygmunta</option><option value="potencjal"${S.f.sort === "potencjal" ? " selected" : ""}>potencjał zbiórki</option></select></div></div>
@@ -153,6 +150,12 @@ function render() {
       <p class="muted small">Pokazuję ${Math.min(list.length, S.limit)} z ${list.length}. Na mapie: złote = ktoś się kontaktuje, ★ = św. Zygmunta, obwódka = jest termin.</p>
       <div class="sp-list">${list.slice(0, S.limit).map((p) => cardHtml(p, evMap[p.id])).join("") || `<p class="muted">Nic nie pasuje do wyszukiwania.</p>`}</div>
       ${list.length > S.limit ? `<p><button type="button" class="sp-chip" data-more>Pokaż kolejne 40</button></p>` : ""}
+    </section>
+    <section class="sp-box">
+      <h3>O co chodzi</h3>
+      <p class="muted">Szukamy parafii, w których zaśpiewamy na Mszy i opowiemy o pielgrzymce. Jeśli znasz proboszcza, kogoś ze wspólnoty albo możesz zadzwonić, kliknij „Pomogę z tą parafią”. Inni zobaczą, że ktoś już się tym zajmuje. Te same dane widzą organizatorzy.</p>
+      <div class="sp-sum"><div><b>${up.length}</b><span>najbliższych terminów</span></div><div><b>${taken}</b><span>parafii z kontaktem</span></div>${S.anon ? "" : `<div><b>${mine.length}</b><span>moich parafii</span></div>`}<div><b>${all.length}</b><span>parafii na liście</span></div></div>
+      ${up.length ? `<h3>Kalendarz śpiewanek</h3><ul class="sp-cal">${up.slice(0, 12).map((w) => `<li><b>${escapeHtml(plDate(w.data))}${w.godzina ? ", " + escapeHtml(w.godzina) : ""}</b> · ${escapeHtml(w.parafia)}${w.miejscowosc ? ", " + escapeHtml(w.miejscowosc) : ""} <span class="muted small">${escapeHtml(w.typ)} · ${escapeHtml(w.status)}</span>${w.notatka ? `<br><span class="small">${escapeHtml(w.notatka)}</span>` : ""}</li>`).join("")}</ul>` : ""}
     </section>`;
   S._list = list;
   drawMap(list, evMap);

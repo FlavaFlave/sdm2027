@@ -1,0 +1,154 @@
+// Wspólna rama wszystkich stron jadących: nagłówek (telefon), górna nawigacja (komputer), dolny pasek i ekran „Więcej”.
+// Jedna lista pozycji, ta sama kolejność dla każdej roli. Uprawnień tu nie ma: dane chroni serwer,
+// a pozycje Organizacji tylko się pokazują, gdy przeglądarka zna link osoby z rolą.
+const isIndex = !!document.getElementById("pg-view-home");
+const P = isIndex ? "" : "./";
+const SPRITE = "img/ikony.svg";
+const AUG = (() => { const t = new Date(); return t.getFullYear() * 10000 + (t.getMonth() + 1) * 100 + t.getDate() >= 20270725; })();
+const ls = (k) => { try { return localStorage.getItem(k) || ""; } catch (_) { return ""; } };
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const ico = (id, cls = "sdm-icon") => `<svg class="${cls}" aria-hidden="true" focusable="false"><use href="${SPRITE}#${id}"></use></svg>`;
+
+const NAV = [
+  { k: "start", label: "Start", href: P + "#top", icon: "sdm-start" },
+  { k: "plan", label: "Plan", href: P + "#plan", icon: "sdm-plan" },
+  AUG ? { k: "pomoc", label: "Pomoc", href: P + "#awaryjna", icon: "sdm-help" } : { k: "spiew", label: "Śpiewanki", href: P + "#spiewanki", icon: "sdm-music" },
+  { k: "moje", label: "Moje sprawy", href: "portal.html", icon: "sdm-user" },
+  { k: "more", label: "Więcej", icon: "sdm-menu", button: true },
+];
+const PLAN_HASH = ["#plan", "#mapa", "#dni"];
+
+function current() {
+  const p = location.pathname;
+  if (/portal\.html$/.test(p)) return "moje";
+  if (/(kolbe|swieci|tarcza)\.html$/.test(p)) return "more";
+  if (!isIndex) return "";
+  const h = location.hash;
+  if (h === "#spiewanki") return AUG ? "more" : "spiew";
+  if (h === "#koordynacja") return "more";
+  if (h === "#awaryjna" && AUG) return "pomoc";
+  if (PLAN_HASH.includes(h)) return "plan";
+  return "start";
+}
+
+function navItems(cls) {
+  return NAV.map((n) => n.button
+    ? `<button type="button" class="${cls}-more" data-more aria-expanded="false" aria-controls="sdm-more">${ico(n.icon)}<span>${n.label}</span></button>`
+    : `<a href="${n.href}" data-k="${n.k}">${ico(n.icon)}<span>${n.label}</span></a>`).join("");
+}
+
+function build() {
+  const b = document.body;
+  b.classList.add("sdm-ui");
+  const mast = document.createElement("header");
+  mast.className = "sdm-mast";
+  mast.innerHTML = `<a class="sdm-brand-m" href="${P}#top"><img src="img/tarcza-192.png" alt="" width="27" height="36"><span>ŚDM 2027</span></a><span class="sdm-help">Japonia i Korea</span>`;
+  const top = document.createElement("nav");
+  top.className = "sdm-topnav";
+  top.setAttribute("aria-label", "Nawigacja główna");
+  top.innerHTML = `<a class="sdm-brand" href="${P}#top"><img src="img/tarcza-192.png" alt="" width="36" height="48"><span>ŚDM Seul 2027</span></a>` + navItems("sdm-topnav");
+  const dock = document.createElement("nav");
+  dock.className = "sdm-dock";
+  dock.setAttribute("aria-label", "Nawigacja główna");
+  dock.innerHTML = navItems("sdm-dock");
+  const more = document.createElement("div");
+  more.className = "sdm-more"; more.id = "sdm-more"; more.hidden = true;
+  more.setAttribute("role", "dialog"); more.setAttribute("aria-modal", "true"); more.setAttribute("aria-labelledby", "sdm-more-t");
+  b.prepend(top); b.prepend(mast);
+  b.append(more, dock);
+  mark();
+  window.addEventListener("hashchange", mark);
+  document.querySelectorAll("[data-more]").forEach((x) => x.addEventListener("click", () => (more.hidden ? openMore(x) : closeMore())));
+}
+
+function mark() {
+  const k = current();
+  document.querySelectorAll(".sdm-dock [data-k], .sdm-topnav [data-k]").forEach((a) => {
+    if (a.dataset.k === k) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+  });
+  document.querySelectorAll("[data-more]").forEach((x) => (k === "more" && document.getElementById("sdm-more").hidden ? x.setAttribute("aria-current", "page") : x.removeAttribute("aria-current")));
+  document.body.classList.toggle("sdm-home", isIndex && k === "start");
+}
+
+function moreHtml() {
+  const T = ls("sdm2027-portal-t"), org = T && ls("sdm2027-org") === "1", orgUrl = ls("sdm2027-org-url");
+  const amb = document.getElementById("amb-toggle");
+  const row = (href, label, icon, sub, cls = "") => `<a class="sdm-row ${cls}" href="${esc(href)}">${icon ? ico(icon) : ""}<span>${label}${sub ? `<span class="sdm-help">${sub}</span>` : ""}</span>${ico("sdm-more")}</a>`;
+  const g = (t, rows) => rows.filter(Boolean).length ? `<p class="sdm-kicker">${t}</p>${rows.filter(Boolean).join("")}` : "";
+  const soundOn = ls("sdm2027-dzwiek") !== "off";
+  return `<div class="sdm-more-in">
+    <div class="sdm-more-head"><h2 class="sdm-title" id="sdm-more-t">Więcej</h2><button type="button" class="sdm-icon-btn" data-close aria-label="Zamknij">${ico("sdm-close")}</button></div>
+    ${g("Pielgrzymka", [
+      row(P + "#awaryjna", "Pomoc w nagłej sytuacji", "sdm-help", "", "sdm-row--alert"),
+      row(P + "#przed", "Przygotowanie", "sdm-file", "Pakowanie, dokumenty i zwyczaje"),
+      AUG ? row(P + "#spiewanki", "Śpiewanki", "sdm-music") : "",
+      row("kolbe.html", "Śladami św. Maksymiliana", "", "Patron naszej pielgrzymki"),
+      row("swieci.html", "Święci Japonii i Korei", ""),
+      row("tarcza.html", "Znaczenie tarczy", ""),
+      row(P + "#spotkamy", "Kogo spotkamy", ""),
+    ])}
+    ${g("Japonia i Korea", [
+      row(P + "#najwazniejsze", "Najważniejsze przed wyjazdem", ""),
+      row(P + "#planeta", "Inna planeta", ""),
+      row(P + "#kompendium", "Jak się zachować", ""),
+      row(P + "#zwroty", "Zwroty", ""),
+      row(P + "#posluchaj", "Posłuchaj Japonii", "sdm-audio"),
+    ])}
+    ${g("Organizacja", org ? [
+      row(P + "#koordynacja", "Koordynacja", "", "Stan grupy i sprawy organizacyjne"),
+      orgUrl ? row(orgUrl, "Budżet, checklista i zbiórka", "", "Dawna strona organizatorów") : "",
+      row("admin.html", "Administracja", "sdm-lock", "Logowanie kontem Google, 4 osoby"),
+    ] : [])}
+    ${g("Twoje urządzenie", [
+      amb ? `<button type="button" class="sdm-row" data-sound>${ico("sdm-audio")}<span>Dźwięki Japonii</span><span class="sdm-val">${soundOn ? "Włączone" : "Wyłączone"}</span></button>` : "",
+      T ? `<button type="button" class="sdm-row" data-out>${ico("sdm-logout")}<span>Wyloguj / To nie ja<span class="sdm-help">Usuwa Twój link z tego urządzenia</span></span></button>` : "",
+    ])}
+  </div>`;
+}
+
+let opener = null, pushed = false;
+function openMore(from) {
+  const m = document.getElementById("sdm-more");
+  opener = from || null;
+  m.innerHTML = moreHtml();
+  m.hidden = false;
+  document.body.classList.add("sdm-more-open");
+  document.querySelectorAll("[data-more]").forEach((x) => { x.setAttribute("aria-expanded", "true"); x.removeAttribute("aria-current"); });
+  try { history.pushState({ sdmMore: 1 }, ""); pushed = true; } catch (_) { pushed = false; }
+  m.querySelector("[data-close]").addEventListener("click", () => closeMore());
+  m.querySelectorAll("a.sdm-row").forEach((a) => a.addEventListener("click", () => closeMore(true)));
+  const s = m.querySelector("[data-sound]");
+  if (s) s.addEventListener("click", () => {
+    const amb = document.getElementById("amb-toggle"); if (amb) amb.click();
+    setTimeout(() => { s.querySelector(".sdm-val").textContent = ls("sdm2027-dzwiek") !== "off" ? "Włączone" : "Wyłączone"; }, 60);
+  });
+  const o = m.querySelector("[data-out]");
+  if (o) o.addEventListener("click", () => {
+    ["sdm2027-portal-t", "sdm2027-org", "sdm2027-org-url"].forEach((k) => { try { localStorage.removeItem(k); } catch (_) {} });
+    location.href = isIndex ? location.pathname : "./";
+  });
+  m.querySelector("[data-close]").focus();
+}
+function closeMore(byLink) {
+  const m = document.getElementById("sdm-more");
+  if (m.hidden) return;
+  m.hidden = true; m.innerHTML = "";
+  document.body.classList.remove("sdm-more-open");
+  document.querySelectorAll("[data-more]").forEach((x) => x.setAttribute("aria-expanded", "false"));
+  if (pushed) { pushed = false; if (byLink) { try { history.replaceState(null, ""); } catch (_) {} } else history.back(); }
+  mark();
+  if (!byLink && opener) opener.focus();
+}
+window.addEventListener("popstate", () => { const m = document.getElementById("sdm-more"); if (m && !m.hidden) { pushed = false; closeMore(); } });
+document.addEventListener("keydown", (e) => {
+  const m = document.getElementById("sdm-more");
+  if (!m || m.hidden) return;
+  if (e.key === "Escape") closeMore();
+  if (e.key === "Tab") {
+    const f = [...m.querySelectorAll("a,button")]; if (!f.length) return;
+    if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f.at(-1).focus(); }
+    else if (!e.shiftKey && document.activeElement === f.at(-1)) { e.preventDefault(); f[0].focus(); }
+  }
+});
+
+build();

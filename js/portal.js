@@ -1,5 +1,5 @@
 /**
- * „Jadę”: prywatna część uczestnika (dawniej portal). Logowanie osobistym linkiem (#t=kod), potwierdzenie danych,
+ * „Moje sprawy”: prywatna część uczestnika (dawniej portal). Logowanie osobistym linkiem (#t=kod), potwierdzenie danych,
  * braki, wgrywanie plików. Dane trzyma skrypt Portal.gs w arkuszu organizatorów.
  */
 import { escapeHtml } from "./util.js";
@@ -62,7 +62,7 @@ window.addEventListener("hashchange", () => { if (/t=[A-Za-z0-9]{20,}/.test(loca
 function renderLogin(msg) {
   app.innerHTML = `
     <section class="pt-card">
-      <p class="kicker pt-priv">Jadę · prywatne</p>
+      <p class="kicker pt-priv">Moje sprawy · prywatne</p>
       <h1>Twój osobisty link</h1>
       <p>Do portalu wchodzi się z linku, który dostajesz mailem. Wpisz adres, który podałeś przy zapisie, a wyślemy Ci go jeszcze raz.</p>
       ${msg ? `<p class="pt-msg">${escapeHtml(msg)}</p>` : ""}
@@ -304,7 +304,7 @@ function render() {
     ${groups}`;
   app.innerHTML = `
     <section class="pt-hello">
-      <p class="kicker pt-priv">Jadę · prywatne</p>
+      <p class="kicker pt-priv">Moje sprawy · prywatne</p>
       <h1>Cześć${data.imie ? ", " + escapeHtml(data.imie) : ""}!</h1>
       <p class="pt-priv-note">Tu są tylko Twoje sprawy. Inni jadący ich nie widzą.</p>
       <nav class="pt-tabs" role="tablist">

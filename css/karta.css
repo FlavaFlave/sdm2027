@@ -35,7 +35,7 @@ body.kp-open{overflow:hidden}
 .kp-fr{display:grid;grid-template-columns:30mm 1fr;gap:4mm;align-items:start}
 .kp-foto{width:30mm;height:38mm;border:1px solid #d8cfbf;background:#f6f1e7;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .kp-foto img{width:100%;height:100%;object-fit:cover}
-.kp-name{font-family:"Cormorant Garamond",serif;font-weight:700;font-size:17pt;line-height:1.05;margin:0 0 1.5mm}
+.kp-name{font-family:"Source Serif 4",serif;font-weight:700;font-size:17pt;line-height:1.05;margin:0 0 1.5mm}
 .kp-sub{margin:0;font-size:8pt;font-weight:700}
 .kp-minor{margin:1.5mm 0 0;font-weight:900;color:#a3303a;font-size:7pt}
 .kp-help{margin-top:5mm;border:2px solid #101929;border-radius:3mm;padding:3mm}

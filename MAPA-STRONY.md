@@ -1,4 +1,4 @@
-# Mapa strony ŚDM 2027 (stan 19.12.2026, paczka 58)
+# Mapa strony ŚDM 2027 (stan 19.12.2026, paczka 59b)
 
 Jedno miejsce, z którego wiadomo, co gdzie jest. Aktualizować przy każdej większej zmianie.
 
@@ -6,8 +6,8 @@ Jedno miejsce, z którego wiadomo, co gdzie jest. Aktualizować przy każdej wi�
 
 | Strona | Dla kogo | Wejście | Co zawiera |
 |---|---|---|---|
-| `index.html` | jadący, rodzice, publicznie | adres strony | plan dzień po dniu, mapa, kompendium, „Gdzie śpiewamy”, zwroty, muzyka. Ma **widoki** w tej samej stronie (ten sam pasek i menu): strona główna, **#spiewanki** = „Śpiewam” (mapa parafii, wyszukiwarka, kto się kontaktuje) i **#koordynacja** (stan formalności grupy; dane daje serwer tylko osobom z rolą organizatora, pozycja w menu widoczna tylko u nich). Logo „ŚDM 2027” wraca do strony głównej. |
-| `portal.html` = **„Jadę”** | każdy uczestnik osobno | osobisty link z maila `#t=…` (kod zostaje w przeglądarce) | prywatne, tylko własne sprawy: Moja karta (karta, mój wyjazd, grupa, dokumenty, kontakty), Formalności (dane, pliki, zgody). Link rodzica `#r=…`: zgody za niepełnoletniego. |
+| `index.html` | jadący, rodzice, publicznie | adres strony | plan dzień po dniu, mapa, kompendium, „Gdzie śpiewamy”, zwroty, muzyka. Ma **widoki** w tej samej stronie (ten sam pasek i menu): strona główna, **#spiewanki** = „Śpiewanki” (mapa parafii, wyszukiwarka, kto się kontaktuje) i **#koordynacja** (stan formalności grupy; dane daje serwer tylko osobom z rolą organizatora, pozycja w menu widoczna tylko u nich). Logo „ŚDM 2027” wraca do strony głównej. |
+| `portal.html` = **„Moje sprawy”** | każdy uczestnik osobno | osobisty link z maila `#t=…` (kod zostaje w przeglądarce) | prywatne, tylko własne sprawy: Moja karta (karta, mój wyjazd, grupa, dokumenty, kontakty), Formalności (dane, pliki, zgody). Link rodzica `#r=…`: zgody za niepełnoletniego. |
 | `admin.html` | Jakub, Artur, Robert, ks. Wojtek | logowanie kontem Google z listy | pełne dane, edycja, status wyjazdu (Jakub i Artur), eksporty, karty zbiorczo, ustawienia, rejestr wglądu |
 | `org-j14atsfq5n.html` | organizatorzy | znajomość adresu; zapis wymaga imienia i kodu organizatorów | 12 zakładek: przegląd, Japonia, Korea, decyzje, hotele i kadra, uczestnicy, budżet i wpłaty, checklista, kościoły i noclegi, Śpiew i parafie, Zbiórka, logistyka. Zapis wspólny przez Zapis.gs (od 19.12.2026). |
 | `kolbe.html`, `swieci.html`, `tarcza.html` | wszyscy | z menu | treści o patronie, świętych, tarczy |
@@ -18,7 +18,7 @@ Jedno miejsce, z którego wiadomo, co gdzie jest. Aktualizować przy każdej wi�
 | Skrypt | Arkusz | Konto | Kto z niego korzysta | Stan |
 |---|---|---|---|---|
 | `Portal.gs` | „ŚDM 2027 – dane osobowe (PRYWATNE)” (uczestnicy, kontakty, dokumenty, wpłaty, noclegi, rejestr wglądu) | prywatne Jakuba | portal, panel, karta, widok #spiewanki | **wdrożony** (`…UnHwA7r/exec`) |
-| `Portal.gs` (część Śpiewam) | „ŚDM 2027 — Zbiórka (dane osobowe, NIE udostępniać)” (Parafie, Wydarzenia, Osoby, Darczyńcy, Datki, Kontakty) | prywatne | widok #spiewanki | arkusz założony 19.12.2026; ten sam arkusz ma Zapis.gs (ZBIORKA_ID) |
+| `Portal.gs` (część Śpiewanki) | „ŚDM 2027 — Zbiórka (dane osobowe, NIE udostępniać)” (Parafie, Wydarzenia, Osoby, Darczyńcy, Datki, Kontakty) | prywatne | widok #spiewanki | arkusz założony 19.12.2026; ten sam arkusz ma Zapis.gs (ZBIORKA_ID) |
 | `Zapis.gs` | „ŚDM 2027 – dane strony organizatorów” + ten sam arkusz Zbiórka (właściwość ZBIORKA_ID) | prywatne Jakuba, osobny projekt w arkuszu organizatorów | strona organizatorów (zapis wspólny, kod organizatorów), strona główna pyta o zatwierdzone opcje planu | **wdrożony 19.12.2026** (`…CxNUOmp/exec`) |
 | `Panel.gs`, `Checklista.gs` | starsze rozwiązania | — | — | zastąpione przez panel i Zapis.gs |
 
@@ -27,8 +27,25 @@ Jedno miejsce, z którego wiadomo, co gdzie jest. Aktualizować przy każdej wi�
 
 ## Zasady
 - Dane osobowe tylko w prywatnych arkuszach, nigdy w repozytorium.
-- Jedna strona dla jadących (`index.html`) z widokami; „Jadę” to wyłącznie własne sprawy uczestnika, także organizatora.
+- Jedna strona dla jadących (`index.html`) z widokami; „Moje sprawy” to wyłącznie własne sprawy uczestnika, także organizatora.
 - Strona organizatorów i Śpiewam pracują na tym samym arkuszu Zbiórka. Portal.gs i Zapis.gs to dwa OSOBNE projekty w dwóch arkuszach; nigdy nie wklejać jednego w miejsce drugiego (oba mają doPost).
+
+## Wersja 1.0 (DECYZJA 19.12.2026)
+
+Nazwy rzeczownikowe: **Pielgrzymka · Przygotowanie · Śpiewanki · Kto jedzie · Moje sprawy**, dla organizatorów **Koordynacja**, dla 4 osób **Administracja**. Czasowniki tylko na przyciskach. Dolny pasek na telefonie: Start · Plan · Śpiewanki · Moje sprawy · Więcej; od 25.07.2027 Pomoc zastępuje Śpiewanki. Bez przełącznika ról, bez ról przewodnika i planisty, obecność na zbiórkach na papierze.
+
+| Paczka | Zakres | Stan |
+|---|---|---|
+| 59 | nazwy, dolny pasek, Śpiewanki z wyszukiwarką na górze, podpis patrona, „To nie ja / wyloguj” w menu | **zrobione** |
+| 59b | system wizualny (css/sdm-ui.css, img/ikony.svg), kroje lokalne Source Serif 4 + Lato (css/fonts.css, fonts/), wspólna rama js/shell.js: nagłówek, dolny pasek, górna nawigacja od 1024 px, ekran „Więcej”; na stronach index, portal, kolbe, swieci, tarcza | **zrobione** |
+| 59c | krótki Start, osobne widoki Plan i Przygotowanie, pas patrona, dźwięk jako wiersz | do zrobienia |
+| 60 | odzyskiwanie linku e-mailem i wymiana linku w Administracji już istniały (formularz „Wyślij mi link”, przyciski „Wyślij link” i „Nowy kod”); poprawione treści maili na „Moje sprawy” | **zrobione** (Portal.gs) |
+| 61 | strona organizatorów we wspólnej ramie, tożsamość z linku zamiast wspólnego kodu | do zrobienia |
+| 62 | plan w zakładce arkusza: status (potwierdzone / planowane / do potwierdzenia) dla wszystkich, szczegóły dla organizatorów, edycja 4 osoby | do zrobienia |
+| 63 | Moje sprawy: formalności osobno od listy przygotowań, „Do poprawy”, osobisty start | do zrobienia |
+| 64 | koszty i notatki z publicznego pliku organizatorów za skryptem | do zrobienia |
+| 65–67 | Koordynacja: Przegląd, Zadania, Stan grupy, Plan i logistyka, Finanse, Zbiórka; zapisy do Zbiórki przez jeden skrypt; zadania „Biorę to / Potrzebuję pomocy / Zrobione” | do zrobienia |
+| potem | pilotaż na 5 osobach, potem linki do wszystkich (po akceptacji ks. Prostko) | |
 
 ## Układ docelowy (DECYZJA 16.12.2026, wariant B)
 

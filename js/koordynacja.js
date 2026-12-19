@@ -22,7 +22,7 @@ export function mountKoordynacja(root, call, t) {
 
   function html() {
     const o = S.o;
-    if (!t) return head(`<h1>Koordynacja</h1><p>Wejdź najpierw do zakładki <a href="portal.html">Jadę</a> swoim osobistym linkiem z maila. Ta część otwiera się tylko osobom, którym organizatorzy przydzielili rolę.</p>`);
+    if (!t) return head(`<h1>Koordynacja</h1><p>Wejdź najpierw do zakładki <a href="portal.html">Moje sprawy</a> swoim osobistym linkiem z maila. Ta część otwiera się tylko osobom, którym organizatorzy przydzielili rolę.</p>`);
     if (!o) return head(`<h1>Koordynacja</h1><p class="muted">Wczytuję stan grupy…</p>`);
     if (!o.ok) return head(`<h1>Koordynacja</h1><p>${escapeHtml(o.error || "Nie udało się wczytać.")}</p>`);
     const f = S.f, q = f.q.trim().toLowerCase();
@@ -62,7 +62,7 @@ export function mountKoordynacja(root, call, t) {
         <div>${chip("lista", "Wszyscy")}${chip("braki", "Z brakami")}${chip("komplet", "Komplet")}${chip("paszport", "Paszport do wymiany")}${chip("nielogowani", "Nie logowali się")}</div>
       </div>
       <p class="muted small">Pokazuję ${pick.length}.</p>
-      <div class="pt-tablewrap"><table class="pt-table"><thead><tr><th>Osoba</th><th>Parafia</th><th>Wiek</th><th>Braki</th><th>Polisa</th><th>Grupa i opiekun</th><th>Jadę (portal)</th><th>Kontakt</th></tr></thead><tbody>${pick.map(row).join("")}</tbody></table></div>`);
+      <div class="pt-tablewrap"><table class="pt-table"><thead><tr><th>Osoba</th><th>Parafia</th><th>Wiek</th><th>Braki</th><th>Polisa</th><th>Grupa i opiekun</th><th>Moje sprawy</th><th>Kontakt</th></tr></thead><tbody>${pick.map(row).join("")}</tbody></table></div>`);
   }
 
   function render() {

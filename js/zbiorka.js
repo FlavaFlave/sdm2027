@@ -360,7 +360,7 @@ function editParafia(p = {}) {
       field({ k: "Status", type: "select", opts: STATUS_P }, p.Status || "kandydat"),
       field({ k: "Wspólnoty neokatechumenalne", hint: "TAK / liczba wspólnot / NIE — daje +3 w rankingu" }, p["Wspólnoty neokatechumenalne"]),
       `<div class="wide zb-parinfo"><p><strong>Kto się kontaktuje</strong> (wpisy jadących z portalu i organizatorów):</p>${zglHtml(p) || `<p class="muted">nikt jeszcze się nie zgłosił</p>`}</div>`,
-      `<div class="wide zb-parinfo"><p class="muted">Chcesz sam zgłosić kontakt do tej parafii? Zrób to w <a href="./#spiewanki" target="_blank" rel="noopener">Śpiewam</a> po wejściu swoim osobistym linkiem. Wtedy wszyscy jadący widzą, że to Ty, i wiedzą, z kim rozmawiać.</p></div>`,
+      `<div class="wide zb-parinfo"><p class="muted">Chcesz sam zgłosić kontakt do tej parafii? Zrób to w <a href="./#spiewanki" target="_blank" rel="noopener">Śpiewankach</a> po wejściu swoim osobistym linkiem. Wtedy wszyscy jadący widzą, że to Ty, i wiedzą, z kim rozmawiać.</p></div>`,
       field({ k: "Kontakt", wide: true, hint: "z kim rozmawialiśmy, kiedy oddzwonić" }, p.Kontakt),
       field({ k: "Uwagi", type: "textarea", wide: true, rows: 3, hint: "np. zgoda na zbiórkę przy wyjściu, która Msza, sala na wystawę AR" }, p.Uwagi),
     ].join(""), {

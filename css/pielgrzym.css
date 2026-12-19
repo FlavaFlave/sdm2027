@@ -337,7 +337,7 @@ body.tz-open { overflow: hidden; }
 .tz-dot { position: absolute; transform: translate(-50%, -50%); width: 30px; height: 30px; border-radius: 50%; border: 2px solid #fff8ea; background: #101929; color: #f1d27a; font: 900 13px/1 Lato, system-ui, sans-serif; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,.45); padding: 0; }
 .tz-dot.on { background: #a3303a; color: #fff; transform: translate(-50%, -50%) scale(1.25); }
 .tz-k { margin: 0 0 6px; color: #a3303a; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; font-size: .8rem; }
-.tz-desc h3 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.9rem; line-height: 1.05; margin: 2px 0 8px; }
+.tz-desc h3 { font-family: 'Source Serif 4', Georgia, serif; font-size: 1.9rem; line-height: 1.05; margin: 2px 0 8px; }
 .tz-desc p { line-height: 1.5; margin: 0 0 10px; }
 .tz-num { color: #6b6b6b; font-size: .85rem; margin: 0 !important; }
 .tz-list { margin: 14px 0 0; padding-left: 1.4rem; columns: 2; column-gap: 18px; font-size: .9rem; }
@@ -346,7 +346,7 @@ body.tz-open { overflow: hidden; }
 .tz-list button.on { font-weight: 900; color: #a3303a; }
 .tz-more { margin: 14px 0 0; font-weight: 700; }
 .tz-more a { color: #a3303a; }
-.tz-foot { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.2rem; margin: 14px 0 0; }
+.tz-foot { font-family: 'Source Serif 4', Georgia, serif; font-size: 1.2rem; margin: 14px 0 0; }
 .tz-foot em { color: #7a1420; }
 @media (max-width: 760px) {
   .tz { place-items: start center; padding: 8px; }
@@ -368,3 +368,13 @@ body.tz-open { overflow: hidden; }
 /* Ślady św. Maksymiliana w planie i na mapie */
 .kb-tag { display: inline-block; margin: 2px 0 4px; padding: 2px 9px; border: 1.5px solid #c9a24a; border-radius: 8px; font-size: .74rem; font-weight: 700; letter-spacing: .02em; color: #7a5a14; background: #fbf3df; line-height: 1.45; }
 .kb-tag a { color: inherit; text-decoration: none; }
+/* Paczka 59: patron w nagłówku, wylogowanie w menu, pięć skrótów w dolnym pasku */
+.pg-poster-patron { margin: .2rem 0 1rem; font: 400 .95rem Lato, sans-serif; color: #1b2a44; letter-spacing: .01em; }
+.pg-poster-patron a { color: #1b2a44; font-weight: 700; text-decoration: underline; text-decoration-color: rgba(27,42,68,.35); text-underline-offset: 3px; }
+.pg-poster-patron .pg-why { font-weight: 400; font-style: italic; color: #8a1c1c; white-space: nowrap; }
+.pg-menu-out { font-size: .88rem; opacity: .8; }
+@media (max-width: 760px) {
+  .pg-tabbar { grid-template-columns: repeat(5, 1fr) !important; }
+  .pg-tabbar [hidden] { display: none !important; }
+  .pg-tabbar a, .pg-tabbar button { font-size: .72rem !important; white-space: nowrap; }
+}
