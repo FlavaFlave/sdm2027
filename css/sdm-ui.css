@@ -274,3 +274,14 @@ a.st-task{display:flex;align-items:center;justify-content:space-between;gap:12px
   #st-me-body .st-task .sdm-btn{width:auto;display:inline-flex;min-width:16rem}
   #st-me-body .st-me-b .sdm-row{border-top:1px solid var(--line)}
 }
+/* Kafelki na Starcie i w Przygotowaniu */
+.st-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:4px}
+.st-tile{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-height:128px;padding:16px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);text-decoration:none;transition:border-color .15s,background-color .15s}
+.st-tile .sdm-icon{color:var(--wine);width:26px;height:26px;margin-bottom:4px}
+.st-tile b{font:700 1.0625rem/1.25 var(--serif)}
+.st-tile .sdm-help{font-size:.875rem}
+@media(hover:hover){.st-tile:hover{border-color:var(--ink);background:var(--tint)}}
+.st-discover .st-tiles{margin-top:16px}
+@media(min-width:768px){.st-tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.st-tile{min-height:140px;padding:20px 18px}}
+@media(min-width:1024px){.st-block .st-tiles{grid-template-columns:repeat(4,minmax(0,1fr))}.st-discover .st-tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:359px){.st-tiles{grid-template-columns:1fr}.st-tile{min-height:0}}
