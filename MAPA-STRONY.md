@@ -1,4 +1,4 @@
-# Mapa strony ŚDM 2027 (stan 16.12.2026, paczka 53)
+# Mapa strony ŚDM 2027 (stan 19.12.2026, paczka 58)
 
 Jedno miejsce, z którego wiadomo, co gdzie jest. Aktualizować przy każdej większej zmianie.
 
@@ -9,7 +9,7 @@ Jedno miejsce, z którego wiadomo, co gdzie jest. Aktualizować przy każdej wi�
 | `index.html` | jadący, rodzice, publicznie | adres strony | plan dzień po dniu, mapa, kompendium, „Gdzie śpiewamy”, zwroty, muzyka. Ma **widoki** w tej samej stronie (ten sam pasek i menu): strona główna, **#spiewanki** = „Śpiewam” (mapa parafii, wyszukiwarka, kto się kontaktuje) i **#koordynacja** (stan formalności grupy; dane daje serwer tylko osobom z rolą organizatora, pozycja w menu widoczna tylko u nich). Logo „ŚDM 2027” wraca do strony głównej. |
 | `portal.html` = **„Jadę”** | każdy uczestnik osobno | osobisty link z maila `#t=…` (kod zostaje w przeglądarce) | prywatne, tylko własne sprawy: Moja karta (karta, mój wyjazd, grupa, dokumenty, kontakty), Formalności (dane, pliki, zgody). Link rodzica `#r=…`: zgody za niepełnoletniego. |
 | `admin.html` | Jakub, Artur, Robert, ks. Wojtek | logowanie kontem Google z listy | pełne dane, edycja, status wyjazdu (Jakub i Artur), eksporty, karty zbiorczo, ustawienia, rejestr wglądu |
-| `org-j14atsfq5n.html` | organizatorzy | znajomość adresu; zapis wymaga kodu organizatorów | budżet, raty, wpłaty zbiorcze, checklista, kontakty, Śpiew i parafie, Zbiórka i darczyńcy |
+| `org-j14atsfq5n.html` | organizatorzy | znajomość adresu; zapis wymaga imienia i kodu organizatorów | 12 zakładek: przegląd, Japonia, Korea, decyzje, hotele i kadra, uczestnicy, budżet i wpłaty, checklista, kościoły i noclegi, Śpiew i parafie, Zbiórka, logistyka. Zapis wspólny przez Zapis.gs (od 19.12.2026). |
 | `kolbe.html`, `swieci.html`, `tarcza.html` | wszyscy | z menu | treści o patronie, świętych, tarczy |
 | `pielgrzym.html` | — | stara wersja, nieużywana | do usunięcia po sprawdzeniu |
 
@@ -18,8 +18,8 @@ Jedno miejsce, z którego wiadomo, co gdzie jest. Aktualizować przy każdej wi�
 | Skrypt | Arkusz | Konto | Kto z niego korzysta | Stan |
 |---|---|---|---|---|
 | `Portal.gs` | „ŚDM 2027 – dane osobowe (PRYWATNE)” (uczestnicy, kontakty, dokumenty, wpłaty, noclegi, rejestr wglądu) | prywatne Jakuba | portal, panel, karta, widok #spiewanki | **wdrożony** (`…UnHwA7r/exec`) |
-| `Portal.gs` (część Śpiewanki) | „ŚDM 2027 — Zbiórka (dane osobowe, NIE udostępniać)” (Parafie, Wydarzenia, Osoby, Darczyńcy, Datki, Kontakty) | prywatne | widok #spiewanki | zakłada arkusz sam przy pierwszym użyciu |
-| `Zapis.gs` | „ŚDM 2027 – dane strony organizatorów” + ten sam arkusz Zbiórka (właściwość ZBIORKA_ID) | do ustalenia | strona organizatorów (zapis wspólny) | **niewdrożony**: strona organizatorów zapisuje tylko w przeglądarce |
+| `Portal.gs` (część Śpiewam) | „ŚDM 2027 — Zbiórka (dane osobowe, NIE udostępniać)” (Parafie, Wydarzenia, Osoby, Darczyńcy, Datki, Kontakty) | prywatne | widok #spiewanki | arkusz założony 19.12.2026; ten sam arkusz ma Zapis.gs (ZBIORKA_ID) |
+| `Zapis.gs` | „ŚDM 2027 – dane strony organizatorów” + ten sam arkusz Zbiórka (właściwość ZBIORKA_ID) | prywatne Jakuba, osobny projekt w arkuszu organizatorów | strona organizatorów (zapis wspólny, kod organizatorów), strona główna pyta o zatwierdzone opcje planu | **wdrożony 19.12.2026** (`…CxNUOmp/exec`) |
 | `Panel.gs`, `Checklista.gs` | starsze rozwiązania | — | — | zastąpione przez panel i Zapis.gs |
 
 ## Dane w repozytorium (publiczne, bez danych osobowych)
@@ -28,7 +28,7 @@ Jedno miejsce, z którego wiadomo, co gdzie jest. Aktualizować przy każdej wi�
 ## Zasady
 - Dane osobowe tylko w prywatnych arkuszach, nigdy w repozytorium.
 - Jedna strona dla jadących (`index.html`) z widokami; „Jadę” to wyłącznie własne sprawy uczestnika, także organizatora.
-- Strona organizatorów i widok #spiewanki pracują na tym samym arkuszu Zbiórka, gdy Zapis.gs zostanie wdrożony z ZBIORKA_ID tego arkusza.
+- Strona organizatorów i Śpiewam pracują na tym samym arkuszu Zbiórka. Portal.gs i Zapis.gs to dwa OSOBNE projekty w dwóch arkuszach; nigdy nie wklejać jednego w miejsce drugiego (oba mają doPost).
 
 ## Układ docelowy (DECYZJA 16.12.2026, wariant B)
 
@@ -39,7 +39,7 @@ Menu dla wszystkich: **Pielgrzymka · Przygotowanie · Śpiewam · Kto jedzie ·
 | 1 | wspólne menu i nazwy; portal = „Jadę”; stan grupy z portalu do widoku Koordynacja | **53** |
 | 2 | „Kto jedzie”: katalog ludzi ze zgodą na zdjęcie i kontakt; niepełnoletni nigdy z kontaktem | do zrobienia |
 | 3 | zadania w Śpiewam („biorę to”), na istniejącym zapisie Portal.gs | do zrobienia |
-| 4 | Koordynacja na Portal.gs: budżet, checklista, zbiórka; wygaszenie strony organizatorów z „tajnym” adresem; Zapis.gs niepotrzebny | do zrobienia |
+| 4 | wspólna rama dla strony organizatorów i Administracji (jedno menu, imię z linku), potem przenoszenie jej zakładek na Portal.gs; dane zostają w tych samych arkuszach | do decyzji (wariant C) |
 | 5 | wejście awaryjne bez logowania; rozdzielenie listy przygotowań od formalności | do zrobienia |
 
 Zasady: „Kto jedzie” zawsze pokazuje tylko ludzi, nigdy braków. Uprawnienia sprawdza serwer przy każdym żądaniu, ukrycie pozycji menu to tylko wygoda.

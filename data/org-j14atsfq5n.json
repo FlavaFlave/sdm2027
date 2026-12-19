@@ -38,7 +38,7 @@
       "esim": "tani",
       "przewoznik": "zmiana"
     },
-    "zapisAppUrl": "",
+    "zapisAppUrl": "https://script.google.com/macros/s/AKfycbw-LCcdl90Nvn04wu5VYet-Y3I0Bp-BgpZnQ40GpAk-w3389mptZR4t4BCf8CxNUOmp/exec",
     "zapisAppUrl_uwaga": "Adres aplikacji internetowej Apps Script z apps-script/Zapis.gs (kończy się na /exec). Pusty = strona czyta data.json, a zapis checklisty jest tylko w tej przeglądarce.",
     "spreadsheet_folder": "https://drive.google.com/drive/folders/1jTALr6IGrv8o9KByTqQB5LvYFYYicMkz",
     "lista_snapshot": {
