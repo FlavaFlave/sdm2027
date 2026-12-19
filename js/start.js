@@ -20,6 +20,8 @@ tabs.className = "sdm-tabs st-plantabs sdm-wrap"; tabs.setAttribute("aria-label"
 tabs.innerHTML = `<a href="#plan" data-t="plan">Dzień po dniu</a><a href="#mapa" data-t="mapa">Mapa trasy</a>`;
 home.insertBefore(tabs, back.nextSibling);
 
+const WIDE = matchMedia("(min-width: 1024px)");
+WIDE.addEventListener("change", () => { if (keyOf(location.hash) === "start") poster.hidden = document.body.classList.contains("st-member") && !WIDE.matches; });
 const scrolls = {};
 let viaHistory = false, lastKey = null;
 window.addEventListener("popstate", () => { viaHistory = true; });
@@ -50,7 +52,7 @@ async function route() {
   Object.values(MODULES).forEach((v) => { v.hidden = v !== mod; });
   home.hidden = !!mod;
   const isStart = key === "start";
-  poster.hidden = !isStart || !!document.body.classList.contains("st-member");
+  poster.hidden = !isStart || (document.body.classList.contains("st-member") && !WIDE.matches);
   start.hidden = !isStart;
   SECS.forEach((s) => s.classList.toggle("r-off", isStart || mod || "#" + s.id !== key));
   const id = key.slice(1);
@@ -89,12 +91,11 @@ function member() {
   const forms = n == null
     ? `<a class="sdm-panel st-task" href="portal.html"><span><span class="sdm-kicker">Twoje formalności</span><b>Sprawdź, czego jeszcze brakuje</b></span>${ico("sdm-arrow")}</a>`
     : n > 0
-      ? `<div class="sdm-panel st-task"><span class="sdm-kicker">Twoje formalności</span><b>${n === 1 ? "Brakuje jeszcze 1 rzeczy" : `Brakuje jeszcze ${n} rzeczy`}</b><span class="sdm-help">Stan z Twojej ostatniej wizyty w Moich sprawach.</span><a class="sdm-btn sdm-btn--block sdm-btn--next" href="portal.html">Uzupełnij ${ico("sdm-arrow")}</a></div>`
+      ? `<div class="sdm-panel st-task"><span class="sdm-kicker">Twoje formalności</span><b>Do uzupełnienia: ${n} ${n === 1 ? "pozycja" : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? "pozycje" : "pozycji"}</b><span class="sdm-help">Stan z Twojej ostatniej wizyty w Moich sprawach.</span><a class="sdm-btn sdm-btn--block sdm-btn--next" href="portal.html">Uzupełnij ${ico("sdm-arrow")}</a></div>`
       : `<a class="sdm-row" href="portal.html">${ico("sdm-check")}<span>Formalności kompletne<span class="sdm-help">Wszystkie wymagane pozycje dostarczone</span></span>${ico("sdm-more")}</a>`;
   const koord = org ? `<a class="sdm-row" href="#koordynacja">${ico("sdm-lock")}<span>Koordynacja<span class="sdm-help">Stan grupy i sprawy organizacyjne</span></span>${ico("sdm-more")}</a>` : "";
-  $("#st-me-body").innerHTML = forms + koord;
+  $("#st-me-body").innerHTML = `<div class="st-me-a">${forms}</div>${koord ? `<div class="st-me-b">${koord}</div>` : ""}`;
   $("#st-me").hidden = false;
-  start.prepend($("#st-me")); // uczestnik widzi najpierw swoje sprawy, potem patrona i resztę
 }
 
 /* ── Historia tygodnia: data/historie.json, harmonogram od daty „od”; tylko istniejące, sprawdzone treści ── */

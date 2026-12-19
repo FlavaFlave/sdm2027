@@ -259,3 +259,18 @@ a.st-task{display:flex;align-items:center;justify-content:space-between;gap:12px
   .sdm-ui .pg-poster-btns{gap:10px 18px}
 }
 @media(min-width:768px){.st-together .sdm-btn--block{width:auto;display:inline-flex;min-width:20rem}}
+/* Start uczestnika: na telefonie najpierw jego sprawy, na komputerze otwarcie z tarczą, pas patrona, potem jego sprawy */
+#pg-start{display:flex;flex-direction:column}
+#pg-start>.st-me{order:-2}
+#pg-start>.sdm-patron{order:-1}
+@media(min-width:1024px){
+  #pg-start>.st-me{order:0}
+  #pg-start>.sdm-patron{order:-2}
+  .st-me{padding-block:36px 8px}
+  .st-me>.sdm-wrap>.sdm-kicker:first-child{display:none}
+  #st-me-body .st-task .sdm-help{display:block}
+  .st-me .sdm-title{font-size:2.25rem}
+  #st-me-body{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:start}
+  #st-me-body .st-task .sdm-btn{width:auto;display:inline-flex;min-width:16rem}
+  #st-me-body .st-me-b .sdm-row{border-top:1px solid var(--line)}
+}
