@@ -55,10 +55,31 @@ function build() {
   more.className = "sdm-more"; more.id = "sdm-more"; more.hidden = true;
   more.setAttribute("role", "dialog"); more.setAttribute("aria-modal", "true"); more.setAttribute("aria-labelledby", "sdm-more-t");
   b.prepend(top); b.prepend(mast);
+  // Przycisk dźwięku: w nagłówku, w górnej nawigacji i w rogu tarczy na Starcie (nie pływa nad treścią).
+  if (document.getElementById("amb-toggle")) {
+    const snd = () => `<button type="button" class="sdm-sound" data-sound-t aria-pressed="false">${SOUND_SVG}<span class="sdm-sound-l">Dźwięk</span></button>`;
+    mast.insertAdjacentHTML("beforeend", snd());
+    top.insertAdjacentHTML("beforeend", snd());
+    const poster = document.querySelector(".pg-poster");
+    if (poster) poster.insertAdjacentHTML("afterbegin", snd().replace('class="sdm-sound"', 'class="sdm-sound sdm-sound--poster"'));
+    document.querySelectorAll("[data-sound-t]").forEach((x) => x.addEventListener("click", (e) => { e.stopPropagation(); document.getElementById("amb-toggle").click(); setTimeout(soundState, 60); }));
+    soundState();
+  }
   b.append(more, dock);
   mark();
   window.addEventListener("hashchange", mark);
   document.querySelectorAll("[data-more]").forEach((x) => x.addEventListener("click", () => (more.hidden ? openMore(x) : closeMore())));
+}
+
+const SOUND_SVG = `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="amb-on" d="M16 8.5c1.2 1 1.8 2.2 1.8 3.5s-.6 2.5-1.8 3.5M18.5 6c2 1.6 3 3.6 3 6s-1 4.4-3 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="amb-off" d="M16.5 9.5l5 5m0-5l-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>`;
+function soundState() {
+  const on = ls("sdm2027-dzwiek") !== "off";
+  document.querySelectorAll("[data-sound-t]").forEach((x) => {
+    x.classList.toggle("is-muted", !on);
+    x.setAttribute("aria-pressed", String(on));
+    x.setAttribute("aria-label", on ? "Dźwięki Japonii: wyłącz" : "Dźwięki Japonii: włącz");
+    x.title = on ? "Wyłącz dźwięk" : "Włącz dźwięk";
+  });
 }
 
 function mark() {
@@ -120,7 +141,7 @@ function openMore(from) {
   const s = m.querySelector("[data-sound]");
   if (s) s.addEventListener("click", () => {
     const amb = document.getElementById("amb-toggle"); if (amb) amb.click();
-    setTimeout(() => { s.querySelector(".sdm-val").textContent = ls("sdm2027-dzwiek") !== "off" ? "Włączone" : "Wyłączone"; }, 60);
+    setTimeout(() => { s.querySelector(".sdm-val").textContent = ls("sdm2027-dzwiek") !== "off" ? "Włączone" : "Wyłączone"; soundState(); }, 60);
   });
   const o = m.querySelector("[data-out]");
   if (o) o.addEventListener("click", () => {

@@ -188,3 +188,17 @@
   .sdm-topnav{position:sticky;top:0;z-index:50}
   html:has(body.sdm-ui){scroll-padding-top:86px}
 }
+/* Przycisk dźwięku: w nagłówku, w górnej nawigacji i w rogu Startu */
+.sdm-sound{display:inline-flex;align-items:center;gap:6px;min-width:44px;min-height:44px;justify-content:center;border:0;background:none;color:inherit;font:700 .9375rem var(--sans);padding:0 6px;cursor:pointer}
+.sdm-sound .amb-off{display:none}
+.sdm-sound.is-muted .amb-on{display:none}
+.sdm-sound.is-muted .amb-off{display:inline}
+.sdm-sound-l{display:none}
+.sdm-mast .sdm-sound{margin-inline-start:4px}
+.sdm-sound--poster{position:absolute;top:10px;right:10px;z-index:5;border-radius:999px;background:rgba(16,25,41,.88);color:#fff}
+.pg-poster{position:relative}
+@media(min-width:1024px){
+  .sdm-topnav .sdm-sound{color:#fff}
+  .sdm-topnav .sdm-sound .sdm-sound-l{display:inline}
+  .sdm-sound--poster{display:none}
+}
