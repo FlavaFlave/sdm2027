@@ -139,7 +139,7 @@ function render() {
   const next = up[0];
   S.root.innerHTML = `<section class="sp-box">
       <div class="sp-gh"><h2>Śpiewanki</h2><button type="button" class="sp-link" data-reload>odśwież</button></div>
-      ${S.anon ? `<p class="sp-login">Żeby zapisać się przy parafii i zobaczyć, kto już się kontaktuje, wejdź raz na stronę przez <b>swój osobisty link z maila</b> (ten od Moich spraw). Potem wystarczy kliknąć „Śpiewanki”.</p>` : ""}
+      ${S.stale ? `<p class="sp-login"><b>Ta przeglądarka ma zapisany Twój stary link, który już nie działa.</b> Otwórz <a href="portal.html">Moje sprawy</a> i poproś o nowy link e-mailem, albo otwórz najnowszy link z maila. Potem zgłoszenia przy parafiach zadziałają.</p>` : S.anon ? `<p class="sp-login">Żeby zapisać się przy parafii i zobaczyć, kto już się kontaktuje, wejdź raz na stronę przez <b>swój osobisty link z maila</b> (ten od Moich spraw). Potem wystarczy kliknąć „Śpiewanki”.</p>` : ""}
       ${next ? `<p class="sp-next">Najbliżej: <b>${escapeHtml(plDate(next.data))}${next.godzina ? ", " + escapeHtml(next.godzina) : ""}</b> · ${escapeHtml(next.parafia)}${next.miejscowosc ? ", " + escapeHtml(next.miejscowosc) : ""}</p>` : ""}
       <div class="sp-filt"><input type="search" placeholder="Znajdź parafię: nazwa, miejscowość, dekanat, ulica, proboszcz" value="${escapeHtml(S.f.q)}" data-q>
         <div>${chip("", "Wszystkie")}${S.anon ? "" : chip("wolne", "Nikt się nie zgłosił") + chip("kontakt", "Ktoś się kontaktuje") + chip("moje", "Moje")}
@@ -207,7 +207,7 @@ async function load(quiet) {
       S.t ? S.call("spiew", { t: S.t }) : Promise.resolve({ ok: true, anon: true, parafie: {}, wydarzenia: [], rodzaje: {}, typy: [] }),
     ]);
     S.base = base;
-    if (!data.ok && /nieznany link/.test(data.error || "")) { S.t = ""; return load(quiet); }
+    if (!data.ok && /nieznany link/.test(data.error || "")) { S.t = ""; S.stale = true; return load(quiet); }
     if (!data.ok) throw new Error(data.error);
     S.anon = !!data.anon;
     S.data = data;

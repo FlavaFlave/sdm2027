@@ -5,21 +5,29 @@ const $ = (s, r = document) => r.querySelector(s);
 const home = $("#pg-view-home"), poster = $("#top"), start = $("#pg-start");
 const MODULES = { "#spiewanki": $("#pg-view-spiew"), "#koordynacja": $("#pg-view-koord"), "#organizacja": $("#pg-view-org") };
 const SECS = [...home.querySelectorAll(":scope > section.pg-sec")];
-const PREP = ["najwazniejsze", "przed", "kompendium", "zwroty", "planeta"];
-const PLAN = ["plan", "mapa"];
 const ls = (k) => { try { return localStorage.getItem(k) || ""; } catch (_) { return ""; } };
 const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const ico = (id) => `<svg class="sdm-icon" aria-hidden="true"><use href="img/ikony.svg#${id}"></use></svg>`;
 
-/* ── nawigacja między widokami ── */
+/* ── nawigacja między widokami: każde miejsce ma swoje zakładki ── */
+const GROUPS = {
+  plan: [["plan", "Dzień po dniu"], ["mapa", "Mapa"], ["spotkamy", "Kogo spotkamy"], ["ludzie", "Patron i święci"], ["posluchaj", "Posłuchaj Japonii"]],
+  prep: [["przygotowanie", "Wszystko"], ["najwazniejsze", "Zasady"], ["przed", "Pakowanie"], ["kompendium", "Zachowanie"], ["zwroty", "Zwroty"], ["planeta", "Inna planeta"], ["awaryjna", "Pomoc"]],
+  org: [["organizacja", "Plan, koszty i decyzje"], ["koordynacja", "Stan grupy"], ["admin.html", "Administracja"]],
+};
+const groupOf = (id) => Object.keys(GROUPS).find((g) => GROUPS[g].some(([k]) => k === id)) || "";
 const back = document.createElement("nav");
 back.className = "st-back"; back.setAttribute("aria-label", "Powrót");
 home.prepend(back);
 const tabs = document.createElement("nav");
-tabs.className = "sdm-tabs st-plantabs sdm-wrap"; tabs.setAttribute("aria-label", "Widok planu");
-tabs.innerHTML = `<a href="#plan" data-t="plan">Dzień po dniu</a><a href="#mapa" data-t="mapa">Mapa trasy</a>`;
-home.insertBefore(tabs, back.nextSibling);
-
+tabs.className = "st-tabs"; tabs.setAttribute("aria-label", "Zakładki");
+document.querySelector("main#pg-view-home").before(tabs);
+function drawTabs(g, id) {
+  tabs.hidden = !g;
+  if (!g) return;
+  tabs.innerHTML = `<div class="sdm-wrap sdm-tabs">${GROUPS[g].map(([k, l]) => `<a href="${k.includes(".") ? k : "#" + k}"${k === id ? ' aria-current="page"' : ""}>${l}</a>`).join("")}</div>`;
+  const cur = tabs.querySelector("[aria-current]"); if (cur) cur.scrollIntoView({ block: "nearest", inline: "center" });
+}
 const WIDE = matchMedia("(min-width: 1024px)");
 WIDE.addEventListener("change", () => { if (keyOf(location.hash) === "start") poster.hidden = document.body.classList.contains("st-member") && !WIDE.matches; });
 const scrolls = {};
@@ -55,14 +63,12 @@ async function route() {
   poster.hidden = !isStart || (document.body.classList.contains("st-member") && !WIDE.matches);
   start.hidden = !isStart;
   SECS.forEach((s) => s.classList.toggle("r-off", isStart || mod || "#" + s.id !== key));
-  const id = key.slice(1);
-  tabs.hidden = !PLAN.includes(id);
-  tabs.querySelectorAll("a").forEach((a) => (a.dataset.t === id ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")));
-  const to = PREP.includes(id) ? ["#przygotowanie", "Przygotowanie"] : ["#top", "Start"];
-  back.hidden = isStart || !!mod;
-  back.innerHTML = `<a class="sdm-wrap" href="${to[0]}">${ico("sdm-back")}<span>${to[1]}</span></a>`;
+  const id = key.slice(1), grp = isStart ? "" : groupOf(id);
+  drawTabs(grp, id);
+  back.hidden = isStart || !!mod || !!grp;
+  back.innerHTML = `<a class="sdm-wrap" href="#top">${ico("sdm-back")}<span>Start</span></a>`;
   document.body.classList.toggle("st-org-open", key === "#organizacja");
-  document.body.dataset.tab = mod ? (key === "#spiewanki" ? "spiew" : "more") : PLAN.includes(id) ? "plan" : "start";
+  document.body.dataset.tab = key === "#spiewanki" ? "spiew" : grp || "start";
   document.dispatchEvent(new Event("sdm:view"));
   // mapy Leaflet w ukrytych działach trzeba przeliczyć po pokazaniu
   if (!isStart && !mod) setTimeout(() => window.dispatchEvent(new Event("resize")), 30);

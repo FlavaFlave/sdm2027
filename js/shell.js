@@ -1,4 +1,4 @@
-// Wspólna rama wszystkich stron jadących: nagłówek (telefon), górna nawigacja (komputer), dolny pasek i ekran „Więcej”.
+// Wspólna rama wszystkich stron jadących: nagłówek (telefon), górna nawigacja (komputer), dolny pasek i menu (pomoc, ustawienia).
 // Jedna lista pozycji, ta sama kolejność dla każdej roli. Uprawnień tu nie ma: dane chroni serwer,
 // a pozycje Organizacji tylko się pokazują, gdy przeglądarka zna link osoby z rolą.
 const isIndex = !!document.getElementById("pg-view-home");
@@ -9,50 +9,45 @@ const ls = (k) => { try { return localStorage.getItem(k) || ""; } catch (_) { re
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const ico = (id, cls = "sdm-icon") => `<svg class="${cls}" aria-hidden="true" focusable="false"><use href="${SPRITE}#${id}"></use></svg>`;
 
+// Pięć miejsc dla wszystkich + Organizacja dla osób z rolą. Każde miejsce ma w środku własne zakładki.
 const NAV = [
   { k: "start", label: "Start", href: P + "#top", icon: "sdm-start" },
   { k: "plan", label: "Plan", href: P + "#plan", icon: "sdm-plan" },
+  { k: "prep", label: "Przygotowanie", href: P + "#przygotowanie", icon: "sdm-file" },
   AUG ? { k: "pomoc", label: "Pomoc", href: P + "#awaryjna", icon: "sdm-help" } : { k: "spiew", label: "Śpiewanki", href: P + "#spiewanki", icon: "sdm-music" },
   { k: "moje", label: "Moje sprawy", href: "portal.html", icon: "sdm-user" },
-  { k: "more", label: "Więcej", icon: "sdm-menu", button: true },
 ];
-const PLAN_HASH = ["#plan", "#mapa", "#dni"];
+const ORG = { k: "org", label: "Organizacja", href: P + "#organizacja", icon: "sdm-lock" };
+const isOrg = () => !!ls("sdm2027-portal-t") && ls("sdm2027-org") === "1";
 
 function current() {
   const p = location.pathname;
   if (/portal\.html$/.test(p)) return "moje";
-  if (/(kolbe|swieci|tarcza|admin)\.html$/.test(p) || /\/org-[\w-]+\.html$/.test(p)) return "more";
+  if (/(kolbe|swieci|tarcza)\.html$/.test(p)) return "plan";
+  if (/admin\.html$/.test(p) || /\/org-[\w-]+\.html$/.test(p)) return "org";
   if (!isIndex) return "";
   const tab = document.body.dataset.tab;
-  if (tab) return tab === "spiew" && AUG ? "more" : tab;
-  const h = location.hash;
-  if (h === "#spiewanki") return AUG ? "more" : "spiew";
-  if (h === "#koordynacja") return "more";
-  if (h === "#awaryjna" && AUG) return "pomoc";
-  if (PLAN_HASH.includes(h)) return "plan";
+  if (tab) return tab === "spiew" && AUG ? "" : tab === "prep" && AUG && location.hash === "#awaryjna" ? "pomoc" : tab;
   return "start";
 }
 
-function navItems(cls) {
-  return NAV.map((n) => n.button
-    ? `<button type="button" class="${cls}-more" data-more aria-expanded="false" aria-controls="sdm-more">${ico(n.icon)}<span>${n.label}</span></button>`
-    : `<a href="${n.href}" data-k="${n.k}">${ico(n.icon)}<span>${n.label}</span></a>`).join("");
-}
+const link = (n) => `<a href="${n.href}" data-k="${n.k}">${ico(n.icon)}<span>${n.label}</span></a>`;
+const menuBtn = (cls) => `<button type="button" class="${cls}" data-more aria-expanded="false" aria-controls="sdm-more" aria-label="Menu: pomoc i ustawienia">${ico("sdm-menu")}</button>`;
 
 function build() {
   const b = document.body;
   b.classList.add("sdm-ui");
   const mast = document.createElement("header");
   mast.className = "sdm-mast";
-  mast.innerHTML = `<a class="sdm-brand-m" href="${P}#top"><img src="img/tarcza-192.png" alt="" width="27" height="36"><span>ŚDM 2027</span></a><span class="sdm-help">Japonia i Korea</span>`;
+  mast.innerHTML = `<a class="sdm-brand-m" href="${P}#top"><img src="img/tarcza-192.png" alt="" width="27" height="36"><span>ŚDM 2027</span></a><span class="sdm-help sdm-mast-sub">Japonia i Korea</span>${isOrg() ? `<a class="sdm-mast-org" href="${ORG.href}" data-k="org">${ico(ORG.icon)}<span>Organizacja</span></a>` : ""}`;
   const top = document.createElement("nav");
   top.className = "sdm-topnav";
   top.setAttribute("aria-label", "Nawigacja główna");
-  top.innerHTML = `<a class="sdm-brand" href="${P}#top"><img src="img/tarcza-192.png" alt="" width="36" height="48"><span>ŚDM Seul 2027</span></a>` + navItems("sdm-topnav");
+  top.innerHTML = `<a class="sdm-brand" href="${P}#top"><img src="img/tarcza-192.png" alt="" width="36" height="48"><span>ŚDM Seul 2027</span></a>` + NAV.map(link).join("") + (isOrg() ? link(ORG).replace("<a ", '<a class="sdm-top-org" ') : "");
   const dock = document.createElement("nav");
   dock.className = "sdm-dock";
   dock.setAttribute("aria-label", "Nawigacja główna");
-  dock.innerHTML = navItems("sdm-dock");
+  dock.innerHTML = NAV.map(link).join("");
   const more = document.createElement("div");
   more.className = "sdm-more"; more.id = "sdm-more"; more.hidden = true;
   more.setAttribute("role", "dialog"); more.setAttribute("aria-modal", "true"); more.setAttribute("aria-labelledby", "sdm-more-t");
@@ -67,6 +62,8 @@ function build() {
     document.querySelectorAll("[data-sound-t]").forEach((x) => x.addEventListener("click", (e) => { e.stopPropagation(); document.getElementById("amb-toggle").click(); setTimeout(soundState, 60); }));
     soundState();
   }
+  mast.insertAdjacentHTML("beforeend", menuBtn("sdm-icon-btn sdm-menu-btn"));
+  top.insertAdjacentHTML("beforeend", menuBtn("sdm-icon-btn sdm-menu-btn"));
   b.append(more, dock);
   mark();
   window.addEventListener("hashchange", mark);
@@ -87,45 +84,26 @@ function soundState() {
 
 function mark() {
   const k = current();
-  document.querySelectorAll(".sdm-dock [data-k], .sdm-topnav [data-k]").forEach((a) => {
+  document.querySelectorAll(".sdm-dock [data-k], .sdm-topnav [data-k], .sdm-mast [data-k]").forEach((a) => {
     if (a.dataset.k === k) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
   });
-  document.querySelectorAll("[data-more]").forEach((x) => (k === "more" && document.getElementById("sdm-more").hidden ? x.setAttribute("aria-current", "page") : x.removeAttribute("aria-current")));
   document.body.classList.toggle("sdm-home", isIndex && k === "start" && !document.body.classList.contains("st-member"));
 }
 
 function moreHtml() {
-  const T = ls("sdm2027-portal-t"), org = T && ls("sdm2027-org") === "1", orgUrl = ls("sdm2027-org-url");
+  const T = ls("sdm2027-portal-t");
   const amb = document.getElementById("amb-toggle");
   const row = (href, label, icon, sub, cls = "") => `<a class="sdm-row ${cls}" href="${esc(href)}">${icon ? ico(icon) : ""}<span>${label}${sub ? `<span class="sdm-help">${sub}</span>` : ""}</span>${ico("sdm-more")}</a>`;
   const g = (t, rows) => rows.filter(Boolean).length ? `<p class="sdm-kicker">${t}</p>${rows.filter(Boolean).join("")}` : "";
   const soundOn = ls("sdm2027-dzwiek") !== "off";
   return `<div class="sdm-more-in">
-    <div class="sdm-more-head"><h2 class="sdm-title" id="sdm-more-t">Więcej</h2><button type="button" class="sdm-icon-btn" data-close aria-label="Zamknij">${ico("sdm-close")}</button></div>
-    ${row(P + "#awaryjna", "Pomoc w nagłej sytuacji", "sdm-help", "", "sdm-row--alert")}
-    ${g("Przed wyjazdem", [
-      row(P + "#przygotowanie", "Przygotowanie", "sdm-file", "Pakowanie, zwyczaje i zwroty"),
-      row(P + "#najwazniejsze", "Najważniejsze zasady", ""),
-      row(P + "#przed", "Pakowanie", "", "Lista do odhaczenia"),
-      row(P + "#zwroty", "Zwroty", ""),
-    ])}
-    ${g("Nasza pielgrzymka", [
-      AUG ? row(P + "#spiewanki", "Śpiewanki", "sdm-music") : "",
-      row("kolbe.html", "Śladami św. Maksymiliana", ""),
-      row("swieci.html", "Święci Japonii i Korei", ""),
-      row("tarcza.html", "Znaczenie tarczy", ""),
-      row(P + "#spotkamy", "Kogo spotkamy w Seulu", ""),
-      row(P + "#posluchaj", "Posłuchaj Japonii", "sdm-audio"),
-    ])}
-    ${g("Organizacja", org ? [
-      row(P + "#koordynacja", "Koordynacja", "", "Stan grupy i sprawy organizacyjne"),
-      orgUrl ? row(P + "#organizacja", "Plan, koszty i decyzje", "sdm-plan", "Koszt na osobę, Japonia i Korea, hotele, checklista, zbiórka") : "",
-      row("admin.html", "Administracja", "sdm-lock", "Logowanie kontem Google, 4 osoby"),
-    ] : [])}
+    <div class="sdm-more-head"><h2 class="sdm-title" id="sdm-more-t">Menu</h2><button type="button" class="sdm-icon-btn" data-close aria-label="Zamknij">${ico("sdm-close")}</button></div>
+    ${row(P + "#awaryjna", "Pomoc w nagłej sytuacji", "sdm-help", "Numery alarmowe, karta uczestnika", "sdm-row--alert")}
     ${g("Ustawienia", [
       amb ? `<button type="button" class="sdm-row" data-sound>${ico("sdm-audio")}<span>Dźwięki w tle</span><span class="sdm-val">${soundOn ? "Włączone" : "Wyłączone"}</span></button>` : "",
       T ? `<button type="button" class="sdm-row" data-out>${ico("sdm-logout")}<span>Wyloguj / To nie ja<span class="sdm-help">Usuwa Twój link z tego urządzenia</span></span></button>` : "",
     ])}
+    ${T ? "" : `<p class="sdm-help" style="margin-top:24px">Masz osobisty link z maila? Otwórz go raz, a strona zapamięta Twoje sprawy na tym urządzeniu.</p>`}
   </div>`;
 }
 
