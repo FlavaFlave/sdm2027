@@ -285,3 +285,10 @@ a.st-task{display:flex;align-items:center;justify-content:space-between;gap:12px
 @media(min-width:768px){.st-tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.st-tile{min-height:140px;padding:20px 18px}}
 @media(min-width:1024px){.st-block .st-tiles{grid-template-columns:repeat(4,minmax(0,1fr))}.st-discover .st-tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:359px){.st-tiles{grid-template-columns:1fr}.st-tile{min-height:0}}
+/* Widok „Plan, koszty i decyzje” (#organizacja): strona organizatorów wypełnia ekran między nagłówkiem a paskiem */
+.st-orgframe{display:block;width:100%;border:0;height:calc(100dvh - 60px - var(--nav-h) - var(--safe));background:var(--paper)}
+body.st-org-open{overflow:hidden;padding-block-end:0}
+body.st-org-open .pg-foot{display:none}
+@media(min-width:1024px){.st-orgframe{height:calc(100dvh - 74px)}}
+html.sdm-embed body{padding-block-end:0}
+html.sdm-embed .hero .pg-link{display:none}

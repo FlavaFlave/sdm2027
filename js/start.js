@@ -3,7 +3,7 @@
 // Widoki z modułów: #spiewanki (Śpiewanki) i #koordynacja (osoby z rolą; dane wydaje serwer).
 const $ = (s, r = document) => r.querySelector(s);
 const home = $("#pg-view-home"), poster = $("#top"), start = $("#pg-start");
-const MODULES = { "#spiewanki": $("#pg-view-spiew"), "#koordynacja": $("#pg-view-koord") };
+const MODULES = { "#spiewanki": $("#pg-view-spiew"), "#koordynacja": $("#pg-view-koord"), "#organizacja": $("#pg-view-org") };
 const SECS = [...home.querySelectorAll(":scope > section.pg-sec")];
 const PREP = ["najwazniejsze", "przed", "kompendium", "zwroty", "planeta"];
 const PLAN = ["plan", "mapa"];
@@ -61,6 +61,7 @@ async function route() {
   const to = PREP.includes(id) ? ["#przygotowanie", "Przygotowanie"] : ["#top", "Start"];
   back.hidden = isStart || !!mod;
   back.innerHTML = `<a class="sdm-wrap" href="${to[0]}">${ico("sdm-back")}<span>${to[1]}</span></a>`;
+  document.body.classList.toggle("st-org-open", key === "#organizacja");
   document.body.dataset.tab = mod ? (key === "#spiewanki" ? "spiew" : "more") : PLAN.includes(id) ? "plan" : "start";
   document.dispatchEvent(new Event("sdm:view"));
   // mapy Leaflet w ukrytych działach trzeba przeliczyć po pokazaniu
@@ -74,11 +75,22 @@ async function route() {
   if (mod && !mounted[key]) {
     mounted[key] = true;
     const { call, t } = await context();
+    if (key === "#organizacja") { mountOrg(); return; }
     if (key === "#spiewanki") { const { mountSpiewanki } = await import("./spiewanki.js"); mountSpiewanki($("#sp-root"), call, t); }
     else { const { mountKoordynacja } = await import("./koordynacja.js"); mountKoordynacja($("#ko-root"), call, t); }
   }
 }
 window.addEventListener("hashchange", route);
+
+/* ── Plan, koszty i decyzje: dotychczasowa strona organizatorów jako widok tej strony (osadzona, z własnymi zakładkami) ── */
+function mountOrg() {
+  const root = $("#org-root"), url = ls("sdm2027-org-url");
+  if (!url || ls("sdm2027-org") !== "1") {
+    root.innerHTML = `<div class="sdm-wrap st-block"><h2 class="sdm-title">Plan, koszty i decyzje</h2><p class="sdm-text">Ta część jest dla organizatorów. Wejdź raz do <a href="portal.html">Moich spraw</a> swoim osobistym linkiem z maila, a pojawi się tutaj.</p></div>`;
+    return;
+  }
+  root.innerHTML = `<iframe class="st-orgframe" title="Plan, koszty i decyzje" src="${esc(url)}${url.includes("?") ? "&" : "?"}embed=1"></iframe>`;
+}
 
 /* ── Start rozpoznanego uczestnika (bez zapytań do serwera: dane z ostatniej wizyty w Moich sprawach) ── */
 function member() {
@@ -93,7 +105,8 @@ function member() {
     : n > 0
       ? `<div class="sdm-panel st-task"><span class="sdm-kicker">Twoje formalności</span><b>Do uzupełnienia: ${n} ${n === 1 ? "pozycja" : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? "pozycje" : "pozycji"}</b><span class="sdm-help">Stan z Twojej ostatniej wizyty w Moich sprawach.</span><a class="sdm-btn sdm-btn--block sdm-btn--next" href="portal.html">Uzupełnij ${ico("sdm-arrow")}</a></div>`
       : `<a class="sdm-row" href="portal.html">${ico("sdm-check")}<span>Formalności kompletne<span class="sdm-help">Wszystkie wymagane pozycje dostarczone</span></span>${ico("sdm-more")}</a>`;
-  const koord = org ? `<a class="sdm-row" href="#koordynacja">${ico("sdm-lock")}<span>Koordynacja<span class="sdm-help">Stan grupy i sprawy organizacyjne</span></span>${ico("sdm-more")}</a>` : "";
+  const orgUrl = ls("sdm2027-org-url");
+  const koord = org ? `${orgUrl ? `<a class="sdm-row" href="#organizacja">${ico("sdm-plan")}<span>Plan, koszty i decyzje<span class="sdm-help">Koszt na osobę, Japonia i Korea, hotele, co jeszcze do decyzji</span></span>${ico("sdm-more")}</a>` : ""}<a class="sdm-row" href="#koordynacja">${ico("sdm-lock")}<span>Koordynacja<span class="sdm-help">Stan formalności grupy</span></span>${ico("sdm-more")}</a>` : "";
   $("#st-me-body").innerHTML = `<div class="st-me-a">${forms}</div>${koord ? `<div class="st-me-b">${koord}</div>` : ""}`;
   $("#st-me").hidden = false;
 }

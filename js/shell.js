@@ -21,7 +21,7 @@ const PLAN_HASH = ["#plan", "#mapa", "#dni"];
 function current() {
   const p = location.pathname;
   if (/portal\.html$/.test(p)) return "moje";
-  if (/(kolbe|swieci|tarcza)\.html$/.test(p)) return "more";
+  if (/(kolbe|swieci|tarcza|admin)\.html$/.test(p) || /\/org-[\w-]+\.html$/.test(p)) return "more";
   if (!isIndex) return "";
   const tab = document.body.dataset.tab;
   if (tab) return tab === "spiew" && AUG ? "more" : tab;
@@ -119,7 +119,7 @@ function moreHtml() {
     ])}
     ${g("Organizacja", org ? [
       row(P + "#koordynacja", "Koordynacja", "", "Stan grupy i sprawy organizacyjne"),
-      orgUrl ? row(orgUrl, "Budżet, checklista i zbiórka", "", "Dawna strona organizatorów") : "",
+      orgUrl ? row(P + "#organizacja", "Plan, koszty i decyzje", "sdm-plan", "Koszt na osobę, Japonia i Korea, hotele, checklista, zbiórka") : "",
       row("admin.html", "Administracja", "sdm-lock", "Logowanie kontem Google, 4 osoby"),
     ] : [])}
     ${g("Ustawienia", [
@@ -174,4 +174,12 @@ document.addEventListener("keydown", (e) => {
   }
 });
 
-build();
+// Osadzona strona organizatorów (widok #organizacja): bez własnej ramy, linki do innych stron otwierają się w całym oknie.
+if (window.top !== window) {
+  document.documentElement.classList.add("sdm-embed");
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest("a[href]");
+    if (!a || a.target || a.getAttribute("href").startsWith("#")) return;
+    e.preventDefault(); window.top.location.href = a.href;
+  });
+} else build();
